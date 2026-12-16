@@ -1,0 +1,3065 @@
+<!doctype html>
+<html lang="vi">
+ <head>
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none';script-src 'self' 'unsafe-inline' blob: https://cdn.tailwindcss.com/3.4.17 https://unpkg.com/lucide@1.43.0/dist/umd/ https://unpkg.com/leaflet@1.9.4/dist/ https://cdn.jsdelivr.net/npm/topojson-client@3.1.0/dist/ https://cdn.jsdelivr.net/npm/chart.js@4.5.1/dist/ https://cdn.jsdelivr.net/npm/d3@7.9.0/dist/ https://cdn.jsdelivr.net/npm/plotly.js-dist-min@2.32.0/ https://cdn.jsdelivr.net/npm/echarts@6.1.0/dist/ https://cdn.jsdelivr.net/npm/scrollama@3.2.0/build/ https://cdn.jsdelivr.net/npm/katex@0.18.2/dist/ https://cdn.jsdelivr.net/npm/mathjs@12.4.3/lib/browser/ https://cdn.jsdelivr.net/npm/three@0.160.0/build/ https://cdn.jsdelivr.net/npm/tone@14.9.17/build/ https://cdn.jsdelivr.net/npm/matter-js@0.19.0/build/ https://cdn.jsdelivr.net/npm/cannon-es@0.20.0/dist/ https://cdn.jsdelivr.net/npm/mermaid@11.17.2/dist/ https://cdn.jsdelivr.net/npm/cytoscape@3.34.3/dist/ https://unpkg.com/roughjs@4.6.6/bundled/;style-src 'self' 'unsafe-inline' https://fonts.googleapis.com/css https://fonts.googleapis.com/css2 https://cdn.jsdelivr.net/npm/katex@0.18.2/dist/ https://unpkg.com/leaflet@1.9.4/dist/ https://cdn.jsdelivr.net/npm/@phosphor-icons/web@2.1.2/src/ https://cdn.jsdelivr.net/npm/@tabler/icons-webfont@3.46.0/dist/ https://cdn.jsdelivr.net/npm/iconoir@7.12.1/css/;img-src 'self' blob: data: https://unpkg.com/leaflet@1.9.4/dist/images/ https://cdn.jsdelivr.net/npm/heroicons@2.2.0/ https://lh3.googleusercontent.com https://contribution.usercontent.google.com https://lh3.google.com/rd-notebooklm/ https://lh3-dz.googleusercontent.com/notebooklm-qual/ https://lh3-dz.sandbox.google.com/rd-notebooklm-qual/ https://lh3-dy.googleusercontent.com/notebooklm/ https://lh3-dy.sandbox.google.com/rd-notebooklm/;font-src 'self' data: https://fonts.gstatic.com/s/ https://fonts.gstatic.com/l/ https://cdn.jsdelivr.net/npm/katex@0.18.2/dist/fonts/ https://cdn.jsdelivr.net/npm/@phosphor-icons/web@2.1.2/src/ https://cdn.jsdelivr.net/npm/@tabler/icons-webfont@3.46.0/dist/fonts/ https://www.gstatic.com/external_hosted/katex/dist/fonts/;connect-src 'self' https://cdn.jsdelivr.net/npm/us-atlas@3.0.1/ https://cdn.jsdelivr.net/npm/world-atlas@2.0.2/ https://cdn.jsdelivr.net/npm/plotly.js@2.32.0/dist/topojson/;frame-src 'none';media-src 'self' blob: data:;object-src 'none';base-uri 'none';form-action 'none';worker-src 'self' blob:">
+  <script>document.addEventListener('securitypolicyviolation',function(e){try{var u=e.blockedURI||'',s=e.sourceFile||'';if(!/^https?:/i.test(u)||/^(chrome|moz|safari|safari-web)-extension(:|$)/i.test(s)){return;}window.parent.postMessage({version:'1.0',action:'ResourceBlocked',payload:{uri:u,directive:e.effectiveDirective||''}},'*');}catch(_){}});</script>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="artifact-type" content="narrative">
+  <meta name="design-style" content="carbon">
+  <title>Cẩm nang Ôn luyện HSG Tin học THPT — Chuẩn C++17</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:ital,wght@0,100..700;1,100..700&amp;family=IBM+Plex+Mono:ital,wght@0,100;0,200;0,300;0,400;0,500;0,600;0,700;1,100;1,200;1,300;1,400;1,500;1,600;1,700&amp;display=swap" rel="stylesheet">
+  <script src="https://unpkg.com/lucide@1.43.0/dist/umd/lucide.min.js"></script>
+  <style>
+    :root {
+      color-scheme: light;
+
+      /* Page and surfaces (Carbon) */
+      --background: #ffffff;
+      --surface-container-low: #f4f4f4;
+      --surface-container: #f4f4f4;
+      --surface-container-high: #e0e0e0;
+
+      /* Ink */
+      --on-surface: #161616;
+      --on-surface-variant: #525252;
+
+      /* Rules */
+      --outline: #8d8d8d;
+      --outline-variant: #e0e0e0;
+
+      /* Accents */
+      --primary: #0f62fe;
+      --on-primary: #ffffff;
+      --primary-container: #d0e2ff;
+      --on-primary-container: #161616;
+      --secondary: #6f6f6f;
+      --tertiary: #198038;
+      --error: #da1e28;
+      --on-error: #ffffff;
+
+      /* Data series */
+      --data-1: #0f62fe;
+      --data-2: #6929c4;
+      --data-3: #005d5d;
+      --data-4: #9f1853;
+      --data-context: #8d8d8d;
+
+      /* Fonts */
+      --font-headline: 'IBM Plex Sans', sans-serif;
+      --font-body: 'IBM Plex Sans', sans-serif;
+      --font-label: 'IBM Plex Mono', monospace;
+
+      /* Shape */
+      --rounded: 0.125rem;
+      --rounded-lg: 0.25rem;
+      --rounded-full: 0.75rem;
+
+      /* Style effects */
+      --shadow-1: 0 2px 6px rgb(0 0 0 / 0.1);
+      --shadow-2: 0 4px 12px rgb(0 0 0 / 0.12);
+      --rule: 1px solid var(--outline-variant);
+      --field-rule: 1px solid var(--outline);
+      --indicator: 2px solid var(--primary);
+      --accent-bar-primary: 3px solid var(--primary);
+      --accent-bar-success: 3px solid var(--tertiary);
+      --accent-bar-error: 3px solid var(--error);
+      --accent-bar-warning: 3px solid var(--warning);
+
+      /* Shared tokens */
+      --positive: #198038;
+      --warning: #b28600;
+      --focus: var(--primary);
+
+      /* Type scale (Narrative) */
+      --display-size: clamp(2.125rem, 1.4rem + 2.6vw, 3.375rem);
+      --headline-size: clamp(1.5rem, 1.15rem + 1.25vw, 2.125rem);
+      --subhead-size: clamp(1.125rem, 1rem + 0.5vw, 1.375rem);
+      --body-size: clamp(1rem, 0.96rem + 0.2vw, 1.0625rem);
+      --label-size: 0.75rem;
+
+      /* Spacing scale (4pt base) */
+      --space-xs: 0.25rem;
+      --space-sm: 0.5rem;
+      --space-md: 1rem;
+      --space-lg: 1.5rem;
+      --space-xl: 2.5rem;
+      --space-2xl: 4rem;
+      --space-3xl: 6rem;
+
+      /* Motion */
+      --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+      --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+      --dur-micro: 120ms;
+      --dur-short: 220ms;
+      --dur-long: 420ms;
+    }
+
+    /* Base reset */
+    *, *::before, *::after { box-sizing: border-box; }
+    html, body {
+      overflow-x: clip;
+      margin: 0;
+      padding: 0;
+      background: var(--background);
+      color: var(--on-surface);
+      font-family: var(--font-body);
+      font-size: var(--body-size);
+      line-height: 1.55;
+      -webkit-font-smoothing: antialiased;
+    }
+    header { position: static !important; }
+
+    button, input, select, textarea {
+      font-family: inherit;
+    }
+
+    .page-grid {
+      display: grid;
+      gap: var(--space-xl);
+      padding: var(--space-lg);
+      max-width: 1200px;
+      margin: 0 auto;
+      overflow: hidden;
+    }
+    .page-grid * { min-width: 0; }
+
+    /* Focus rings (Accessibility) */
+    :focus-visible {
+      outline: 2px solid var(--focus);
+      outline-offset: 2px;
+    }
+
+    /* Carbon Typography */
+    .label {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 500;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--on-surface-variant);
+      margin: 0;
+    }
+
+    .display-title {
+      font-family: var(--font-headline);
+      font-size: var(--display-size);
+      font-weight: 300;
+      line-height: 1.15;
+      letter-spacing: 0;
+      margin: var(--space-sm) 0 var(--space-md) 0;
+      color: var(--on-surface);
+    }
+    .display-title strong { font-weight: 600; }
+
+    .section-title {
+      font-family: var(--font-headline);
+      font-size: var(--headline-size);
+      font-weight: 300;
+      line-height: 1.2;
+      margin: var(--space-xs) 0 0 0;
+      color: var(--on-surface);
+    }
+    .section-title strong { font-weight: 600; }
+
+    .subhead {
+      font-family: var(--font-headline);
+      font-size: var(--subhead-size);
+      font-weight: 600;
+      line-height: 1.3;
+      margin: 0;
+      color: var(--on-surface);
+    }
+
+    .lede {
+      font-size: var(--subhead-size);
+      font-weight: 400;
+      line-height: 1.5;
+      color: var(--on-surface-variant);
+      max-width: 65ch;
+      margin: 0 0 var(--space-lg) 0;
+    }
+
+    .prose {
+      max-width: 65ch;
+      margin: 0;
+      color: var(--on-surface);
+    }
+
+    .muted {
+      color: var(--on-surface-variant);
+      font-size: 0.9375rem;
+    }
+
+    /* Hairline Section Header */
+    .section-head {
+      border-bottom: var(--rule);
+      padding-bottom: var(--space-md);
+      margin-bottom: var(--space-lg);
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: flex-end;
+      gap: var(--space-md);
+    }
+
+    /* Top Masthead */
+    .masthead {
+      border-bottom: var(--rule);
+      padding-bottom: var(--space-xl);
+    }
+
+    .masthead-bar {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: var(--space-md);
+      padding-bottom: var(--space-md);
+      border-bottom: var(--rule);
+      margin-bottom: var(--space-lg);
+    }
+
+    .nav-links {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-md);
+    }
+
+    .nav-link {
+      background: transparent;
+      border: 0;
+      padding: var(--space-xs) 0;
+      font-size: 0.875rem;
+      font-weight: 400;
+      color: var(--on-surface-variant);
+      cursor: pointer;
+      border-bottom: 2px solid transparent;
+      transition: color var(--dur-micro) var(--ease-out), border-color var(--dur-micro) var(--ease-out);
+      min-height: 44px;
+      display: inline-flex;
+      align-items: center;
+    }
+    .nav-link:hover {
+      color: var(--primary);
+      border-bottom-color: var(--primary);
+    }
+
+    /* Asymmetric Grids */
+    .grid-8-4 {
+      display: grid;
+      grid-template-columns: minmax(0, 8fr) minmax(0, 4fr);
+      gap: var(--space-lg);
+      align-items: start;
+    }
+
+    .grid-7-5 {
+      display: grid;
+      grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
+      gap: var(--space-lg);
+      align-items: start;
+    }
+
+    .grid-3-9 {
+      display: grid;
+      grid-template-columns: minmax(0, 3.6fr) minmax(0, 8.4fr);
+      gap: var(--space-lg);
+      align-items: start;
+    }
+
+    /* Carbon Flat Gray Layers */
+    .layer {
+      background: var(--surface-container);
+      border-radius: 0;
+      padding: var(--space-md);
+    }
+    .layer-lg {
+      background: var(--surface-container);
+      border-radius: 0;
+      padding: var(--space-lg);
+    }
+    .layer .layer, .layer-lg .layer {
+      background: var(--surface-container-high);
+    }
+
+    /* KPI Grid */
+    .kpi-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: var(--space-sm);
+    }
+
+    .kpi-tile {
+      background: var(--surface-container);
+      padding: var(--space-md);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-xs);
+    }
+    .kpi-tile.is-primary {
+      border-bottom: var(--indicator);
+    }
+
+    .key-value {
+      font-family: var(--font-label);
+      font-weight: 300;
+      font-size: 1.875rem;
+      line-height: 1.1;
+      color: var(--on-surface);
+      font-variant-numeric: tabular-nums;
+    }
+
+    .kpi-sub {
+      font-size: 0.8125rem;
+      color: var(--on-surface-variant);
+    }
+
+    /* Carbon Buttons */
+    .btn-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+      align-items: center;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-sm);
+      min-height: 44px;
+      padding: var(--space-sm) var(--space-lg) var(--space-sm) var(--space-md);
+      border-radius: 0;
+      font-size: 0.9375rem;
+      font-weight: 400;
+      cursor: pointer;
+      border: 1px solid transparent;
+      text-align: left;
+      transition: background-color var(--dur-micro) var(--ease-out), color var(--dur-micro) var(--ease-out), border-color var(--dur-micro) var(--ease-out);
+    }
+    .btn-compact {
+      min-height: 40px;
+      padding: var(--space-xs) var(--space-md);
+      font-size: 0.875rem;
+    }
+    .btn-primary {
+      background: var(--primary);
+      color: var(--on-primary);
+    }
+    .btn-primary:hover:not(:disabled) {
+      background: color-mix(in srgb, var(--primary), var(--on-surface) 22%);
+    }
+    .btn-secondary {
+      background: var(--background);
+      color: var(--primary);
+      border-color: var(--primary);
+    }
+    .btn-secondary:hover:not(:disabled) {
+      background: var(--surface-container);
+    }
+    .btn-ghost {
+      background: transparent;
+      color: var(--primary);
+      padding-left: var(--space-sm);
+      padding-right: var(--space-sm);
+    }
+    .btn-ghost:hover:not(:disabled) {
+      background: var(--surface-container);
+    }
+    .btn-danger-outline {
+      background: var(--background);
+      color: var(--error);
+      border-color: var(--error);
+    }
+    .btn-danger-outline:hover:not(:disabled) {
+      background: var(--surface-container);
+    }
+    .btn:disabled {
+      opacity: 0.5;
+      cursor: not-allowed;
+    }
+
+    /* Tags (only elements using --rounded-full per Carbon) */
+    .tag {
+      display: inline-flex;
+      align-items: center;
+      height: 24px;
+      padding: 0 var(--space-sm);
+      border-radius: var(--rounded-full);
+      background: var(--primary-container);
+      color: var(--on-primary-container);
+      font-size: 0.75rem;
+      font-weight: 400;
+      white-space: nowrap;
+    }
+    .tag-neutral {
+      background: var(--surface-container-high);
+      color: var(--on-surface);
+    }
+    .tag-success {
+      background: var(--tertiary);
+      color: var(--on-primary);
+    }
+    .tag-error {
+      background: var(--error);
+      color: var(--on-error);
+    }
+    .tag-warning {
+      background: var(--warning);
+      color: var(--on-primary);
+    }
+
+    /* Tables */
+    .table-wrap {
+      width: 100%;
+      overflow-x: auto;
+    }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.875rem;
+    }
+    thead th {
+      background: var(--surface-container-high);
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 500;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--on-surface);
+      text-align: left;
+      padding: var(--space-sm) var(--space-md);
+      border-bottom: var(--rule);
+    }
+    tbody td {
+      padding: var(--space-sm) var(--space-md);
+      border-bottom: var(--rule);
+      vertical-align: top;
+    }
+    tbody tr:nth-child(even) {
+      background: var(--surface-container-low);
+    }
+    .num-cell {
+      font-family: var(--font-label);
+      text-align: right;
+      font-variant-numeric: tabular-nums;
+      white-space: nowrap;
+    }
+
+    /* Code blocks */
+    pre.code-block {
+      margin: 0;
+      padding: var(--space-md);
+      background: var(--surface-container);
+      border-left: var(--accent-bar-primary);
+      font-family: var(--font-label);
+      font-size: 0.8125rem;
+      line-height: 1.55;
+      color: var(--on-surface);
+      overflow-x: auto;
+      white-space: pre;
+    }
+    code.inline-code {
+      font-family: var(--font-label);
+      font-size: 0.85em;
+      background: var(--surface-container);
+      padding: 0.1em 0.35em;
+      color: var(--on-surface);
+    }
+
+    /* Checklist & Notification Strips */
+    .strip {
+      background: var(--surface-container);
+      padding: var(--space-md);
+      border-left: var(--accent-bar-primary);
+    }
+    .strip-success { border-left: var(--accent-bar-success); }
+    .strip-error { border-left: var(--accent-bar-error); }
+    .strip-warning { border-left: var(--accent-bar-warning); }
+
+    .rule-list > * + * {
+      border-top: var(--rule);
+      padding-top: var(--space-sm);
+      margin-top: var(--space-sm);
+    }
+
+    /* Milestone Banner */
+    .milestone-banner {
+      background: var(--surface-container);
+      padding: var(--space-lg);
+      border-left: 4px solid var(--primary);
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: var(--space-md);
+      margin-bottom: var(--space-lg);
+    }
+    .milestone-banner.is-advanced {
+      border-left-color: var(--data-2);
+    }
+
+    /* Adaptive Card Grid + Container Queries */
+    .card-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(320px, 100%), 1fr));
+      gap: var(--space-md);
+    }
+
+    .card-wrapper {
+      container-type: inline-size;
+      display: flex;
+    }
+
+    .topic-card {
+      background: var(--surface-container);
+      padding: var(--space-md);
+      width: 100%;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: var(--space-md);
+      border-bottom: 2px solid transparent;
+      transition: background-color var(--dur-micro) var(--ease-out), border-color var(--dur-micro) var(--ease-out);
+    }
+    .topic-card.is-done {
+      border-bottom-color: var(--tertiary);
+    }
+
+    .topic-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: var(--space-sm);
+    }
+
+    .topic-meta {
+      display: grid;
+      gap: var(--space-sm);
+    }
+
+    @container (min-width: 340px) {
+      .topic-actions {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        gap: var(--space-sm);
+      }
+    }
+    @container (max-width: 339px) {
+      .topic-actions {
+        display: grid;
+        grid-template-columns: 1fr;
+        gap: var(--space-sm);
+      }
+    }
+
+    .topic-actions {
+      border-top: var(--rule);
+      padding-top: var(--space-sm);
+    }
+
+    .check-label {
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-sm);
+      min-height: 44px;
+      cursor: pointer;
+      font-size: 0.875rem;
+      color: var(--on-surface);
+      user-select: none;
+    }
+    .check-label input[type="checkbox"] {
+      width: 18px;
+      height: 18px;
+      accent-color: var(--primary);
+      cursor: pointer;
+      margin: 0;
+    }
+
+    /* Sliding Window Visualizer */
+    .sw-array {
+      display: grid;
+      grid-template-columns: repeat(10, minmax(0, 1fr));
+      gap: var(--space-xs);
+      margin: var(--space-md) 0;
+    }
+
+    .sw-cell {
+      background: var(--background);
+      border: 1px solid var(--outline-variant);
+      padding: var(--space-sm) var(--space-xs);
+      text-align: center;
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-xs);
+      transition: background-color var(--dur-micro) var(--ease-out), border-color var(--dur-micro) var(--ease-out), transform var(--dur-micro) var(--ease-out);
+    }
+    .sw-cell.in-window {
+      background: var(--primary-container);
+      border-color: var(--primary);
+      border-bottom: 3px solid var(--primary);
+    }
+    .sw-cell.is-entering {
+      box-shadow: inset 0 0 0 2px var(--tertiary);
+    }
+    .sw-cell.is-leaving {
+      background: var(--surface-container-high);
+      border-color: var(--error);
+      border-bottom: 3px solid var(--error);
+    }
+    .sw-idx {
+      font-family: var(--font-label);
+      font-size: 0.75rem;
+      color: var(--on-surface-variant);
+    }
+    .sw-val {
+      font-family: var(--font-label);
+      font-size: 1.125rem;
+      font-weight: 600;
+      color: var(--on-surface);
+    }
+    .sw-badge {
+      font-family: var(--font-label);
+      font-size: 0.75rem;
+      min-height: 1rem;
+      color: var(--on-surface-variant);
+    }
+
+    /* Form Controls (Carbon inputs) */
+    .field-group {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-xs);
+    }
+    .field-label {
+      font-size: 0.75rem;
+      font-weight: 500;
+      color: var(--on-surface-variant);
+      font-family: var(--font-label);
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+    }
+    .carbon-select {
+      height: 40px;
+      background: var(--background);
+      border: 0;
+      border-bottom: var(--field-rule);
+      padding: 0 var(--space-xl) 0 var(--space-md);
+      font-size: 0.9375rem;
+      color: var(--on-surface);
+      cursor: pointer;
+    }
+
+    .controls-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: flex-end;
+      gap: var(--space-md);
+    }
+
+    /* Practice Tabs & Filters */
+    .tab-bar {
+      display: flex;
+      flex-wrap: wrap;
+      border-bottom: var(--rule);
+      gap: var(--space-lg);
+      margin-bottom: var(--space-lg);
+    }
+
+    .tab-btn {
+      background: transparent;
+      border: 0;
+      border-bottom: 2px solid transparent;
+      padding: var(--space-sm) var(--space-xs);
+      min-height: 44px;
+      font-size: 0.9375rem;
+      font-weight: 400;
+      color: var(--on-surface-variant);
+      cursor: pointer;
+      transition: color var(--dur-micro) var(--ease-out), border-color var(--dur-micro) var(--ease-out);
+    }
+    .tab-btn:hover {
+      color: var(--on-surface);
+    }
+    .tab-btn.is-active {
+      color: var(--on-surface);
+      font-weight: 600;
+      border-bottom-color: var(--primary);
+    }
+
+    .filter-row {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: var(--space-md);
+      margin-bottom: var(--space-lg);
+    }
+
+    .filter-group {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-xs);
+    }
+
+    .filter-pill {
+      min-height: 40px;
+      padding: var(--space-xs) var(--space-md);
+      background: var(--surface-container);
+      color: var(--on-surface);
+      border: 1px solid transparent;
+      cursor: pointer;
+      font-size: 0.875rem;
+      transition: background-color var(--dur-micro) var(--ease-out), border-color var(--dur-micro) var(--ease-out);
+    }
+    .filter-pill:hover {
+      background: var(--surface-container-high);
+    }
+    .filter-pill.is-active {
+      background: var(--primary-container);
+      color: var(--on-primary-container);
+      border-bottom: var(--indicator);
+      font-weight: 600;
+    }
+
+    /* MCQ Cards */
+    .mcq-list {
+      display: grid;
+      gap: var(--space-lg);
+    }
+    .mcq-card {
+      background: var(--surface-container);
+      padding: var(--space-lg);
+      display: grid;
+      gap: var(--space-md);
+    }
+    .mcq-header {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: var(--space-sm);
+      border-bottom: var(--rule);
+      padding-bottom: var(--space-sm);
+    }
+    .mcq-options {
+      display: grid;
+      gap: var(--space-xs);
+    }
+    .mcq-option {
+      display: flex;
+      align-items: flex-start;
+      gap: var(--space-sm);
+      background: var(--background);
+      border: 1px solid var(--outline-variant);
+      padding: var(--space-sm) var(--space-md);
+      min-height: 44px;
+      cursor: pointer;
+      text-align: left;
+      width: 100%;
+      font-size: 0.9375rem;
+      color: var(--on-surface);
+      transition: background-color var(--dur-micro) var(--ease-out), border-color var(--dur-micro) var(--ease-out);
+    }
+    .mcq-option:hover:not(:disabled) {
+      background: var(--surface-container-high);
+    }
+    .mcq-option.is-selected {
+      background: var(--primary-container);
+      border-color: var(--primary);
+      border-left: 3px solid var(--primary);
+      font-weight: 500;
+    }
+    .mcq-option.is-correct {
+      background: var(--background);
+      border-color: var(--tertiary);
+      border-left: 3px solid var(--tertiary);
+    }
+    .mcq-option.is-wrong {
+      background: var(--background);
+      border-color: var(--error);
+      border-left: 3px solid var(--error);
+    }
+    .opt-key {
+      font-family: var(--font-label);
+      font-weight: 600;
+      min-width: 1.5rem;
+      color: var(--on-surface-variant);
+    }
+
+    /* Coding Workbench */
+    .problem-list {
+      display: grid;
+      gap: var(--space-xs);
+    }
+    .problem-item {
+      width: 100%;
+      text-align: left;
+      background: var(--surface-container);
+      border: 0;
+      border-left: 3px solid transparent;
+      padding: var(--space-md);
+      min-height: 44px;
+      cursor: pointer;
+      display: grid;
+      gap: var(--space-xs);
+      transition: background-color var(--dur-micro) var(--ease-out), border-color var(--dur-micro) var(--ease-out);
+    }
+    .problem-item:hover {
+      background: var(--surface-container-high);
+    }
+    .problem-item.is-active {
+      background: var(--primary-container);
+      border-left-color: var(--primary);
+    }
+
+    .code-editor {
+      width: 100%;
+      min-height: 270px;
+      padding: var(--space-md);
+      background: var(--background);
+      border: 1px solid var(--outline-variant);
+      border-bottom: var(--field-rule);
+      font-family: var(--font-label);
+      font-size: 0.875rem;
+      line-height: 1.55;
+      color: var(--on-surface);
+      resize: vertical;
+      tab-size: 4;
+    }
+
+    .verdict-box {
+      background: var(--background);
+      border: 1px solid var(--outline-variant);
+      border-left: 4px solid var(--primary);
+      padding: var(--space-md);
+      display: grid;
+      gap: var(--space-md);
+    }
+    .verdict-box.is-ac { border-left-color: var(--tertiary); }
+    .verdict-box.is-wa { border-left-color: var(--warning); }
+    .verdict-box.is-ce { border-left-color: var(--error); }
+
+    .hidden { display: none !important; }
+
+    /* Highlight Banner for jump target */
+    .pulse-target {
+      animation: carbonFlash var(--dur-long) var(--ease-out);
+    }
+    @keyframes carbonFlash {
+      0% { outline: 2px solid var(--primary); outline-offset: 4px; }
+      100% { outline: 2px solid transparent; outline-offset: 4px; }
+    }
+
+    /* Footer */
+    footer {
+      border-top: var(--rule);
+      padding-top: var(--space-lg);
+      padding-bottom: var(--space-xl);
+      color: var(--on-surface-variant);
+      font-size: 0.875rem;
+    }
+
+    /* Responsive */
+    @media (max-width: 900px) {
+      .grid-8-4, .grid-7-5, .grid-3-9 {
+        grid-template-columns: 1fr;
+      }
+      .sw-array {
+        grid-template-columns: repeat(5, minmax(0, 1fr));
+      }
+    }
+    @media (max-width: 640px) {
+      .page-grid {
+        padding: var(--space-md);
+        gap: var(--space-lg);
+      }
+      .kpi-grid {
+        grid-template-columns: 1fr;
+      }
+      .sw-array {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+      .btn-row .btn {
+        width: 100%;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+      }
+    }
+  </style>
+ </head>
+ <body>
+  <div class="page-grid">
+   <!-- MASTHEAD & KPI SUMMARY -->
+   <header class="masthead">
+    <div class="masthead-bar">
+     <p class="label">CẨM NANG ÔN LUYỆN HSG TIN HỌC THPT · CHUẨN G++ -STD=C++17</p>
+     <nav class="nav-links" aria-label="Điều hướng nhanh">
+      <button type="button" class="nav-link" onclick="scrollToSection('sec-strategy')">Chiến thuật thi</button> <button type="button" class="nav-link" onclick="scrollToSection('sec-basic')">Mốc Cơ bản</button> <button type="button" class="nav-link" onclick="scrollToSection('sec-sliding-lab')">Mô phỏng Cửa sổ trượt</button> <button type="button" class="nav-link" onclick="scrollToSection('sec-advanced')">Mốc Nâng cao</button> <button type="button" class="nav-link" onclick="scrollToSection('practice-lab')">Khu vực Luyện tập</button>
+     </nav>
+    </div>
+    <div class="grid-8-4">
+     <div>
+      <p class="label">LỘ TRÌNH 12 CHUYÊN ĐỀ TRỌNG TÂM · TỈNH / QUỐC GIA (VOI)</p>
+      <h1 class="display-title">Cẩm nang Ôn luyện <strong>HSG Tin học THPT</strong> chuẩn <strong>C++17</strong></h1>
+      <p class="lede">Hệ thống hóa tư duy giải thuật từ nền tảng Mảng, Số học, Cửa sổ trượt đến Quy hoạch động, Đồ thị và Segment Tree — tích hợp trình mô phỏng trực quan và hệ thống chấm bài tự động ngay trên trình duyệt.</p>
+      <div class="btn-row">
+       <button type="button" class="btn btn-primary" onclick="startPractice('basic', 'all')"> <i data-lucide="play" style="width:16px;height:16px;" aria-hidden="true"></i> Bắt đầu luyện — Mốc Cơ bản </button> <button type="button" class="btn btn-secondary" onclick="startPractice('advanced', 'all')"> <i data-lucide="terminal" style="width:16px;height:16px;" aria-hidden="true"></i> Bắt đầu luyện — Mốc Nâng cao </button>
+      </div>
+     </div>
+     <aside aria-label="Thống kê tiến độ học tập">
+      <div class="kpi-grid">
+       <div class="kpi-tile is-primary">
+        <span class="label">Chuyên đề đã ôn</span> <span class="key-value" id="kpi-topics">0/12</span> <span class="kpi-sub">Đánh dấu theo lộ trình</span>
+       </div>
+       <div class="kpi-tile">
+        <span class="label">Trắc nghiệm đúng</span> <span class="key-value" id="kpi-mcq">0/10</span> <span class="kpi-sub">10 điểm / câu đúng</span>
+       </div>
+       <div class="kpi-tile">
+        <span class="label">Bài Code C++17 AC</span> <span class="key-value" id="kpi-code">0/6</span> <span class="kpi-sub">Đạt toàn bộ 4/4 test</span>
+       </div>
+       <div class="kpi-tile">
+        <span class="label">Tổng điểm tích lũy</span> <span class="key-value" id="kpi-total">0/160</span> <span class="kpi-sub" id="kpi-rank-label">Mức độ: Khởi động</span>
+       </div>
+      </div>
+     </aside>
+    </div>
+   </header>
+   <!-- SECTION 1: CHUẨN C++17 & CHIẾN THUẬT PHÒNG THI -->
+   <section id="sec-strategy" aria-labelledby="heading-strategy">
+    <div class="section-head">
+     <div>
+      <p class="label">PHẦN I · THIẾT LẬP MÔI TRƯỜNG &amp; CHIẾN LƯỢC LÀM BÀI</p>
+      <h2 class="section-title" id="heading-strategy">Chuẩn nhập xuất <strong>C++17</strong> &amp; Chiến thuật <strong>ăn điểm Subtask</strong></h2>
+     </div>
+     <span class="tag">Cần nắm trước khi viết code</span>
+    </div>
+    <div class="grid-7-5">
+     <div class="layer-lg" style="display:grid; gap:var(--space-md);">
+      <div>
+       <p class="label">NGƯỠNG TỐC ĐỘ &amp; KHUNG NHẬP XUẤT CHUẨN</p>
+       <h3 class="subhead" style="margin-top:var(--space-xs);">Ước lượng độ phức tạp trước khi cài đặt</h3>
+       <p class="muted" style="margin:var(--space-xs) 0 0 0;">Với Time Limit 1 giây trên máy chấm chuẩn (như VNOJ hoặc máy thi VOI), ngưỡng an toàn nằm quanh <code class="inline-code">10^8</code> đến <code class="inline-code">3×10^8</code> phép tính cơ bản. Đọc giới hạn <code class="inline-code">N</code> để chọn thuật toán phù hợp thay vì đoán mò.</p>
+      </div>
+      <div class="table-wrap">
+       <table>
+        <thead>
+         <tr>
+          <th>Giới hạn N</th>
+          <th>Độ phức tạp mục tiêu</th>
+          <th>Thuật toán tiêu biểu</th>
+         </tr>
+        </thead>
+        <tbody>
+         <tr>
+          <td class="num-cell" style="text-align:left;">N ≤ 10</td>
+          <td class="num-cell" style="text-align:left;">O(N!) / O(2^N · N)</td>
+          <td>Sinh hoán vị, Quay lui (Backtracking)</td>
+         </tr>
+         <tr>
+          <td class="num-cell" style="text-align:left;">N ≤ 20</td>
+          <td class="num-cell" style="text-align:left;">O(2^N) / O(N · 2^N)</td>
+          <td>Bitmask, DP trạng thái</td>
+         </tr>
+         <tr>
+          <td class="num-cell" style="text-align:left;">N ≤ 5000</td>
+          <td class="num-cell" style="text-align:left;">O(N²)</td>
+          <td>DP bảng 2D, 2 vòng lặp lồng (Subtask 1–2)</td>
+         </tr>
+         <tr>
+          <td class="num-cell" style="text-align:left;">N ≤ 10^5 – 10^6</td>
+          <td class="num-cell" style="text-align:left;">O(N log N) / O(N)</td>
+          <td>Sort, Binary Search, Sliding Window, BIT / SegTree</td>
+         </tr>
+        </tbody>
+       </table>
+      </div>
+      <pre class="code-block">#include &lt;bits/stdc++.h&gt;
+using namespace std;
+
+int main() {
+    ios_base::sync_with_stdio(false);
+    cin.tie(nullptr);
+    // Nếu đề thi HSG yêu cầu đọc/ghi file:
+    // freopen("BAI1.INP", "r", stdin);
+    // freopen("BAI1.OUT", "w", stdout);
+
+    int n;
+    if (!(cin &gt;&gt; n)) return 0;
+    vector&lt;long long&gt; a(n + 1); // Đánh chỉ số 1..n thuận tiện cho Prefix Sum &amp; BIT
+    return 0;
+}</pre>
+      <p class="muted" style="margin:0;">Lưu ý từ kinh nghiệm thi VOI (VNOI Wiki): Khi dùng <code class="inline-code">#include &lt;bits/stdc++.h&gt;</code>, tránh đặt biến toàn cục trùng tên hàm thư viện toán học như <code class="inline-code">y1</code>, <code class="inline-code">j0</code>, <code class="inline-code">next</code>, <code class="inline-code">left</code> — hãy bọc trong <code class="inline-code">namespace</code> hoặc đặt tên rõ nghĩa.</p>
+     </div>
+     <div style="display:grid; gap:var(--space-md);">
+      <div class="strip">
+       <p class="label">QUY TRÌNH 4 BƯỚC ĂN ĐIỂM SUBTASK &amp; STRESS-TEST</p>
+       <div class="rule-list" style="margin-top:var(--space-sm);">
+        <div>
+         <strong>1. Code vét cạn lấy điểm Subtask nhỏ trước:</strong> Với bài khó, cài ngay thuật toán duyệt <code class="inline-code">O(N²)</code> hoặc quay lui để chắc chắn giữ điểm nền và kiểm chứng mình hiểu đúng đề.
+        </div>
+        <div>
+         <strong>2. Tối ưu hóa bằng kỹ thuật lặp lại:</strong> Tìm phần tính toán dư thừa (tổng đoạn lặp lại → Prefix Sum / Sliding Window; tìm kiếm tuyến tính → Binary Search).
+        </div>
+        <div>
+         <strong>3. Tự viết trình sinh test (Stress-test):</strong> Sinh ngẫu nhiên <code class="inline-code">10^4</code> bộ test nhỏ để so kết quả giữa code vét cạn (chắc chắn đúng) và code tối ưu (dễ sai biên).
+        </div>
+        <div>
+         <strong>4. Đánh giá đánh đổi thời gian phòng thi:</strong> Một thuật toán <code class="inline-code">O(N log² N)</code> đúng và code nhanh đôi khi hiệu quả hơn việc cố tối ưu xuống <code class="inline-code">O(N)</code> nhưng cài đặt phức tạp và mất thời gian debug.
+        </div>
+       </div>
+      </div>
+      <div class="layer">
+       <p class="label">CHECKLIST 6 ĐIỂM TRƯỚC KHI NỘP BÀI</p>
+       <ul style="margin:var(--space-sm) 0 0 0; padding-left:var(--space-lg); display:grid; gap:var(--space-xs); font-size:0.9375rem;">
+        <li>Kiểu <code class="inline-code">long long</code> cho tổng, tích, và trung gian (<code class="inline-code">i &lt;= n / i</code>, <code class="inline-code">a / gcd * b</code>).</li>
+        <li>Không khởi tạo <code class="inline-code">max = 0</code> khi mảng có thể chứa toàn số âm.</li>
+        <li>Hàm <code class="inline-code">cmp</code> trong <code class="inline-code">sort</code> dùng <code class="inline-code">&lt;</code> hoặc <code class="inline-code">&gt;</code> (strict weak ordering), tuyệt đối không dùng <code class="inline-code">&lt;=</code>.</li>
+        <li>Reset toàn bộ mảng đếm, đồ thị, biến phụ khi xử lý nhiều bộ test (multitest).</li>
+        <li>Không dùng <code class="inline-code">cin.ignore()</code> bừa bãi nếu chưa đọc kết thúc dòng trước <code class="inline-code">getline()</code>.</li>
+        <li>Kiểm tra đúng tên file <code class="inline-code">.INP</code> / <code class="inline-code">.OUT</code> theo quy định sở GD&amp;ĐT hoặc đề thi.</li>
+       </ul>
+      </div>
+     </div>
+    </div>
+   </section>
+   <!-- SECTION 2A: MỐC CƠ BẢN (CHUYÊN ĐỀ 01 - 06) -->
+   <section id="sec-basic" aria-labelledby="heading-basic">
+    <div class="section-head">
+     <div>
+      <p class="label">PHẦN II · LỘ TRÌNH HỌC TẬP TỪ NỀN TẢNG</p>
+      <h2 class="section-title" id="heading-basic">Mốc 1: <strong>Kiến thức Cơ bản</strong> &amp; Nền tảng Thi Tỉnh (CĐ 01 – 06)</h2>
+     </div>
+     <span class="tag">Giai đoạn Nền tảng &amp; Trọng tâm 1</span>
+    </div>
+    <div class="milestone-banner">
+     <div style="max-width:65ch;">
+      <p class="label">MỤC TIÊU MỐC CƠ BẢN</p>
+      <p style="margin:var(--space-xs) 0 0 0;">Làm chủ STL cơ bản, sắp xếp, số học Euclid/Eratosthenes, xử lý xâu, Prefix Sum, Cửa sổ trượt <code class="inline-code">O(n)</code> và Binary Search trên đáp án — đủ sức giải quyết 60%–80% điểm đề HSG cấp Tỉnh/Thành phố.</p>
+     </div>
+     <button type="button" class="btn btn-primary" onclick="startPractice('basic', 'all')"> <i data-lucide="play" style="width:16px;height:16px;" aria-hidden="true"></i> Bắt đầu luyện — Mốc Cơ bản </button>
+    </div>
+    <div class="card-grid" id="grid-basic-topics"></div>
+   </section>
+   <!-- INTERACTIVE ANCHOR: SLIDING WINDOW VISUALIZER -->
+   <section id="sec-sliding-lab" aria-labelledby="heading-sw-lab">
+    <div class="section-head">
+     <div>
+      <p class="label">MINH HỌA TRỰC QUAN · CHUYÊN ĐỀ 05</p>
+      <h2 class="section-title" id="heading-sw-lab">Tại sao <strong>Cửa sổ trượt</strong> giảm độ phức tạp từ <strong>O(n·k)</strong> xuống <strong>O(n)</strong>?</h2>
+     </div>
+     <span class="tag">Ví dụ gốc: n = 10, a = [1, 4, 6, 5, 1, 2, 3, 4, 6, 1]</span>
+    </div>
+    <div class="layer-lg">
+     <div class="grid-8-4" style="align-items:end;">
+      <div class="controls-row">
+       <div class="field-group">
+        <label for="sw-k-select" class="field-label">Độ dài cửa sổ (k)</label> <select id="sw-k-select" class="carbon-select" onchange="setWindowSize(this.value)"> <option value="2">k = 2 phần tử</option> <option value="3" selected>k = 3 phần tử (chuẩn giáo trình)</option> <option value="4">k = 4 phần tử</option> <option value="5">k = 5 phần tử</option> </select>
+       </div>
+       <div class="btn-row">
+        <button type="button" class="btn btn-compact btn-secondary" onclick="swPrevStep()">Lùi bước</button> <button type="button" class="btn btn-compact btn-primary" onclick="swNextStep()">Bước tiếp</button> <button type="button" class="btn btn-compact btn-secondary" id="sw-autoplay-btn" onclick="swToggleAuto()">Chạy tự động</button> <button type="button" class="btn btn-compact btn-ghost" onclick="swReset()">Đặt lại</button>
+       </div>
+      </div>
+      <div class="kpi-grid">
+       <div class="kpi-tile is-primary" style="background:var(--background);">
+        <span class="label">Tổng cửa sổ hiện tại</span> <span class="key-value" id="sw-cur-sum">11</span> <span class="kpi-sub" id="sw-range-label">Đoạn chỉ số [0..2]</span>
+       </div>
+       <div class="kpi-tile" style="background:var(--background);">
+        <span class="label">Tổng lớn nhất ghi nhận</span> <span class="key-value" id="sw-max-sum">11</span> <span class="kpi-sub" id="sw-ops-label">Phép tính O(n): 3 | Vét cạn: 3</span>
+       </div>
+      </div>
+     </div>
+     <div class="sw-array" id="sw-array-container" aria-live="polite"></div>
+     <div class="grid-7-5" style="margin-top:var(--space-md);">
+      <div class="strip" style="background:var(--background);" id="sw-formula-box">
+       <p class="label">TRẠNG THÁI TÍNH TOÁN TẠI BƯỚC HIỆN TẠI</p>
+       <p id="sw-formula-text" style="margin:var(--space-xs) 0 0 0; font-family:var(--font-label); font-size:0.9375rem;">Khởi tạo cửa sổ đầu tiên: S = 1 + 4 + 6 = 11</p>
+      </div>
+      <div class="strip" style="background:var(--background); border-left-color:var(--outline);">
+       <p class="label">SO SÁNH HIỆU NĂNG VỚI N = 10^5, K = N/2</p>
+       <p style="margin:var(--space-xs) 0 0 0; font-size:0.9375rem;">Vét cạn lặp lại tốn <code class="inline-code">n·k ≈ 5×10^9</code> phép tính (chắc chắn <strong>TLE</strong>). Cửa sổ trượt chỉ trừ 1 phần tử rời đi (<code class="inline-code">a[i-k]</code>) và cộng 1 phần tử mới vào (<code class="inline-code">a[i]</code>) — tổng cộng <code class="inline-code">n = 10^5</code> phép tính (<strong>AC</strong>).</p>
+      </div>
+     </div>
+    </div>
+   </section>
+   <!-- SECTION 2B: MỐC NÂNG CAO (CHUYÊN ĐỀ 07 - 12) -->
+   <section id="sec-advanced" aria-labelledby="heading-advanced">
+    <div class="section-head">
+     <div>
+      <p class="label">PHẦN III · TỐI ƯU HÓA &amp; CẤU TRÚC DỮ LIỆU CHUYÊN SÂU</p>
+      <h2 class="section-title" id="heading-advanced">Mốc 2: <strong>Kiến thức Nâng cao</strong> &amp; Chinh phục VOI (CĐ 07 – 12)</h2>
+     </div>
+     <span class="tag">Giai đoạn Trọng tâm cao &amp; Nâng cao</span>
+    </div>
+    <div class="milestone-banner is-advanced">
+     <div style="max-width:65ch;">
+      <p class="label">MỤC TIÊU MỐC NÂNG CAO</p>
+      <p style="margin:var(--space-xs) 0 0 0;">Chinh phục Tham lam có chứng minh, Quay lui cắt nhánh, Quy hoạch động, Đồ thị BFS/DFS/Dijkstra, Deque đơn điệu, Multiset và Fenwick Tree / Segment Tree Lazy cho các bài phân loại HSG Tỉnh, Duyên hải và HSGQG.</p>
+     </div>
+     <button type="button" class="btn btn-primary" onclick="startPractice('advanced', 'all')"> <i data-lucide="terminal" style="width:16px;height:16px;" aria-hidden="true"></i> Bắt đầu luyện — Mốc Nâng cao </button>
+    </div>
+    <div class="card-grid" id="grid-advanced-topics"></div>
+   </section>
+   <!-- SECTION 3: KHU VỰC LUYỆN TẬP TƯƠNG TÁC & CHẤM ĐIỂM TỰ ĐỘNG -->
+   <section id="practice-lab" aria-labelledby="heading-practice">
+    <div class="section-head">
+     <div>
+      <p class="label">PHẦN IV · HỆ THỐNG BÀI TẬP TƯƠNG TÁC &amp; CHẤM TỰ ĐỘNG</p>
+      <h2 class="section-title" id="heading-practice">Phòng Luyện tập <strong>C++17</strong> &amp; Chấm Test Tự động</h2>
+     </div>
+     <div class="btn-row">
+      <button type="button" class="btn btn-compact btn-secondary" onclick="exportProgress()"> <i data-lucide="download" style="width:15px;height:15px;" aria-hidden="true"></i> Xuất tiến độ (.txt) </button> <button type="button" class="btn btn-compact btn-danger-outline" id="btn-reset-all" onclick="resetAllProgress(this)"> Đặt lại kết quả </button>
+     </div>
+    </div>
+    <div class="filter-row">
+     <div class="filter-group" role="group" aria-label="Lọc theo mốc kiến thức">
+      <button type="button" class="filter-pill is-active" id="filter-all" onclick="setMilestoneFilter('all')">Tất cả bài tập (16)</button> <button type="button" class="filter-pill" id="filter-basic" onclick="setMilestoneFilter('basic')">Mốc Cơ bản · CĐ 01–06 (8)</button> <button type="button" class="filter-pill" id="filter-advanced" onclick="setMilestoneFilter('advanced')">Mốc Nâng cao · CĐ 07–12 (8)</button>
+     </div>
+     <div id="practice-status-summary" class="label" style="color:var(--on-surface);">Đang hiển thị: Tất cả 10 trắc nghiệm &amp; 6 bài thực hành C++17</div>
+    </div>
+    <div class="tab-bar" role="tablist" aria-label="Chuyển đổi dạng bài tập">
+     <button type="button" class="tab-btn is-active" id="tab-btn-mcq" role="tab" aria-selected="true" onclick="setPracticeMode('mcq')"> Phần A: Trắc nghiệm Kiến thức &amp; Bẫy C++17 (10 câu) </button> <button type="button" class="tab-btn" id="tab-btn-code" role="tab" aria-selected="false" onclick="setPracticeMode('code')"> Phần B: Thực hành Thuật toán C++17 — Chấm Test (6 bài) </button> <button type="button" class="tab-btn" id="tab-btn-both" role="tab" aria-selected="false" onclick="setPracticeMode('both')"> Hiển thị cả Trắc nghiệm &amp; Thực hành </button>
+    </div>
+    <!-- PART A: MCQ -->
+    <div id="panel-mcq">
+     <div class="layer" style="display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center; gap:var(--space-md); margin-bottom:var(--space-lg);">
+      <div>
+       <p class="label">TRẮC NGHIỆM KIẾN THỨC CHUYÊN SÂU</p>
+       <p style="margin:var(--space-xs) 0 0 0; font-size:0.9375rem;">Chọn đáp án và nhấn <strong>Chấm câu này</strong> để nhận phản hồi tức thì, hoặc làm hết rồi nhấn <strong>Chấm toàn bộ trắc nghiệm đang lọc</strong>.</p>
+      </div>
+      <button type="button" class="btn btn-primary" onclick="gradeAllVisibleMcq()"> <i data-lucide="check-square" style="width:16px;height:16px;" aria-hidden="true"></i> Chấm toàn bộ trắc nghiệm </button>
+     </div>
+     <div class="mcq-list" id="mcq-container"></div>
+    </div>
+    <!-- PART B: C++17 ALGORITHM PRACTICE -->
+    <div id="panel-code" class="hidden" style="margin-top:var(--space-xl);">
+     <div class="grid-3-9">
+      <div>
+       <p class="label" style="margin-bottom:var(--space-sm);">DANH SÁCH BÀI THỰC HÀNH C++17</p>
+       <div class="problem-list" id="problem-list-container"></div>
+      </div>
+      <div class="layer-lg" id="code-workbench" style="display:grid; gap:var(--space-md);">
+       <div style="display:flex; flex-wrap:wrap; justify-content:space-between; align-items:flex-start; gap:var(--space-sm); border-bottom:var(--rule); padding-bottom:var(--space-md);">
+        <div>
+         <p class="label" id="prob-meta-label">BÀI 01 · MỐC CƠ BẢN · CĐ 05</p>
+         <h3 class="subhead" id="prob-title" style="margin-top:var(--space-xs);">Tên bài toán</h3>
+        </div>
+        <span class="tag tag-neutral" id="prob-status-badge">Chưa nộp</span>
+       </div>
+       <div id="prob-statement" style="display:grid; gap:var(--space-sm);"></div>
+       <div class="grid-7-5" style="gap:var(--space-md);">
+        <div class="strip" style="background:var(--background);">
+         <p class="label">VÍ DỤ MẪU (INPUT → OUTPUT)</p>
+         <pre id="prob-sample" style="margin:var(--space-xs) 0 0 0; font-family:var(--font-label); font-size:0.8125rem; white-space:pre-wrap;"></pre>
+        </div>
+        <div class="strip" style="background:var(--background); border-left-color:var(--outline);">
+         <p class="label">RÀNG BUỘC &amp; SUBTASK</p>
+         <p id="prob-constraints" style="margin:var(--space-xs) 0 0 0; font-size:0.875rem;"></p>
+        </div>
+       </div>
+       <div class="field-group">
+        <label for="cpp-editor" class="field-label"> MÃ NGUỒN C++17 (VIẾT PHẦN THÂN HÀM THUẬT TOÁN — HỖ TRỢ VECTOR, DEQUE, SORT, MIN/MAX, BITWISE) </label> <textarea id="cpp-editor" class="code-editor" spellcheck="false" oninput="onEditorInput()"></textarea>
+       </div>
+       <div class="btn-row">
+        <button type="button" class="btn btn-primary" onclick="runAndGradeCode()"> <i data-lucide="play" style="width:16px;height:16px;" aria-hidden="true"></i> Chạy &amp; Chấm bài C++17 </button> <button type="button" class="btn btn-secondary" onclick="toggleHint()"> Hiện / Ẩn gợi ý thuật toán </button> <button type="button" class="btn btn-secondary" onclick="toggleReferenceSolution()"> Xem đáp án C++17 chuẩn </button> <button type="button" class="btn btn-ghost" onclick="restoreStarterCode()"> Khôi phục khung ban đầu </button>
+       </div>
+       <div id="prob-hint-box" class="strip strip-warning hidden" style="background:var(--background);">
+        <p class="label">GỢI Ý TƯ DUY THUẬT TOÁN</p>
+        <p id="prob-hint-text" style="margin:var(--space-xs) 0 0 0;"></p>
+       </div>
+       <div id="prob-verdict-box" class="verdict-box hidden" aria-live="polite">
+        <div style="display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center; gap:var(--space-sm);">
+         <div>
+          <p class="label">KẾT QUẢ CHẤM TỰ ĐỘNG</p>
+          <h4 class="subhead" id="verdict-headline" style="margin-top:var(--space-xs);">—</h4>
+         </div>
+         <span class="tag" id="verdict-score-tag">0 / 4 Test</span>
+        </div>
+        <p id="verdict-feedback" style="margin:0; font-size:0.9375rem;"></p>
+        <div class="table-wrap" id="verdict-table-wrap">
+         <table>
+          <thead>
+           <tr>
+            <th>Test Case</th>
+            <th>Đầu vào tóm tắt</th>
+            <th>Đáp án chuẩn</th>
+            <th>Kết quả của bạn</th>
+            <th>Trạng thái</th>
+           </tr>
+          </thead>
+          <tbody id="verdict-table-body"></tbody>
+         </table>
+        </div>
+       </div>
+       <div id="prob-solution-box" class="layer hidden" style="background:var(--background); border:1px solid var(--outline-variant); display:grid; gap:var(--space-sm);">
+        <div style="display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center; gap:var(--space-sm);">
+         <div>
+          <p class="label">ĐÁP ÁN C++17 CHUẨN &amp; PHÂN TÍCH ĐỘ PHỨC TẠP</p>
+          <p id="prob-complexity-note" style="margin:var(--space-xs) 0 0 0; font-size:0.875rem; color:var(--on-surface-variant);"></p>
+         </div>
+         <button type="button" class="btn btn-compact btn-secondary" onclick="loadSolutionIntoEditor()"> Nạp đáp án vào trình soạn thảo </button>
+        </div>
+        <pre class="code-block" id="prob-solution-code"></pre>
+        <p id="prob-solution-explain" style="margin:0; font-size:0.9375rem;"></p>
+       </div>
+      </div>
+     </div>
+    </div>
+   </section>
+   <!-- SECTION 4: HỆ SINH THÁI TÀI LIỆU & NỀN TẢNG ÔN LUYỆN -->
+   <section id="sec-sources" aria-labelledby="heading-sources">
+    <div class="section-head">
+     <div>
+      <p class="label">PHẦN V · HỆ SINH THÁI TÀI LIỆU CHUẨN MỰC</p>
+      <h2 class="section-title" id="heading-sources"><strong>8 Nguồn tài liệu</strong> &amp; Nền tảng luyện thi HSG Tin học</h2>
+     </div>
+     <span class="tag tag-neutral">Tổng hợp theo báo cáo nghiên cứu</span>
+    </div>
+    <div class="table-wrap">
+     <table>
+      <thead>
+       <tr>
+        <th>Phân loại</th>
+        <th>Tên tài liệu / Nền tảng</th>
+        <th>Tác giả / Nguồn</th>
+        <th>Giá trị cốt lõi trong ôn luyện HSG</th>
+       </tr>
+      </thead>
+      <tbody>
+       <tr>
+        <td><span class="tag">Trực tuyến</span></td>
+        <td><strong>VNOI Wiki</strong></td>
+        <td><code class="inline-code">wiki.vnoi.info</code></td>
+        <td>Thư viện thuật toán tiếng Việt đầy đủ nhất từ nhập môn, DP, Đồ thị, Cấu trúc dữ liệu đến kỹ năng thi cử VOI.</td>
+       </tr>
+       <tr>
+        <td><span class="tag">Trực tuyến</span></td>
+        <td><strong>Hệ thống chấm bài VNOJ</strong></td>
+        <td><code class="inline-code">oj.vnoi.info</code></td>
+        <td>Kho đề thi HSG các tỉnh, OLP 30/4, Duyên hải, VOI, ICPC và các chuỗi Educational Contests / VOI Revision.</td>
+       </tr>
+       <tr>
+        <td><span class="tag">Trực tuyến</span></td>
+        <td><strong>USACO Guide</strong></td>
+        <td><code class="inline-code">usaco.guide</code></td>
+        <td>Lộ trình học thuật toán phân cấp rõ ràng theo Bronze, Silver, Gold, Platinum kèm danh sách bài tập theo chủ đề.</td>
+       </tr>
+       <tr>
+        <td><span class="tag">Trực tuyến</span></td>
+        <td><strong>CP-Algorithms</strong></td>
+        <td><code class="inline-code">cp-algorithms.com</code></td>
+        <td>Tài liệu thuật toán chuyên sâu bằng C++ (chuyển ngữ từ e-maxx.ru) về Toán học, Xâu và Cấu trúc dữ liệu.</td>
+       </tr>
+       <tr>
+        <td><span class="tag tag-neutral">Giáo trình</span></td>
+        <td><strong>Tài liệu giáo khoa Chuyên Tin (Q1, 2, 3)</strong></td>
+        <td>NXB Giáo dục (Hồ Sĩ Đàm chủ biên)</td>
+        <td>Bộ sách gối đầu giường khối chuyên Tin THPT, bám sát chương trình chuyên 10–12 từ cơ bản đến hình học tính toán.</td>
+       </tr>
+       <tr>
+        <td><span class="tag tag-neutral">Giáo trình</span></td>
+        <td><strong>Competitive Programmer's Handbook</strong></td>
+        <td>Antti Laaksonen (<code class="inline-code">cses.fi/book</code>)</td>
+        <td>Cẩm nang lập trình thi đấu C++ kinh điển đi kèm bộ bài tập chuẩn mực CSES Problem Set.</td>
+       </tr>
+       <tr>
+        <td><span class="tag tag-neutral">Giáo trình</span></td>
+        <td><strong>Giải thuật và Lập trình</strong></td>
+        <td>Thầy Lê Minh Hoàng (ĐHSP HN)</td>
+        <td>Tài liệu kinh điển với cách giải thích tư duy quay lui, quy hoạch động và lý thuyết đồ thị vô cùng mạch lạc.</td>
+       </tr>
+       <tr>
+        <td><span class="tag">Kinh nghiệm</span></td>
+        <td><strong>Kỹ năng thi cử &amp; Stress-test VOI</strong></td>
+        <td>VNOI Wiki (<code class="inline-code">algo/skill/Ki-nang-thi-cu</code>)</td>
+        <td>Chiến thuật phân bổ thời gian, ăn điểm Subtask, viết trình sinh test ngẫu nhiên và đánh giá tốc độ thuật toán.</td>
+       </tr>
+      </tbody>
+     </table>
+    </div>
+   </section>
+   <footer>
+    <p style="margin:0 0 var(--space-xs) 0;"><strong>Nguồn biên soạn:</strong> Tổng hợp từ Giáo trình C++17 HSG Tin học THPT (12 chuyên đề trọng tâm), Chuyên đề Kỹ thuật Cửa sổ trượt (gồm bài toán HSG Đồng Tháp 2025), VNOI Wiki, VNOJ, CSES Handbook, USACO Guide và tài liệu kỹ năng thi đấu VOI.</p>
+    <p style="margin:0;">Trình chấm thuật toán C++17 hoạt động trực tiếp trên trình duyệt thông qua bộ thông dịch an toàn phục vụ ôn luyện tức thì.</p>
+   </footer>
+  </div>
+  <script data-api-capabilities="CgoBGQQICg4CAwYH">(function(){'use strict';/*
+
+ Copyright The Closure Library Authors.
+ SPDX-License-Identifier: Apache-2.0
+*/
+var aa=this||self;function ba(a,b){a:{var c=["CLOSURE_FLAGS"];for(var d=aa,e=0;e<c.length;e++)if(d=d[c[e]],d==null){c=null;break a}c=d}a=c&&c[a];return a!=null?a:b}function ca(a){var b=typeof a;return b!="object"?b:a?Array.isArray(a)?"array":b:"null"}function da(a){return a};function ea(a){aa.setTimeout(()=>{throw a;},0)};var fa=ba(748402147,!0),ha=ba(1904398745,!1);var ia=/[-_.]/g,ja={"-":"+",_:"/",".":"="};function ka(a){return ja[a]||""}function la(a){a=ia.test(a)?a.replace(ia,ka):a;a=atob(a);var b=new Uint8Array(a.length);for(let c=0;c<a.length;c++)b[c]=a.charCodeAt(c);return b}var ma={};var oa=class{constructor(a,b){na(b);this.h=a;if(a!=null&&a.length===0)throw Error("ByteString should be constructed with non-empty values");}},pa;function na(a){if(a!==ma)throw Error("illegal external caller");};function qa(a,b){a.__closure__error__context__984382||(a.__closure__error__context__984382={});a.__closure__error__context__984382.severity=b};var ra=void 0;function sa(a){a=Error(a);qa(a,"warning");return a}function ta(a,b){if(a!=null){var c=ra??={};var d=c[a]||0;d>=b||(c[a]=d+1,a=Error(),qa(a,"incident"),ea(a))}};function ua(a,b=!1){return b&&Symbol.for&&a?Symbol.for(a):a!=null?Symbol(a):Symbol()}var va=ua(),wa=ua(),xa=ua(),ya=ua(),za=ua(),Aa=ua("m_m",!0);var u=ua("jas",!0),Ba,Ca=[];Ca[u]=7;Ba=Object.freeze(Ca);function Da(a){a[u]|=34;return a}function Ea(a){a[u]|=8192;return a}function Fa(a){a[u]|=32;return a}function Ga(a,b){2&b&&(a|=2);return a|1};var Ha={};function Ia(a){return a!=null&&a[Aa]===Ha}function B(a,b){return b===void 0?a.h!==Ja&&!!(2&(a.j[u]|0)):!!(2&b)&&a.h!==Ja}var Ja={};class Ka{constructor(a,b,c){this.h=a;this.i=b;this.l=c}next(){var a=this.h.next();a.done||(a.value=this.i.call(this.l,a.value));return a}[Symbol.iterator](){return this}}Object.freeze({});
+function La(a,b,c){var d=b&128?0:-1,e=a.length,f;if(f=!!e)f=a[e-1],f=f!=null&&typeof f==="object"&&f.constructor===Object;var g=e+(f?-1:0);for(b=b&128?1:0;b<g;b++)c(b-d,a[b]);if(f){a=a[e-1];for(let h in a)!isNaN(h)&&c(+h,a[h])}}var Ma={};function Na(a){a.oa=!0;return a};var Oa=Na(a=>typeof a==="number"),Pa=Na(a=>typeof a==="string");function Qa(a){if(Pa(a)){if(!/^\s*(?:-?[1-9]\d*|0)?\s*$/.test(a))throw Error(String(a));}else if(Oa(a)&&!Number.isSafeInteger(a))throw Error(String(a));return BigInt(a)}var Ta=Na(a=>a>=Ra&&a<=Sa),Ra=BigInt(Number.MIN_SAFE_INTEGER),Sa=BigInt(Number.MAX_SAFE_INTEGER);function Ua(a,b){var c=a<0;c&&(a=0-a);var d=a>>>0;a=(a-d)/4294967296>>>0;c?(c=d,d=~a,c?c=~c+1:d+=1,b=b.call(void 0,c>>>0,d>>>0)):b=b.call(void 0,d,a);return b}function Va(a,b){var c=b&2147483648;c&&(a=~a+1>>>0,b=~b>>>0,a==0&&(b=b+1>>>0));var d=b*4294967296+(a>>>0);a=Number.isSafeInteger(d)?d:Wa(a,b);return typeof a==="number"?c?-a:a:c?"-"+a:a}function Wa(a,b){b>>>=0;a>>>=0;var c;b<=2097151?c=""+(4294967296*b+a):c=""+(BigInt(b)<<BigInt(32)|BigInt(a));return c}
+function Xa(a,b){return b&2147483648?""+(BigInt(b|0)<<BigInt(32)|BigInt(a>>>0)):Wa(a,b)};var Ya=typeof BigInt==="function"?BigInt.asIntN:void 0,Za=Number.isSafeInteger,$a=Number.isFinite,ab=Math.trunc;function bb(a){if(a==null||typeof a==="number")return a;if(a==="NaN"||a==="Infinity"||a==="-Infinity")return Number(a)}var cb=/^-?([1-9][0-9]*|0)(\.[0-9]+)?$/;function db(a){switch(typeof a){case "bigint":return!0;case "number":return $a(a);case "string":return cb.test(a);default:return!1}}function eb(a){if(a!=null){if(!$a(a))throw sa("enum");a|=0}return a}
+function fb(a){return a==null?a:$a(a)?a|0:void 0}function gb(a){if(a!=null){if(typeof a!=="number")throw sa("int32");if(!$a(a))throw sa("int32");a|=0}return a}function hb(a){if(a==null)return a;if(typeof a==="string"&&a)a=+a;else if(typeof a!=="number")return;return $a(a)?a|0:void 0}function ib(a){a=ab(a);return Za(a)?String(a):Ua(a,Xa)}function jb(a){var b=ab(Number(a));if(Za(b))return Qa(b);b=a.indexOf(".");b!==-1&&(a=a.substring(0,b));return Qa(Ya(64,BigInt(a)))}
+function kb(a){var b=typeof a;if(a==null)return a;if(b==="bigint")return Qa(Ya(64,a));if(db(a))return b==="string"?jb(a):Qa(Za(a)?a:ib(a))}function lb(a){return a==null||typeof a==="string"?a:void 0}function mb(a,b,c,d){if(Ia(a))return a;if(!Array.isArray(a))return c?d&2?b[va]||(b[va]=nb(b)):new b:void 0;c=a[u]|0;d=c|d&32|d&2;d!==c&&(a[u]=d);return new b(a)}function nb(a){a=new a;Da(a.j);return a}function ob(a,b,c){if(b){if(typeof a!=="string")throw Error();}else a=lb(a)??(c?"":void 0);return a};function pb(a){return a};var qb={},rb=(()=>class extends Map{constructor(){super()}})();function sb(a){return a}function tb(a){if(a.D&2)throw Error("Cannot mutate an immutable Map");}
+var wb=class extends rb{constructor(a,b,c=sb,d=sb){super();this.D=a[u]|0;this.C=b;this.L=c;this.ca=this.C?ub:d;for(let e=0;e<a.length;e++){let f=a[e],g=c(f[0],!1,!0),h=f[1];b?h===void 0&&(h=null):h=d(f[1],!1,!0,void 0,void 0,this.D);super.set(g,h)}}X(a){return Ea(Array.from(super.entries(),a))}clear(){tb(this);super.clear()}delete(a){tb(this);return super.delete(this.L(a,!0,!1))}entries(){if(this.C){var a=super.keys();a=new Ka(a,vb,this)}else a=super.entries();return a}values(){if(this.C){var a=super.keys();
+a=new Ka(a,wb.prototype.get,this)}else a=super.values();return a}forEach(a,b){this.C?super.forEach((c,d,e)=>{a.call(b,e.get(d),d,e)}):super.forEach(a,b)}set(a,b){tb(this);a=this.L(a,!0,!1);return a==null?this:b==null?(super.delete(a),this):super.set(a,this.ca(b,!0,!0,this.C,!1,this.D))}has(a){return super.has(this.L(a,!1,!1))}get(a){a=this.L(a,!1,!1);var b=super.get(a);if(b!==void 0){var c=this.C;return c?(c=this.ca(b,!1,!0,c,this.fa,this.D),c!==b&&super.set(a,c),c):b}}[Symbol.iterator](){return this.entries()}};
+wb.prototype.toJSON=void 0;function ub(a,b,c,d,e,f){a=mb(a,d,c,f);e&&(a=xb(a));return a}function vb(a){return[a,this.get(a)]}var yb;function zb(){return yb||=new wb(Da([]),void 0,void 0,void 0,qb)};function Ab(a){var b=da(xa);return b?a[b]:void 0}function Bb(a,b){for(let c in a)!isNaN(c)&&b(a,+c,a[c])}function Cb(a){var b=new Db;Bb(a,(c,d,e)=>{b[d]=[...e]});b.h=a.h;return b}var Db=class{};function Eb(a,b){b<100||ta(ya,1)};function Fb(a,b,c,d){var e=d!==void 0;d=!!d;var f=da(xa),g;!e&&f&&(g=a[f])&&Bb(g,Eb);f=[];var h=a.length;g=4294967295;var l=!1,k=!!(b&64),m=k?b&128?0:-1:void 0;if(!(b&1)){var r=h&&a[h-1];r!=null&&typeof r==="object"&&r.constructor===Object?(h--,g=h):r=void 0;!k||b&128||e||(l=!0,g=(Gb??pb)(g-m,m,a,r,void 0)+m)}b=void 0;for(var p=0;p<h;p++){let n=a[p];if(n!=null&&(n=c(n,d))!=null)if(k&&p>=g){let t=p-m;(b??={})[t]=n}else f[p]=n}if(r)for(let n in r){h=r[n];if(h==null||(h=c(h,d))==null)continue;p=+n;let t;
+k&&!Number.isNaN(p)&&(t=p+m)<g?f[t]=h:(b??={})[n]=h}b&&(l?f.push(b):f[g]=b);e&&(c=da(xa))&&(a=Ab(a))&&a instanceof Db&&(f[c]=Cb(a));return f}function Hb(a){a[0]=Ib(a[0]);a[1]=Ib(a[1]);return a}
+function Ib(a){switch(typeof a){case "number":return Number.isFinite(a)?a:""+a;case "bigint":return Ta(a)?Number(a):""+a;case "boolean":return a?1:0;case "object":if(Array.isArray(a)){var b=a[u]|0;return a.length===0&&b&1?void 0:Fb(a,b,Ib)}if(Ia(a))return Jb(a);if(a instanceof oa){b=a.h;if(b==null)a="";else if(typeof b==="string")a=b;else{let c="",d=0,e=b.length-10240;for(;d<e;)c+=String.fromCharCode.apply(null,b.subarray(d,d+=10240));c+=String.fromCharCode.apply(null,d?b.subarray(d):b);b=btoa(c);
+a=a.h=b}return a}if(a instanceof wb)return a=a.size!==0?a.X(Hb):void 0,a;return}return a}var Gb;function Jb(a){a=a.j;return Fb(a,a[u]|0,Ib)};var Kb,Lb;function Mb(a){switch(typeof a){case "boolean":return Kb||=[0,void 0,!0];case "number":return a>0?void 0:a===0?Lb||=[0,void 0]:[-a,void 0];case "string":return[0,a];case "object":return a}}function Nb(a,b){return Ob(a,b[0],b[1])}
+function Ob(a,b,c,d=0){if(a==null){var e=32;c?(a=[c],e|=128):a=[];b&&(e=e&-16760833|(b&1023)<<14)}else{if(!Array.isArray(a))throw Error("narr");e=a[u]|0;if(fa&&1&e)throw Error("rfarr");2048&e&&!(2&e)&&Pb();if(e&256)throw Error("farr");if(e&64)return(e|d)!==e&&(a[u]=e|d),a;if(c&&(e|=128,c!==a[0]))throw Error("mid");a:{c=a;e|=64;var f=c.length;if(f){var g=f-1;let l=c[g];if(l!=null&&typeof l==="object"&&l.constructor===Object){b=e&128?0:-1;g-=b;if(g>=1024)throw Error("pvtlmt");for(var h in l)if(f=+h,
+f<g)c[f+b]=l[h],delete l[h];else break;e=e&-16760833|(g&1023)<<14;break a}}if(b){h=Math.max(b,f-(e&128?0:-1));if(h>1024)throw Error("spvt");e=e&-16760833|(h&1023)<<14}}}a[u]=e|64|d;return a}function Pb(){if(fa)throw Error("carr");ta(za,5)};function Qb(a,b){if(typeof a!=="object")return a;if(Array.isArray(a)){var c=a[u]|0;return a.length===0&&c&1?void 0:Rb(a,c,b)}if(Ia(a))return Sb(a);if(a instanceof wb){b=a.D;if(b&2)return a;if(!a.size)return;c=Da(a.X());if(a.C)for(a=0;a<c.length;a++){let d=c[a],e=d[1];e==null||typeof e!=="object"?e=void 0:Ia(e)?e=Sb(e):Array.isArray(e)?e=Rb(e,e[u]|0,!!(b&32)):e=void 0;d[1]=e}return c}if(a instanceof oa)return a}
+function Rb(a,b,c){if(b&2)return a;!c||4096&b||16&b?a=Tb(a,b,!1,c&&!(b&16)):(a[u]|=34,b&4&&Object.freeze(a));return a}function Ub(a,b,c){a=new a.constructor(b);c&&(a.h=Ja);a.l=Ja;return a}function Sb(a){var b=a.j,c=b[u]|0;return B(a,c)?a:Vb(a,b,c)?Ub(a,b):Tb(b,c)}function Tb(a,b,c,d){d??=!!(34&b);a=Fb(a,b,Qb,d);d=32;c&&(d|=2);b=b&16769217|d;a[u]=b;return a}function xb(a){var b=a.j,c=b[u]|0;if(B(a,c)){var d;Vb(a,b,c)?d=Ub(a,b,!0):d=new a.constructor(Tb(b,c,!1));a=d}return a}
+function Wb(a){if(a.h!==Ja)return!1;var b=a.j;b=Tb(b,b[u]|0);b[u]|=2048;a.j=b;a.h=void 0;a.l=void 0;return!0}function Xb(a){if(!Wb(a)&&B(a,a.j[u]|0))throw Error();}function Yb(a,b){b===void 0&&(b=a[u]|0);b&32&&!(b&4096)&&(a[u]=b|4096)}function Vb(a,b,c){return c&2?!0:c&32&&!(c&4096)?(b[u]=c|2,a.h=Ja,!0):!1};function I(a,b,c,d){a=J(a.j,b,c,d);if(a!==null)return a}function Zb(a,b,c){return J(a,b,void 0,c)}function J(a,b,c,d){if(b===-1)return null;var e=b+(c?0:-1),f=a.length-1;if(!(f<1+(c?0:-1))){if(e>=f){var g=a[f];if(g!=null&&typeof g==="object"&&g.constructor===Object){c=g[b];var h=!0}else if(e===f)c=g;else return}else c=a[e];if(d&&c!=null){d=d(c);if(d==null)return d;if(!Object.is(d,c))return h?g[b]=d:a[e]=d,d}return c}}function $b(a,b,c){Xb(a);a=a.j;L(a,a[u]|0,b,c)}
+function L(a,b,c,d,e){var f=c+(e?0:-1),g=a.length-1;if(g>=1+(e?0:-1)&&f>=g){let h=a[g];if(h!=null&&typeof h==="object"&&h.constructor===Object)return h[c]=d,b}if(f<=g)return a[f]=d,b;d!==void 0&&(g=(b??=a[u]|0)>>14&1023||536870912,c>=g?d!=null&&(a[g+(e?0:-1)]={[c]:d}):a[f]=d);return b}function ac(a){a=J(a.j,2);return Ia(a)||Array.isArray(a)}
+function bc(a,b,c,d,e,f,g,h){var l=b,k=cc(b);k&&f===2&&(a=[...a],l=0,b=dc(b,d),d=L(c,d,e,a),k=!1);k||(f===1||(f!==4?0:2&b||!(16&b)&&32&d)?(b|=!a.length||g&&!(4096&b)||32&d&&!(4096&b||16&b)?2:256,b!==l&&(a[u]=b),Object.freeze(a)):(h||(b|=16),b!==l&&(a[u]=b)));2&b||!(4096&b||16&b)||Yb(c,d);return a}function ec(a,b,c){a=J(a,b,c);return Array.isArray(a)?a:Ba}function cc(a){return!!(2&a)&&!!(4&a)||!!(256&a)}
+function fc(a){var b=hc;var c=a.j;var d=c[u]|0;var e=B(a,d);a:{!e&&Wb(a)&&(c=a.j,d=c[u]|0);var f=J(c,1);a=!1;if(f==null){if(e){c=zb();break a}f=[]}else if(f.constructor===wb)if(f.D&2&&!e)f=f.X();else{c=f;break a}else Array.isArray(f)?a=!!((f[u]|0)&2):f=[];if(e){if(!f.length){c=zb();break a}a||(a=!0,Da(f))}else if(a){a=!1;Ea(f);f=[...f];for(let g=0;g<f.length;g++){let h=f[g]=[...f[g]];Array.isArray(h[1])&&(h[1]=Da(h[1]))}f=Ea(f)}!a&&d&32&&Fa(f);f=new wb(f,b,ob,void 0);d=L(c,d,1,f);a||Yb(c,d);c=f}!e&&
+b&&(c.fa=!0);return c}function ic(a,b,c,d){Xb(a);var e=a.j;L(e,e[u]|0,b,(d==="0"?Number(c)===0:c===d)?void 0:c);return a}function jc(a,b,c,d){Xb(a);var e=a.j,f=e[u]|0;if(d==null){var g=kc(e);if(lc(g,e,f,c)===b)g.set(c,0);else return a}else{g=kc(e);let h=lc(g,e,f,c);h!==b&&(h&&(f=L(e,f,h)),g.set(c,b))}L(e,f,b,d);return a}function mc(a,b,c){return nc(a.j,b)===c?c:-1}function nc(a,b){return lc(kc(a),a,void 0,b)}function kc(a){return a[wa]??(a[wa]=new Map)}
+function lc(a,b,c,d){var e=a.get(d);if(e!=null)return e;e=0;for(let f=0;f<d.length;f++){let g=d[f];J(b,g)!=null&&(e!==0&&(c=L(b,c,e)),e=g)}a.set(d,e);return e}function oc(a,b,c){var d=a[u]|0,e=d&128?Ma:void 0,f=J(a,c,e);if(Ia(f)){if(!B(f))return Wb(f),f.j;var g=f.j}else Array.isArray(f)&&(g=f,d&2&&Da(g));if(g){let h=g[u]|0;h&2&&(g=Tb(g,h))}g=Nb(g,b);g!==f&&L(a,d,c,g,e);return g}
+function pc(a,b,c,d){var e=!1;d=Zb(a,d,f=>{var g=mb(f,c,!1,b);e=g!==f&&g!=null;return g});if(d!=null)return e&&!B(d)&&Yb(a,b),d}function qc(a){var b=rc;a=a.j;return pc(a,a[u]|0,b,2)||b[va]||(b[va]=nb(b))}function sc(a,b,c){var d=a.j,e=d[u]|0;b=pc(d,e,b,c);if(b==null)return b;e=d[u]|0;if(!B(a,e)){let f=xb(b);f!==b&&(Wb(a)&&(d=a.j,e=d[u]|0),b=f,e=L(d,e,c,b),Yb(d,e))}return b}
+function tc(a,b,c,d,e,f,g,h){f=f&&f!==4?f!==1&&(a?B(a,c):2&c)?1:f:4;g=!!g||f===3;var l=!!h&&!(a?B(a,c):2&c);(f===2||l)&&a&&Wb(a)&&(b=a.j,c=b[u]|0);a=ec(b,e);var k=a===Ba?7:a[u]|0,m=Ga(k,c);if(h=!(4&m)){var r=a,p=c;let n=!!(2&m);n&&(p|=2);let t=!n,v=!0,x=0,y=0;for(;x<r.length;x++){let w=mb(r[x],d,!1,p);if(w instanceof d){if(!n){let z=B(w);t&&=!z;v&&=z}r[y++]=w}}y<x&&(r.length=y);m|=4;m=v?m&-4097:m|4096;m=t?m|8:m&-9}m!==k&&(a[u]=m,2&m&&Object.freeze(a));if(l&&!(8&m||!a.length&&(f===1||(f!==4?0:2&m||
+!(16&m)&&32&c)))){cc(m)&&(a=[...a],m=dc(m,c),c=L(b,c,e,a));d=a;l=m;for(k=0;k<d.length;k++)r=d[k],m=xb(r),r!==m&&(d[k]=m);l|=8;m=l=d.length?l|4096:l&-4097;a[u]=m}return a=bc(a,m,b,c,e,f,h,g)}function uc(a,b,c){var d=a.j;return tc(a,d,d[u]|0,b,c,void 0,!1,!0)}function vc(a){a==null&&(a=void 0);return a}function wc(a,b,c){c=vc(c);$b(a,b,c);c&&!B(c)&&Yb(a.j);return a}function xc(a,b,c){var d=M;c=vc(c);jc(a,b,d,c);c&&!B(c)&&Yb(a.j);return a}function dc(a,b){return a=(2&b?a|2:a&-3)&-273}
+function yc(a,b,c,d,e,f){Xb(a);var g=a.j;a=tc(a,g,g[u]|0,c,b,2,!0);if(f){if(typeof e!=="number"||e<0||e>a.length)throw Error();}else d=d!=null?d:new c;e!=void 0?a.splice(e,f,d):a.push(d);e=c=a===Ba?7:a[u]|0;(d=B(d))?(c&=-9,a.length===1&&(c&=-4097)):c|=4096;c!==e&&(a[u]=c);d||Yb(g)};var zc=class{constructor(a,b,c){this.buffer=a;if(c&&!b)throw Error();this.h=b}};
+function Ac(a,b){if(typeof a==="string")return new zc(la(a),b);if(Array.isArray(a))return new zc(new Uint8Array(a),b);if(a.constructor===Uint8Array)return new zc(a,!1);if(a.constructor===ArrayBuffer)return a=new Uint8Array(a),new zc(a,!1);if(a.constructor===oa)return na(ma),b=a.h,b=b==null||b!=null&&b instanceof Uint8Array?b:typeof b==="string"?la(b):null,b=(b==null?b:a.h=b)||new Uint8Array(0),new zc(b,!0,a);if(a instanceof Uint8Array)return a=a.constructor===Uint8Array?a:new Uint8Array(a.buffer,
+a.byteOffset,a.byteLength),new zc(a,!1);throw Error();};function Bc(a,b){var c=a.l,d=a.h,e=c[d++],f=e&127;if(e&128&&(e=c[d++],f|=(e&127)<<7,e&128&&(e=c[d++],f|=(e&127)<<14,e&128&&(e=c[d++],f|=(e&127)<<21,e&128))))if(e=c[d++],f|=e<<28,b){if(e&240)throw Error();}else if(e&128&&c[d++]&128&&c[d++]&128&&c[d++]&128&&c[d++]&128&&c[d++]&128)throw Error();Cc(a,d);return f}function Cc(a,b){a.h=b;if(b>a.i)throw Error();}
+var Dc=class{constructor(a,b,c,d){this.l=null;this.v=!1;this.h=this.i=this.m=0;this.init(a,b,c,d)}init(a,b,c,{O:d=!1,Y:e=!1}={}){this.O=d;this.Y=e;a&&(a=Ac(a,this.Y),this.l=a.buffer,this.v=a.h,this.m=b||0,this.i=c!==void 0?this.m+c:this.l.length,this.h=this.m)}clear(){this.l=null;this.v=!1;this.h=this.i=this.m=0;this.O=!1}},Ec=[];var Fc=0;function Gc(a,b,c,d){if(Hc.length){let e=Hc.pop();Ic(e,d);e.h.init(a,b,c,d);return e}return new Jc(a,b,c,d)}function Ic(a,{Z:b=!1}={}){a.Z=b}function Kc(a){a.h.clear();a.l=-1;a.i=-1;Hc.length<100&&Hc.push(a)}function Lc(a){var b=a.h;if(b.h==b.i)return!1;a.m=a.h.h;var c=ha?Bc(a.h,!0)>>>0:Bc(a.h,!1)>>>0;b=c>>>3;c&=7;if(!(c>=0&&c<=5))throw Error();if(b<1)throw Error();a.l=b;a.i=c;return!0}
+function Mc(a){try{switch(a.i){case 0:if(a.i!=0)Mc(a);else a:{var b=a.h;let h=b.h;a=h+10;let l=b.l;for(;h<a;)if((l[h++]&128)===0){Cc(b,h);break a}throw Error();}break;case 1:var c=a.h;Cc(c,c.h+8);break;case 2:if(a.i!=2)Mc(a);else{var d=Bc(a.h,!1)>>>0,e=a.h;Cc(e,e.h+d)}break;case 5:var f=a.h;Cc(f,f.h+4);break;case 3:Nc();let g=a.l;try{do{if(!Lc(a))throw Error();if(a.i==4){if(a.l!=g)throw Error();break}Mc(a)}while(1)}catch(h){if(h instanceof RangeError)throw new SyntaxError;throw h;}finally{Fc>0&&Fc--}break;
+default:throw Error();}}catch(g){if(g instanceof RangeError)throw new SyntaxError;throw g;}}function Nc(){if(Fc>=100)throw new SyntaxError;Fc++}function Oc(a,b,c){var d=a.h.i,e=Bc(a.h,!1)>>>0;e=a.h.h+e;var f=e-d;f<=0&&(a.h.i=e,c(b,a,void 0,void 0,void 0),f=e-a.h.h);if(f)throw Error();a.h.h=e;a.h.i=d}var Jc=class{constructor(a,b,c,d){if(Ec.length){let e=Ec.pop();e.init(a,b,c,d);a=e}else a=new Dc(a,b,c,d);this.h=a;this.m=this.h.h;this.i=this.l=-1;Ic(this,d)}},Hc=[];function Pc(){var a=class{constructor(){throw Error();}};Object.setPrototypeOf(a,a.prototype);return a}var Qc=Pc(),Rc=Pc();function Sc(a){return JSON.stringify(Jb(a))}var N=class{constructor(a){this.j=Ob(a,void 0,void 0,2048)}toJSON(){return Jb(this)}};N.prototype[Aa]=Ha;N.prototype.toString=function(){return this.j.toString()};var Tc=class{constructor(a,b){this.h=a;a=da(Qc);this.i=!!a&&b===a||!1}},Uc=new Tc(function(a,b,c,d,e){if(a.i!==2)return!1;Oc(a,oc(b,d,c),e);return!0},Qc),Vc=new Tc(function(a,b,c,d,e){if(a.i!==2)return!1;Oc(a,oc(b,d,c),e);return!0},Qc),Wc=Symbol(),Xc=Symbol(),Yc=Symbol(),Zc,$c;
+function ad(a){var b=bd,c=cd,d=a[Wc];if(d)return d;d={};d.ea=a;d.S=Mb(a[0]);var e=a[1],f=1;e&&e.constructor===Object&&(d.extensions=e,e=a[++f],typeof e==="function"&&e.length>0&&(d.ka=!0,Zc??=e,$c??=a[f+1],e=a[f+=2]));for(var g={};e&&Array.isArray(e)&&e.length&&typeof e[0]==="number"&&e[0]>0;){for(var h=0;h<e.length;h++)g[e[h]]=e;e=a[++f]}for(h=1;e!==void 0;){typeof e==="number"&&(h+=e,e=a[++f]);let m;var l=void 0;e instanceof Tc?m=e:(m=Uc,f--);if(m?.i){e=a[++f];l=a;var k=f;typeof e==="function"&&
+(e=e(),l[k]=e);l=e}e=a[++f];k=h+1;typeof e==="number"&&e<0&&(k-=e,e=a[++f]);for(;h<k;h++){let r=g[h];l?c(d,h,m,l,r):b(d,h,m,r)}}return a[Wc]=d};function bd(a,b,c,d){var e=c.h;a[b]=d?(f,g,h)=>e(f,g,h,d):e}function cd(a,b,c,d,e){var f=c.h,g,h;a[b]=(l,k,m)=>f(l,k,m,h||=ad(d).S,g||=dd(d),e)}
+function dd(a){var b=a[Xc];if(b!=null)return b;var c=ad(a);b=c.ka?(d,e)=>Zc(d,e,c):(d,e)=>{a:{Nc();try{for(;Lc(e)&&e.i!=4;){let v=e.l,x=c[v];if(x==null){let y=c.extensions;if(y){let w=y[v];if(w){let z=ed(w);z!=null&&(x=c[v]=z)}}}if(x==null||!x(e,d,v)){var f=e;let y=f.m;Mc(f);if(f.Z)var g=void 0;else{let w=f.h.h-y;f.h.h=y;c:{var h=f.h;f=w;if(f==0){g=pa||=new oa(null,ma);break c}if(f<0)throw Error();let z=h.h;var l=z+f;if(l>h.i)throw Error();h.h=l;if(h.O&&h.v)var k=h.l.subarray(z,z+f);else{var m=h.l;
+l=z;f=z+f;k=l===f?new Uint8Array(0):m.slice(l,f)}f=k;g=f.length==0?pa||=new oa(null,ma):new oa(f,ma)}}f=void 0;l=d;var r=v,p=g;p&&((f=l[xa]??(l[xa]=new Db))[r]??(f[r]=[])).push(p)}}let t=Ab(d);t&&(t.h=c.ea[Yc]);var n=!0;break a}catch(t){if(t instanceof RangeError)throw new SyntaxError;throw t;}finally{Fc>0&&Fc--}n=void 0}return n};a[Xc]=b;a[Yc]=fd.bind(a);return b}
+function fd(a,b,c,d){var e=this[Wc],f=this[Xc],g=Nb(void 0,e.S),h=Ab(a);if(h){var l=!1,k=e.extensions;if(k){e=(m,r,p)=>{if(p.length!==0)if(k[r])for(let n of p){m=Gc(n);try{l=!0,f(g,m)}finally{Kc(m)}}else d?.(a,r,p)};if(b==null)Bb(h,e);else if(h!=null){let m=h[b];m&&e(h,b,m)}if(l){let m=a[u]|0;if(m&2&&m&2048&&!c?.qa)throw Error();let r=m&128?Ma:void 0,p=(n,t)=>{if(J(a,n,r)!=null)switch(c?.pa){case 1:return;default:throw Error();}t!=null&&(m=L(a,m,n,t,r));delete h[n]};b==null?La(g,g[u]|0,(n,t)=>{p(n,
+t)}):p(b,J(g,b,r))}}}}function ed(a){a=Array.isArray(a)?a[0]instanceof Tc?a:[Vc,a]:[a,void 0];var b=a[0].h;if(a=a[1]){let c=dd(a),d=ad(a).S;return(e,f,g)=>b(e,f,g,d,c)}return b};var gd;gd=new Tc(function(a,b,c){if(a.i!==0&&a.i!==2)return!1;var d=b[u]|0;if(d&2)throw Error();var e=d&128?Ma:void 0,f=ec(b,c,e),g=f===Ba?7:f[u]|0,h=Ga(g,d);if(2&h||cc(h)||16&h)h===g||cc(h)||(f[u]=h),f=[...f],g=0,h=dc(h,d),L(b,d,c,f,e);h&=-1549;h!==g&&(f[u]=h);b=f;if(a.i==2)for(c=Bc(a.h,!1)>>>0,c=a.h.h+c;a.h.h<c;)b.push(Bc(a.h,!1));else b.push(Bc(a.h,!1));return!0},Rc);function hd(a){return b=>{if(b==null||b=="")b=new a;else{b=JSON.parse(b);if(!Array.isArray(b))throw Error("dnarr");b=new a(Fa(b))}return b}};function id(a){var b=new jd,c=fc(b);for(let d in a){let e=a[d];e!==void 0&&c.set(d,kd(e))}return b}function ld(a){var b={};fc(a).forEach(function(c,d){b[d]=md(c)});return b}var jd=class extends N{},nd=hd(jd);
+function kd(a){var b=new hc;switch(ca(a)){case "string":if(a!=null&&typeof a!=="string")throw Error();return jc(b,3,M,a);case "number":if(a!=null&&typeof a!=="number")throw Error(`Value of float/double field must be a number, found ${typeof a}: ${a}`);return jc(b,2,M,a);case "boolean":if(a!=null&&typeof a!=="boolean")throw Error(`Expected boolean but got ${ca(a)}: ${a}`);return jc(b,4,M,a);case "null":return jc(b,1,M,eb(0));case "array":let e=new od;for(let f=0;f<a.length;f++){var c=e,d=kd(a[f]);
+yc(c,1,hc,d)}return xc(b,6,e);case "object":return a=id(a),xc(b,5,a);default:throw Error("Unexpected struct type.");}}
+function md(a){switch(nc(a.j,M)){case 1:return null;case 2:var b=mc(a,M,2);return I(a,b,void 0,bb)??0;case 3:return b=mc(a,M,3),lb(I(a,b))??"";case 4:return b=mc(a,M,4),a=I(a,b),(a==null||typeof a==="boolean"?a:typeof a==="number"?!!a:void 0)??!1;case 5:return ld(sc(a,jd,mc(a,M,5)));case 6:b=sc(a,od,mc(a,M,6));a=[];b=uc(b,hc,1);for(let c=0;c<b.length;c++)a[c]=md(b[c]);return a;default:throw Error("Unexpected struct type");}}var hc=class extends N{},od=class extends N{},M=[1,2,3,4,5,6];var pd=class extends N{getAppState(){return sc(this,jd,1)}setAppState(a){return wc(this,1,a)}};function qd(a){var b=Number;var c=I(a,1,void 0,kb),d=typeof c;c!=null&&(d==="bigint"?c=String(Ya(64,c)):db(c)?d==="string"?(d=ab(Number(c)),Za(d)?c=String(d):(d=c.indexOf("."),d!==-1&&(c=c.substring(0,d)),d=c.length,(c[0]==="-"?d<20||d===20&&c<="-9223372036854775808":d<19||d===19&&c<="9223372036854775807")||(c.length<16?c=Ua(Number(c),Xa):(c=BigInt(c),c=Xa.call(void 0,Number(c&BigInt(4294967295))>>>0,Number(c>>BigInt(32)&BigInt(4294967295))))))):(c=ab(c),c=Za(c)?c:Ua(c,Va)):c=void 0);b=b(c??"0");
+a=hb(I(a,2))??0;return new Date(b*1E3+a/1E6)}function rd(a,b){Number.isFinite(b)||(b=0);var c=Math.floor(b/1E3);if(c!=null)a:{if(!db(c))throw sa("int64");switch(typeof c){case "string":c=jb(c);break a;case "bigint":c=Qa(Ya(64,c));break a;default:c=Qa(Za(c)?c:ib(c))}}a=ic(a,1,c,"0");ic(a,2,gb((b%1E3+1E3)%1E3*1E6),0)}var rc=class extends N{};var sd=class extends N{i(){return fb(I(this,1))??0}};var td=class extends N{};function ud(a){return uc(a,td,4)}function vd(a){var b=new wd;Xb(b);var c=b.j,d=c[u]|0;if(a==null)L(c,d,4);else{var e=a===Ba?7:a[u]|0,f=e,g=cc(e),h=g||Object.isFrozen(a),l=!0,k=!0;for(let r=0;r<a.length;r++){var m=a[r];g||(m=B(m),l&&=!m,k&&=m)}g||(e=l?13:5,e=k?e&-4097:e|4096);h&&e===f||(a=[...a],f=0,e=dc(e,d));e!==f&&(a[u]=e);d=L(c,d,4,a);2&e||!(4096&e||16&e)||Yb(c,d)}return b}var wd=class extends N{setScheduledNotificationConfigs(a,b){yc(this,4,td,b,a,1);return this}},xd=hd(wd),yd=[1,2,3,6];function zd(a=window){a=a.__nlmTextSelectionReporter;return typeof a==="function"||a===!0}function Ad(a){return a?P(a,'input, textarea, [contenteditable=""], [contenteditable="true" i], [contenteditable="plaintext-only" i], :read-write')?!0:Bd(a):!1}
+function Cd(a){if(!a||Ad(a))return!0;try{if(Dd.call(a,'input, textarea, [contenteditable=""], [contenteditable="true" i], [contenteditable="plaintext-only" i], :read-write'))return!0}catch{return!0}a=[a];for(var b=0,c=0;a.length>0;){var d=a.pop();for(d=Ed(d);d;d=Q(d)){if(++c>2E4)return!0;if(R(d)!==Node.ELEMENT_NODE)continue;let e=d;if(Ed(e)){if(++b>1E3||Bd(e))return!0;a.push(e)}}}return!1}
+function Fd(a){var b=a.commonAncestorContainer,c=R(b)===Node.DOCUMENT_FRAGMENT_NODE,d=c?Gd(b):S(b);if(!d||Ad(d))return!0;var e=c?b:d;try{var f=c?Hd?Hd.call(b,'input, textarea, [contenteditable=""], [contenteditable="true" i], [contenteditable="plaintext-only" i], :read-write'):b.querySelectorAll('input, textarea, [contenteditable=""], [contenteditable="true" i], [contenteditable="plaintext-only" i], :read-write'):Id.call(d,'input, textarea, [contenteditable=""], [contenteditable="true" i], [contenteditable="plaintext-only" i], :read-write')}catch{return!0}for(let g of Array.from(f))try{if(a.intersectsNode(g))return!0}catch{return!0}b=
+[e];for(d=c=0;b.length>0;)for(e=b.pop(),e=Ed(e);e;e=Q(e)){if(++d>2E4)return!0;if(R(e)!==Node.ELEMENT_NODE)continue;f=e;if(!Ed(f))continue;let g;try{g=a.intersectsNode(f)}catch{return!0}if(g){if(++c>1E3||Bd(f))return!0;b.push(f)}}return!1}function Jd(a){return{top:a.top,left:a.left,right:a.right,bottom:a.bottom,width:a.width,height:a.height}}
+function S(a){if(!a)return null;var b=R(a);if(b!==Node.ELEMENT_NODE){if(b===Node.DOCUMENT_NODE)try{var c=Kd?Kd.call(a):a.documentElement}catch{a=a.documentElement,c=a instanceof Element?a:null}else c=T(a)??Gd(Ld(a));a=c}return a}function Md(a,b){return a.replace(/\s+/g," ").trim().slice(0,b)}
+var Nd=Element.prototype.getAttribute,Dd=Element.prototype.querySelector,Id=Element.prototype.querySelectorAll,Hd=typeof DocumentFragment!=="undefined"?DocumentFragment.prototype.querySelectorAll:void 0,Od=Element.prototype.closest,Pd=Element.prototype.getBoundingClientRect,Qd=Object.getOwnPropertyDescriptor(Element.prototype,"tagName")?.get,Rd=Object.getOwnPropertyDescriptor(Node.prototype,"firstChild")?.get,Sd=Object.getOwnPropertyDescriptor(Node.prototype,"lastChild")?.get,Td=Object.getOwnPropertyDescriptor(Node.prototype,
+"nextSibling")?.get,Ud=Object.getOwnPropertyDescriptor(Node.prototype,"previousSibling")?.get,Vd=Object.getOwnPropertyDescriptor(Node.prototype,"parentNode")?.get,Wd=Object.getOwnPropertyDescriptor(Node.prototype,"parentElement")?.get,Xd=Object.getOwnPropertyDescriptor(Node.prototype,"childNodes")?.get,Yd=Object.getOwnPropertyDescriptor(Node.prototype,"nodeType")?.get,Zd=Object.getOwnPropertyDescriptor(Node.prototype,"nodeValue")?.get,$d=Object.getOwnPropertyDescriptor(Node.prototype,"isConnected")?.get,
+ae=Node.prototype.contains,be=Document.prototype.getSelection,ce=Object.getOwnPropertyDescriptor(Document.prototype,"activeElement")?.get,Kd=Object.getOwnPropertyDescriptor(Document.prototype,"documentElement")?.get,de=EventTarget.prototype.addEventListener,ee=Object.getOwnPropertyDescriptor(HTMLElement.prototype,"isContentEditable")?.get,fe=Object.getOwnPropertyDescriptor(Node.prototype,"ownerDocument")?.get,ge=Object.getOwnPropertyDescriptor(Document.prototype,"defaultView")?.get,he=Object.getOwnPropertyDescriptor(Document.prototype,
+"designMode")?.get,ie=Element.prototype.checkVisibility,je=typeof ie==="function"?ie:void 0,ke=Object.getOwnPropertyDescriptor(Element.prototype,"shadowRoot")?.get,le=Object.getOwnPropertyDescriptor(Text.prototype,"assignedSlot")?.get,me=Object.getOwnPropertyDescriptor(Element.prototype,"assignedSlot")?.get,ne=typeof ShadowRoot!=="undefined"?Object.getOwnPropertyDescriptor(ShadowRoot.prototype,"host")?.get:void 0,oe=typeof ShadowRoot!=="undefined"?Object.getOwnPropertyDescriptor(ShadowRoot.prototype,
+"activeElement")?.get:void 0,pe=Document.prototype.createRange,qe=Range.prototype.selectNodeContents,re=Range.prototype.setStart,se=Range.prototype.setEnd,te=Range.prototype.getClientRects,ue=new Set("script style noscript template defs symbol clippath mask pattern marker desc metadata title canvas iframe object audio video noembed noframes select option optgroup progress meter".split(" "));function ve(a,b){if(!a)return"";try{return(Nd.call(a,b)??"").trim()}catch{return""}}
+function we(a){try{let b=fe?fe.call(a):a.ownerDocument;return b&&R(b)===Node.DOCUMENT_NODE?b:null}catch{return null}}function Bd(a){if(!a)return!1;var b=we(a);if(b)try{let c=he?he.call(b):b.designMode;if(typeof c==="string"&&c.toLowerCase()==="on")return!0}catch{}try{if(ee?ee.call(a)===!0:a.isContentEditable===!0)return!0}catch{}try{let c=xe(ye(a),a)?.getPropertyValue("-webkit-user-modify");return c==="read-write"||c==="read-write-plaintext-only"}catch{return!1}}
+function P(a,b){if(!a)return null;try{return Od.call(a,b)}catch{return null}}function Ed(a){if(!a)return null;try{return Rd?Rd.call(a):a.firstChild}catch{return null}}function Q(a){if(!a)return null;try{return Td?Td.call(a):a.nextSibling}catch{return null}}function T(a){if(!a)return null;try{return Wd?Wd.call(a):a.parentElement}catch{return null}}function ze(a){if(!a)return!1;try{return!($d?!$d.call(a):!a.isConnected)}catch{return!1}}
+function U(a){if(!a)return"";try{let b=Qd?Qd.call(a):a.tagName;return typeof b==="string"?b.toLowerCase():""}catch{return""}}function R(a){if(!a)return 0;try{return Yd?Yd.call(a):a.nodeType}catch{return typeof a.nodeType==="number"?a.nodeType:0}}function Ae(a){if(!a)return null;try{return Zd?Zd.call(a):a.nodeValue}catch{return typeof a.nodeValue==="string"?a.nodeValue:null}}function Ld(a){if(!a)return null;try{return Vd?Vd.call(a):a.parentNode}catch{return null}}
+function V(a){if(!a)return null;try{return Ud?Ud.call(a):a.previousSibling}catch{return null}}function Be(a){if(!a)return null;try{return Sd?Sd.call(a):a.lastChild}catch{return null}}function Ce(a,b){if(!a||b<0)return null;try{return(Xd?Xd.call(a):a.childNodes)?.[b]??null}catch{return null}}function De(a,b){if(!a||!b)return!1;try{return ae.call(a,b)}catch{return typeof a.contains==="function"?!!a.contains(b):!1}}
+function Ee(a){try{return be.call(a)}catch{return typeof a.getSelection==="function"?a.getSelection():null}}function Fe(a){var b=null;try{b=ce?ce.call(a):a.activeElement}catch{b=a.activeElement,b=b instanceof Element?b:null}for(a=0;b&&a++<1E3;){let c=Ge(b);if(!c)break;let d=null;try{d=oe?oe.call(c):c.activeElement}catch{d=null}if(!d||d===b)break;b=d}return b}function W(a,b,c,d){try{de.call(a,b,c,d)}catch{typeof a.addEventListener==="function"&&a.addEventListener(b,c,d)}}
+function ye(a){if(a=we(a))try{let b=ge?ge.call(a):a.defaultView;if(b&&typeof b.getComputedStyle==="function")return b}catch{}return typeof window?.getComputedStyle==="function"?window:null}function xe(a,b){if(!a||typeof a.getComputedStyle!=="function")return null;try{return a.getComputedStyle(b)}catch{return null}}function Ge(a){if(!a)return null;try{let b=ke?ke.call(a):a.shadowRoot;return b&&R(b)===Node.DOCUMENT_FRAGMENT_NODE?b:null}catch{return null}}
+function He(a){if(!a)return null;try{let b=R(a);if(b===Node.TEXT_NODE)return le?le.call(a):a.assignedSlot;if(b===Node.ELEMENT_NODE)return me?me.call(a):a.assignedSlot}catch{}return null}function Ie(a,b){return Ge(a)!==null&&!He(b)}function Gd(a){if(!a||R(a)!==Node.DOCUMENT_FRAGMENT_NODE)return null;try{let b=ne?ne.call(a):a.host;return b&&R(b)===Node.ELEMENT_NODE?b:null}catch{return null}}function Je(a){var b=He(a);return b?b:(b=T(a))?b:Gd(Ld(a))}
+function Ke(a){a=we(a);if(!a)return null;try{return pe.call(a)}catch{return null}}function Le(a,b){if(!b)return!0;try{qe.call(b,a);let c=te.call(b);for(a=0;a<c.length;a++)if(c[a].width>0&&c[a].height>0)return!0;return!1}catch{return!1}}function Me(a,b,c,d){if(!d)return!0;try{re.call(d,a,b);se.call(d,a,c);let e=te.call(d);for(b=0;b<e.length;b++)if(e[b].width>0&&e[b].height>0)return!0;return!1}catch{return Le(a,d)}}
+function Ne(a){a=/^([-+]?(?:\d+\.?\d*|\.\d+))(?:px)?$/i.exec(a.trim());if(!a)return null;a=Number(a[1]);return Number.isFinite(a)?a:null}function Oe(a){a=/^([-+]?(?:\d+\.?\d*|\.\d+))%$/.exec(a.trim());if(!a)return null;a=Number(a[1]);return Number.isFinite(a)?a:null}
+function X(a,b){a=a.trim();var c=/^calc\((.+)\)$/i.exec(a);if(c){c=c[1].trim();if(!c||c.includes("(")||c.includes(")"))return null;a=c.match(/[+-]?\s*(?:\d+\.?\d*|\.\d+)(?:%|px)?/gi);if(!a||a.join("").replace(/\s+/g,"")!==c.replace(/\s+/g,""))return null;c=0;for(var d of a){a=X(d.replace(/\s+/g,""),b);if(a===null)return null;c+=a}return c}d=Oe(a);return d!==null?d/100*b:Ne(a)}
+function Pe(a){var b=[],c="",d=0;for(let e=0;e<a.length;e++){let f=a[e];f==="("?(d++,c+=f):f===")"?(d=Math.max(0,d-1),c+=f):d===0&&/\s/.test(f)?c&&(b.push(c),c=""):c+=f}c&&b.push(c);return b}
+function Qe(a,b,c=!0){if(!b||!b.display||b.display==="contents")return!1;var d,e=()=>{if(d!==void 0)return d;try{d=Pd.call(a)}catch{d=null}return d},f=b.getPropertyValue("clip");if(f&&f!=="auto"){var g=/^rect\(\s*([^,\s]+)[,\s]+([^,\s]+)[,\s]+([^,\s]+)[,\s]+([^,\s]+)\s*\)$/i.exec(f.trim());if(g){f=Ne(g[1]);var h=Ne(g[2]),l=Ne(g[3]);g=Ne(g[4]);if(f!==null&&l!==null&&f>=l||g!==null&&h!==null&&g>=h)return!0}}if((f=b.clipPath)&&f!=="none")if(f=f.replace(/\b(?:margin|border|padding|content|fill|stroke|view)-box\b/gi,
+"").trim(),h=/^inset\((.+)\)$/i.exec(f)){if(f=Pe(h[1].split(/\bround\b/i)[0].trim()),f.length>=1&&f.length<=4){l=f[0];h=f[1]??l;var k=f[2]??l;f=f[3]??h;g=Oe(l);var m=Oe(h);let r=Oe(k),p=Oe(f);if(g!==null&&g>=100||m!==null&&m>=100||r!==null&&r>=100||p!==null&&p>=100||g!==null&&r!==null&&g+r>=100||p!==null&&m!==null&&p+m>=100)return!0;if(g=e())if(l=X(l,g.height),h=X(h,g.width),k=X(k,g.height),f=X(f,g.width),l!==null&&k!==null&&l+k>=g.height||f!==null&&h!==null&&f+h>=g.width)return!0}}else{if(/^circle\(\s*0(?:\.0+)?(?:px|%|em|rem)?(?:\s|\)|$)/i.test(f))return!0;
+if(h=/^ellipse\(\s*([^\s)]+)\s+([^\s)]+)/i.exec(f)){if(k=/^0(?:\.0+)?(?:px|%|em|rem)?$/i,k.test(h[1])||k.test(h[2]))return!0}else if(h=/^polygon\(([^)]+)\)$/i.exec(f)){g=h[1].trim().replace(/^(?:nonzero|evenodd)\s*,\s*/i,"").split(",").map(r=>r.trim()).filter(Boolean);if(g.length<3)return!0;if(h=e()){f=[];l=!0;for(k of g){m=k.split(/\s+/);if(m.length<2){l=!1;break}g=X(m[0],h.width);m=X(m[1],h.height);if(g===null||m===null){l=!1;break}f.push({x:g,y:m})}if(l&&f.length>=3){k=0;for(h=0;h<f.length;h++)l=
+f[(h+1)%f.length],k+=f[h].x*l.y-l.x*f[h].y;if(Math.abs(k)<=1E-6)return!0}}}else if(k=/^rect\((.+)\)$/i.exec(f)){if(k=Pe(k[1].split(/\bround\b/i)[0].trim()),k.length===4&&(l=(f=e())?f.height:0,g=f?f.width:0,m=(r,p,n)=>r.toLowerCase()==="auto"?n:X(r,p),f=m(k[0],l,0),h=m(k[1],g,g),l=m(k[2],l,l),k=m(k[3],g,0),f!==null&&l!==null&&f>=l||k!==null&&h!==null&&k>=h))return!0}else if(k=/^xywh\((.+)\)$/i.exec(f)){if(f=Pe(k[1].split(/\bround\b/i)[0].trim()),f.length===4&&(h=e(),k=X(f[2],h?h.width:0),f=X(f[3],
+h?h.height:0),k!==null&&k<=0||f!==null&&f<=0))return!0}else if(k=/^path\(\s*(?:(?:nonzero|evenodd)\s*,\s*)?(['"])(.*)\1\s*\)$/i.exec(f))if(k=k[2].trim(),!k||!/[lhvcsqta]/i.test(k))return!0}return!!(c&&b.display!=="inline"&&(c=U(a),c!=="html"&&c!=="body"&&(c=b.overflowX,k=b.overflowY,b=c==="hidden"||c==="clip"||c==="auto"||c==="scroll",c=k==="hidden"||k==="clip"||k==="auto"||k==="scroll",b||c))&&(e=e(),!e||b&&e.width<=0||c&&e.height<=0))}
+function Re(a,b,c=!0){if(Qe(a,b,c))return!1;if(b&&b.display!=="contents"&&typeof je==="function")try{return je.call(a,{opacityProperty:!0})}catch{return!1}return!0}function Se(a){return a?a.visibility==="hidden"||a.visibility==="collapse":!0}function Te(a){return a&&a.fontSize?Ne(a.fontSize)===0:!1}function Ue(a,b){a=He(a);return a!==null&&!Y(a,b,!0)}function Ve(a,b,c){return a==="br"||c&&a==="text"?!0:b&&b.display&&b.display!=="contents"?!b.display.startsWith("inline"):!1}
+function We(a,b){return!a||!a.display||a.display==="none"||a.opacity!==""&&Number(a.opacity)===0||a.getPropertyValue("content-visibility")==="hidden"?!0:b&&Se(a)}function Xe(a){if(U(a)!=="summary")return!1;var b=0;for(a=V(a);a;a=V(a))if(++b>1E3||R(a)===Node.ELEMENT_NODE&&U(a)==="summary")return!1;return!0}
+function Y(a,b,c=!0){if(!ze(a))return!1;var d=null,e=!1,f="none",g=0;for(let k=a;k&&g++<1E3;k=Je(k)){var h=U(k);if(ue.has(h)||Nd.call(k,"hidden")!==null||d!==null&&T(d)===k&&h==="details"&&Nd.call(k,"open")===null&&!Xe(d))return!1;d=xe(b,k);if(We(d,c&&k===a))return!1;h=d?.display==="contents";var l;if(l=!h)a:{if(!d){l=!1;break a}l=d.getPropertyValue("translate");let m=d.getPropertyValue("scale"),r=d.getPropertyValue("rotate"),p=d.getPropertyValue("backdrop-filter"),n=d.getPropertyValue("contain");
+l=!!(d.transform&&d.transform!=="none"||l&&l!=="none"||m&&m!=="none"||r&&r!=="none"||d.perspective&&d.perspective!=="none"||d.filter&&d.filter!=="none"||p&&p!=="none"||n&&/\b(?:paint|layout|strict|content)\b/.test(n)||d.willChange&&/\b(?:transform|perspective|filter|backdrop-filter|contain|translate|scale|rotate)\b/.test(d.willChange))}l=f==="none"?!0:f==="absolute"?!(h||!d||!d.position||d.position==="static")||l:l;if(Qe(k,d,l)||!e&&d&&!h&&(e=!0,!Re(k,d,l)))return!1;l&&d&&!h&&(f=d.position,f=f===
+"fixed"?"fixed":f==="absolute"?"absolute":"none");d=k}return g<=1E3}function Ye(a){for(var b=!1,c=!1,d=[];a;a=T(a))d.push(U(a));for(a=d.length-1;a>=0;a--){let e=d[a];e==="svg"?(b=!0,c=!1):b&&e==="foreignobject"?c=b=!1:b&&e==="text"&&(c=!0)}return{A:b,F:c}}
+function Ze(a,b,c,d,e){if(ue.has(b)||Nd.call(a,"hidden")!==null)return null;var f=xe(c,a);if(We(f,!1)||!Re(a,f)||He(a)&&!Y(a,c,!1))return null;c=Se(f);var g=Te(f);a=b==="details"&&Nd.call(a,"open")===null;var h=d;b==="svg"?(h=!0,e=!1):d&&b==="foreignobject"?e=h=!1:d&&b==="text"&&(e=!0);return{T:c,W:g,R:a,U:h,V:e,P:Ve(b,f,h)}}
+function $e(a){if(!a)return"";var b=ye(a);if(!Y(a,b,!1))return"";var c=xe(b,a);if(!c)return"";var d=[],e=Ke(a),f=0,g=0,h=0,l=(r,p,n,t,v)=>{if(!(f>=1E3||g>=2E4||h>=4E3)){g++;var x=R(r);if(x===Node.TEXT_NODE)f++,t||v||p&&!n||Ue(r,b)||!(t=Ae(r))||t.trim()&&!Le(r,e)||(d.push(t),h+=t.length);else if(x===Node.ELEMENT_NODE)if(f++,v=U(r),v==="br")d.length>0&&d.push(" ");else if(t=Ed(r)){var y=Ze(r,v,b,p,n);if(y){p=y.T;n=y.W;v=y.R;x=y.U;var w=y.V;(y=y.P)&&d.length>0&&d.push(" ");for(var z=!1;t&&f<1E3&&g<2E4&&
+h<4E3;t=Q(t))if(Ie(r,t))g++;else{if(v){if(z||R(t)!==Node.ELEMENT_NODE||U(t)!=="summary"){g++;continue}z=!0}l(t,x,w,p,n)}y&&d.length>0&&d.push(" ")}}}},{A:k,F:m}=Ye(a);l(a,k,m,Se(c),Te(c));return d.join("")}function af(a,b){return a&&U(a)==="details"&&Nd.call(a,"open")===null?R(b)!==Node.ELEMENT_NODE||!Xe(b):!1}
+function bf(a,b,c){var d=ye(a);if(!Y(a,d,!1))return"";var e=$e(a);e=Md(e,e.length);if(e.length<=1500&&e.includes(c))return e;e=Math.max(0,1500-c.length);if(e===0)return c.slice(0,1500);var f=e*2,g=Ke(a),h=p=>{var n=R(p)===Node.ELEMENT_NODE?p:T(p);if(!n||!Y(n,d))return!1;if(R(p)===Node.TEXT_NODE){if(Ie(n,p)||Ue(p,d)||Te(xe(d,n)))return!1;let x=Ae(p);if(x&&x.trim()&&!Le(p,g))return!1}var {A:t,F:v}=Ye(n);return!t||v},l=(p,n,t,v)=>{var x=(E,G,K,C,H)=>{if(!(v.B>=1E3||v.o>=2E4||v.u>=f)){v.o++;var q=R(E);
+if(q===Node.TEXT_NODE)v.B++,C||H||G&&!K||Ue(E,d)||!(C=Ae(E))||C.trim()&&!Le(E,g)||(t.push(C),v.u+=C.length);else if(q===Node.ELEMENT_NODE)if(v.B++,H=U(E),H==="br")t.push(" ");else if(C=n?Be(E):Ed(E)){var A=Ze(E,H,d,G,K);if(A){G=A.T;K=A.W;H=A.R;q=A.U;var D=A.V;(A=A.P)&&t.push(" ");for(var O=!1;C&&v.B<1E3&&v.o<2E4&&v.u<f;C=n?V(C):Q(C))if(Ie(E,C))v.o++;else{if(H)if(n){if(R(C)!==Node.ELEMENT_NODE||!Xe(C)){v.o++;continue}}else{if(O||R(C)!==Node.ELEMENT_NODE||U(C)!=="summary"){v.o++;continue}O=!0}x(C,q,
+D,G,K)}A&&t.push(" ")}}}},y=T(p),{A:w,F:z}=y?Ye(y):{A:!1,F:!1},F=y?xe(d,y):null;y=F?Se(F):!1;F=F?Te(F):!1;x(p,w,z,y,F)},k=(p,n,t)=>{if(!De(a,p))return"";var v=[],x={B:0,o:0,u:0},y=p;if(R(p)===Node.TEXT_NODE)h(p)&&(p=Ae(p)??"",p=t?p.slice(Math.max(0,n-f),n):p.slice(n,n+f))&&(v.push(p),x.u+=p.length);else if(R(p)===Node.ELEMENT_NODE&&Y(p,d,!1))for(n=t?Ce(p,n-1):Ce(p,n);n&&x.B<1E3&&x.o<2E4&&x.u<f;)af(p,n)||Ie(p,n)?x.o++:l(n,t,v,x),n=t?V(n):Q(n);for(;y&&y!==a&&x.B<1E3&&x.o<2E4&&x.u<f;){if(R(y)===Node.ELEMENT_NODE){p=
+y;n=xe(d,p);let {A:w}=Ye(p);Ve(U(p),n,w)&&v.push(" ")}if((p=T(y))&&Y(p,d,!1))for(n=t?V(y):Q(y);n&&x.B<1E3&&x.o<2E4&&x.u<f;)af(p,n)||Ie(p,n)?x.o++:l(n,t,v,x),n=t?V(n):Q(n);y=Ld(y)}return t?v.reverse().join(""):v.join("")},m=k(b.startContainer,b.startOffset,!0),r=k(b.endContainer,b.endOffset,!1);b=Math.floor(e/2);k=e-b;m=m.replace(/\s+/g," ").trimStart();r=r.replace(/\s+/g," ").trimEnd();m.length<b?k=e-m.length:r.length<k&&(b=e-r.length);return Md(`${b===0?"":m.length>b?m.slice(-b):m}${c}${r.slice(0,
+k)}`,1500)}
+function cf(a,b,c){var d=new Set,e=f=>{f&&Y(f,ye(f))&&(f=ve(f,"data-citation-id"))&&d.size<32&&d.add(f.slice(0,256))};e(P(b,"[data-citation-id]"));e(P(c,"[data-citation-id]"));c=a.commonAncestorContainer;b=[];if(R(c)===Node.DOCUMENT_FRAGMENT_NODE)try{b=Hd?Hd.call(c,"[data-citation-id]"):c.querySelectorAll("[data-citation-id]")}catch{b=[]}else if(c=S(c))if(c)try{b=Id.call(c,"[data-citation-id]")}catch{b=[]}else b=[];for(c=0;c<b.length&&d.size<32;c++){let f=b[c];try{a.intersectsNode(f)&&e(f)}catch{}}return Array.from(d)}
+function df(a){if(!a||Ad(a)||P(a,'a, button, input, textarea, select, summary, [role="button"], [contenteditable]:not([contenteditable="false" i])'))return null;a=P(a,'img:not([role="presentation"]):not([aria-hidden="true"]), svg[role="img"], [data-media-ref-id]');return Ad(a)||P(a,'a, button, input, textarea, select, summary, [role="button"], [contenteditable]:not([contenteditable="false" i])')?null:a}
+function ef(a){if(a.endOffset!==0)return{range:a,endElement:S(a.endContainer)};for(var b=g=>{var h=R(g);return h===8||h===3&&!(Ae(g)??"").trim()},c=g=>{g=V(g);for(var h=0;g&&h++<1E3;){if(!b(g))return!1;g=V(g)}return!g},d=a.endContainer,e=0,f=Ld(d);f&&e++<1E3&&f!==a.commonAncestorContainer&&c(d)&&!De(f,a.startContainer);)d=f,f=Ld(d);c=a.cloneRange();try{c.setEndBefore(d)}catch{return{range:a,endElement:S(a.startContainer)}}if(c.collapsed)return{range:a,endElement:S(a.startContainer)};d=V(d);!d&&c.endOffset>
+0&&(d=Ce(c.endContainer,c.endOffset-1));for(e=0;d&&b(d)&&e++<1E3;)d=V(d);for(e=0;e++<1E3;){f=Be(d);if(!f)break;let g=0;for(;f&&b(f)&&g++<1E3;)f=V(f);if(!f)break;d=f}return{range:c,endElement:S(d??a.startContainer)}}
+function ff(a,b){var c=df(a);if(!c||!Y(c,ye(c)))return null;a=Pd.call(c);if(a.width<24||a.height<24)return null;var d="";for(var e=c;e&&!d;e=P(T(e),"[data-media-ref-id]"))d=ve(e,"data-media-ref-id");d=d||ve(c,"data-image-id")||ve(c,"id");e=U(c)==="img"?ve(c,"src"):"";if(e=e.trim())try{var f=new URL(e);var g=f.protocol!=="https:"&&f.protocol!=="http:"?"":`${f.origin}${f.pathname}`.slice(0,512)}catch{g=""}else g="";g=(d||g).trim().slice(0,512);d=(f=P(c,"figure"))?Dd.call(f,"figcaption"):null;d=Cd(d)?
+"":$e(d);d=Md(ve(c,"alt")||ve(c,"aria-label")||d,2E3);c=f??P(c,"p, li, td, th, blockquote, h1, h2, h3, h4, h5, h6, pre, figcaption, figure, dd, dt, label, button")??c;c=Cd(c)?"":Md($e(c),1500);return{text:(d||g||Md(b??"",5E3)||"Selected figure").slice(0,5E3),modality:"IMAGE",surroundingText:c,rect:Jd(a),endRect:Jd(a),...(g?{mediaRefId:g}:{}),...(d?{altOrCaption:d}:{})}}
+function gf(a,b){for(var c=new Map,d=0;a&&a!==b;){if(++d>1E3)return null;let e=Ld(a);if(!e)return null;c.set(e,a);a=e}return a===b?c:null}
+function hf(a,b){if(a.collapsed||b<=0)return"";var c=a.commonAncestorContainer,d=R(c);if(d===Node.TEXT_NODE){var e=T(c);d=e??Gd(Ld(c));if(!d)return"";var f=ye(d);if(!Y(d,f,!0)||e!==null&&Ie(e,c)||Ue(c,f)||Te(xe(f,d)))return"";let {A:w,F:z}=Ye(d);if(w&&!z)return"";var g=Ae(c)??"";e=Math.max(0,Math.min(a.startOffset,g.length));f=Math.max(e,Math.min(a.endOffset,g.length));g=g.slice(e,f);return!g||g.trim()&&(d=Ke(d),!Me(c,e,f,d))?"":g.slice(0,b)}d=d===Node.DOCUMENT_FRAGMENT_NODE?Gd(c):S(c);if(!d)return"";
+var h=ye(d);if(!Y(d,h,!1))return"";var l=gf(a.startContainer,c),k=gf(a.endContainer,c);if(!l||!k)return"";var m=[],r=Ke(d),p=0,n=0,t=0,v=(w,z,F,E,G,K,C)=>{if(!(p>=1E3||n>=2E4||t>=b)){n++;var H=R(w);if(H===Node.TEXT_NODE){if(p++,!(K||C||E&&!G||Ue(w,h))&&(z=Ae(w))){var q=w===a.startContainer?Math.max(0,Math.min(a.startOffset,z.length)):0,A=w===a.endContainer?Math.max(q,Math.min(a.endOffset,z.length)):z.length;!(z=z.slice(q,A))||z.trim()&&!Me(w,q,A,r)||(m.push(z),t+=z.length)}}else{q=z?l.get(w)??null:
+null;A=F?k.get(w)??null:null;var D=w===a.startContainer?Ce(w,a.startOffset):z?q:Ed(w);z=w===a.endContainer?Ce(w,a.endOffset):null;F=w===a.endContainer?null:F?A:null;if(H===Node.DOCUMENT_NODE||H===Node.DOCUMENT_FRAGMENT_NODE){if(D&&D!==z)for(w=D;w&&w!==z&&p<1E3&&n<2E4&&t<b&&(v(w,w===q,w===A,E,G,K,C),w!==F);w=Q(w));}else if(H===Node.ELEMENT_NODE)if(p++,K=U(w),K==="br")m.length>0&&m.push(" ");else if(D&&D!==z){var O=Ze(w,K,h,E,G);if(O){E=O.T;G=O.W;K=O.R;C=O.U;H=O.V;for((O=O.P)&&m.length>0&&m.push(" ");D&&
+D!==z&&p<1E3&&n<2E4&&t<b&&(Ie(w,D)?n++:!K||R(D)===Node.ELEMENT_NODE&&Xe(D)?v(D,D===q,D===A,C,H,E,G):n++,D!==F);D=Q(D));O&&m.length>0&&m.push(" ")}}}}};e=xe(h,d);if(!e)return"";var {A:x,F:y}=Ye(d);v(c,!0,!0,x,y,Se(e),Te(e));return m.join("")}
+function jf(a=document){var b=Ee(a);if(!b||b.rangeCount===0||b.isCollapsed||Ad(Fe(a)))return null;var c=null;a=[];var d=0;for(var e=0;e<b.rangeCount;e++){var f=ef(b.getRangeAt(e));e===0&&(c=f);if(Ad(S(f.range.startContainer))||Ad(f.endElement)||Fd(f.range))return null;d<1E4&&(f=hf(f.range,1E4-d))&&(a.push(f),d+=f.length)}a=Md(a.join(" "),5E3);if(!a)return null;e=b.getRangeAt(0);b=S(e.startContainer);d=c.range;c=c.endElement;f=Array.from(e.getClientRects()).filter(h=>h.width>0&&h.height>0);e=e.getBoundingClientRect();
+if(!f.length&&(e.width===0||e.height===0))return null;f=f.length?f[f.length-1]:e;var g=P(c,"p, li, td, th, blockquote, h1, h2, h3, h4, h5, h6, pre, figcaption, figure, dd, dt, label, button")??c;g=Cd(g)?"":bf(g,d,a);c=cf(d,b,c);return{text:a,surroundingText:g,rect:Jd(e),endRect:Jd(f),...(c.length?{citationIds:c}:{})}}
+function kf(a,b=window,c){if(zd(b))return()=>{};var d=Md(c?.ha??"",5E3)||"Selected figure",e=b.document,f=new AbortController;c={capture:!0,signal:f.signal};var g={capture:!0,passive:!0,signal:f.signal},h=JSON.stringify({text:""}),l=h,k=0,m=!1,r=0,p=0,n=null,t=null,v=null,x=null,y=(q,A)=>q.startContainer===A.startContainer&&q.startOffset===A.startOffset&&q.endContainer===A.endContainer&&q.endOffset===A.endOffset,w=()=>{r&&(b.clearTimeout(r),r=0)},z=()=>{p&&(b.clearTimeout(p),p=0)},F=q=>{q!==l&&(l=
+q,a(q))},E=()=>{x=v=t=n=null;w();z();k&&(b.cancelAnimationFrame(k),k=0);l=h;a(h)},G=()=>{x=null;var q=jf(e);if(q){n=null;t=q;let A=Ee(e);v=A&&A.rangeCount>0?A.getRangeAt(0).cloneRange():null;F(JSON.stringify(q))}else{if(n){if(De(e,n)&&(q=ff(n,d))){t=q;v=null;F(JSON.stringify(q));return}n=null}v=t=null;F(h)}},K=()=>{if(n)if(De(e,n)&&Y(n,ye(n))){var q=Pd.call(n);t&&q.width>=24&&q.height>=24?(q=Jd(q),t={...t,rect:q,endRect:q},F(JSON.stringify(t))):G()}else t=n=null,F(h);else{q=Ee(e);if(t&&v&&q&&q.rangeCount>
+0&&!q.isCollapsed){var A=q.getRangeAt(0);if(y(A,v)&&(q=Array.from(A.getClientRects()).filter(D=>D.width>0&&D.height>0),A=A.getBoundingClientRect(),q.length>0||A.width>0&&A.height>0)){t={...t,rect:Jd(A),endRect:Jd(q.length>0?q[q.length-1]:A)};F(JSON.stringify(t));return}}G()}},C=()=>{w();r=b.setTimeout(()=>{r=0;G()},200)};W(e,"pointerdown",q=>{if(q.pointerType==="mouse"||q.pointerType==="pen")m=!1},c);W(e,"touchstart",()=>{m=!0;x=null;w();z()},g);W(e,"touchend",C,g);W(e,"touchcancel",C,g);W(e,"selectionchange",
+()=>{m&&C()},c);W(e,"mousedown",()=>{m||E()},c);W(e,"mouseup",()=>{m||(z(),p=b.setTimeout(()=>{p=0;G()},0))},c);W(e,"click",q=>{var A=Ee(e);A&&!A.isCollapsed?n=null:(q=S(q.target),(A=(q=df(q))?ff(q,d):null)&&q?(n=q,t=A,x=v=null,w(),z(),m=!1,F(JSON.stringify(A))):n&&(m=!1,E()))},c);W(e,"keyup",q=>{if(Ad(Fe(e)))(n||l!==h)&&E();else if(q.key==="Escape")q=(q=Ee(e))&&q.rangeCount===1&&!q.isCollapsed?q.getRangeAt(0).cloneRange():null,E(),x=q;else{if((q=Ee(e))&&q.rangeCount===1&&!q.isCollapsed){q=q.getRangeAt(0);
+if(x&&y(q,x))return;x=null;if(v&&y(q,v))return}else if(x=null,n&&(!q||q.rangeCount===0||q.isCollapsed)&&ze(n))return;G()}},c);W(e,"scroll",()=>{l===h||k||(k=b.requestAnimationFrame(()=>{k=0;K()}))},g);var H=()=>{f.abort();w();z();k&&(b.cancelAnimationFrame(k),k=0);b.__nlmTextSelectionReporter===H&&delete b.__nlmTextSelectionReporter};return b.__nlmTextSelectionReporter=H};function lf(a){a=a.j;var b=a[u]|0,c=ec(a,1),d=c===Ba?7:c[u]|0,e=Ga(d,b),f=!(4&e);if(f){let g=0,h=0;for(;g<c.length;g++){let l=fb(c[g]);l!=null&&(c[h++]=l)}h<g&&(c.length=h);e=(e|4)&-513;e&=-1025;e&=-4097}e!==d&&(c[u]=e,2&e&&Object.freeze(c));return c=bc(c,e,a,b,1,4,f,!1)}var mf=class extends N{};var nf=function(a,b){return(c,d)=>{a:{let f={Y:!0};d&&Object.assign(f,d);c=Gc(c,void 0,void 0,f);try{let g=new a,h=g.j;dd(b)(h,c);var e=g;break a}catch(g){if(g instanceof RangeError)throw new SyntaxError;throw g;}finally{Kc(c)}e=void 0}return e}}(mf,[0,gd]);/*
+
+
+ Copyright (c) 2015-2018 Google, Inc., Netflix, Inc., Microsoft Corp. and contributors
+ Licensed under the Apache License, Version 2.0 (the "License");
+ you may not use this file except in compliance with the License.
+ You may obtain a copy of the License at
+     http://www.apache.org/licenses/LICENSE-2.0
+ Unless required by applicable law or agreed to in writing, software
+ distributed under the License is distributed on an "AS IS" BASIS,
+ WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+ See the License for the specific language governing permissions and
+ limitations under the License.
+*/
+var of=class extends Error{constructor(a){super(a?`${a.length} errors occurred during unsubscription:
+${a.map((b,c)=>`${c+1}) ${b.toString()}`).join("\n  ")}`:"");this.h=a;Object.setPrototypeOf(this,new.target.prototype);this.name="UnsubscriptionError"}};function pf(a,b){a&&(b=a.indexOf(b),0<=b&&a.splice(b,1))};function Z(a){return typeof a==="function"};var qf=class{constructor(a){this.J=a;this.closed=!1;this.l=this.i=null}unsubscribe(){if(!this.closed){this.closed=!0;let c=this.i;if(Array.isArray(c))for(var a of c)a.remove(this);else c?.remove(this);a=this.J;if(Z(a))try{a()}catch(e){var b=e instanceof of?e.h:[e]}let d=this.l;if(d){this.l=null;for(let e of d)try{Z(e)?e():e.unsubscribe()}catch(f){b=b??[],f instanceof of?b=[...b,...f.h]:b.push(f)}}if(b)throw new of(b);}}add(a){if(a&&a!==this)if(this.closed)Z(a)?a():a.unsubscribe();else{if(a instanceof
+qf){if(a.closed||a.M(this))return;a.m(this)}(this.l=this.l??[]).push(a)}}M(a){var b=this.i;return b===a||Array.isArray(b)&&b.includes(a)}m(a){var b=this.i;this.i=Array.isArray(b)?(b.push(a),b):b?[b,a]:a}I(a){var b=this.i;b===a?this.i=null:Array.isArray(b)&&pf(b,a)}remove(a){var b=this.l;b&&pf(b,a);a instanceof qf&&a.I(this)}},rf=qf,sf=new qf;sf.closed=!0;rf.h=sf;function tf(a){return a instanceof qf||a&&"closed"in a&&Z(a.remove)&&Z(a.add)&&Z(a.unsubscribe)};function uf(a){setTimeout(()=>{throw a;})};var xf=class extends qf{static create(a,b,c){return new vf(a,b,c)}constructor(){super();this.h=!1;this.destination=new wf({next:void 0});tf()&&(void 0).add(this)}next(a){this.h||this.N(a)}error(a){this.h||(this.h=!0,this.H(a))}complete(){this.h||(this.h=!0,this.v())}unsubscribe(){this.closed||(this.h=!0,super.unsubscribe())}N(a){this.destination.next(a)}H(a){try{this.destination.error(a)}finally{this.unsubscribe()}}v(){try{this.destination.complete()}finally{this.unsubscribe()}}};
+class wf{constructor(a){this.h=a}next(a){var b=this.h;if(b.next)try{b.next(a)}catch(c){uf(c)}}error(a){var b=this.h;if(b.error)try{b.error(a)}catch(c){uf(c)}else uf(a)}complete(){var a=this.h;if(a.complete)try{a.complete()}catch(b){uf(b)}}}var vf=class extends xf{constructor(a,b,c){super();var d;Z(a)||!a?d={next:a??void 0,error:b??void 0,complete:c??void 0}:d=a;this.destination=new wf(d)}};var yf=typeof Symbol==="function"&&Symbol.observable||"@@observable";var zf=class{constructor(a){a&&(this.i=a)}subscribe(a,b,c){a=a&&a instanceof xf||a&&Z(a.next)&&Z(a.error)&&Z(a.complete)&&tf(a)?a:new vf(a,b,c);b=this.na;c=this.source;a.add(b?b.call(a,c):c?this.i(a):this.v(a));return a}v(a){try{return this.i(a)}catch(b){a.error(b)}}forEach(a,b){b=b??void 0??Promise;return new b((c,d)=>{var e=this.subscribe(f=>{try{a(f)}catch(g){d(g),e?.unsubscribe()}},d,c)})}i(a){return this.source?.subscribe(a)}[yf](){return this}};zf.create=a=>new zf(a);var Af=class extends Error{constructor(){super("object unsubscribed");Object.setPrototypeOf(this,new.target.prototype);this.name="ObjectUnsubscribedError"}};var Bf=class extends zf{constructor(){super();this.m=[];this.H=this.h=this.closed=!1;this.J=null}l(){if(this.closed)throw new Af;}next(a){this.l();if(!this.h){let b=this.m.slice();for(let c of b)c.next(a)}}error(a){this.l();if(!this.h){this.H=this.h=!0;this.J=a;let b=this.m;for(;b.length;)b.shift().error(a)}}complete(){this.l();if(!this.h){this.h=!0;let a=this.m;for(;a.length;)a.shift().complete()}}unsubscribe(){this.h=this.closed=!0;this.m=null}v(a){this.l();return super.v(a)}i(a){this.l();this.N(a);
+return this.I(a)}I(a){var b=this.h,c=this.m;return this.H||b?qf.h:(c.push(a),new qf(()=>pf(this.m,a)))}N(a){var b=this.J,c=this.h;this.H?a.error(b):c&&a.complete()}};Bf.create=(a,b)=>new Cf(a,b);var Cf=class extends Bf{constructor(a,b){super();this.destination=a;this.source=b}next(a){this.destination?.next?.(a)}error(a){this.destination?.error?.(a)}complete(){this.destination?.complete?.()}i(a){return this.source?.subscribe(a)??qf.h}};function Df(a){var b=a.M;a=a.buffer;b<Infinity&&b<a.length&&a.splice(0,a.length-b)}var Ef=class extends Bf{constructor(){super();this.M=1;this.buffer=[];this.M=1}next(a){var b=this.buffer;this.h||b.push(a);Df(this);super.next(a)}i(a){this.l();Df(this);var b=this.I(a),c=this.buffer.slice();for(let d=0;d<c.length&&!a.closed;d+=1)a.next(c[d]);this.N(a);return b}};function Ff(a,b,c,d){var e=setTimeout(()=>{d(Error(`callModel timed out after 60000ms for request ID: ${b}`));a.K.delete(b)},6E4);a.K.set(b,{ga:c,ma:e})}
+function Gf(a){window.addEventListener("message",b=>{if(b.source===window.parent){b=b.data;var c=b.action;b=b.payload;if(c==="ThemeChange"&&b&&(b==="light"||b==="dark"))a.ba.next(b);else if(c==="AppDataChange"&&b)a.da?.next(b);else if(c==="RenderingModeChange"&&b&&(b==="embedded"||b==="standalone"))a.aa.next(b);else if(c==="CallModelResponse"&&b){a:{try{let g=JSON.parse(b);if(!g||typeof g!=="object"){var d=null;break a}let h=g.requestId,l=g.text,k=g.isFinal;d=h&&typeof h==="string"&&l&&typeof l===
+"string"&&typeof k==="boolean"?{requestId:h,text:l,isFinal:k}:null;break a}catch(g){d=null;break a}d=void 0}var e=d;if(e){var f=a.K.get(e.requestId);f&&(f.ga(e.text,e.isFinal),e.isFinal&&(clearTimeout(f.ma),a.K.delete(e.requestId)))}else console.error("Failed to parse call model response: ",b)}else if(c==="EnableTextSelection"){d=Hf;a:{if(b)try{if((f=JSON.parse(b))&&typeof f==="object"){let g=f.fallbackFigureLabel;if(typeof g==="string"){e=g;break a}}}catch{}e=void 0}d(a,e)}}})}
+function If(a,b,c,d,e,f){return new Promise((g,h)=>{var l=setTimeout(()=>{window.removeEventListener("message",k);h(Error(e))},d),k=m=>{m.source===window.parent&&m.data.action===c&&(clearTimeout(l),window.removeEventListener("message",k),g(m.data.payload||null))};window.addEventListener("message",k);a.sendMessage(b,f)})}
+function Jf(a){var b=xd(a);a={};var c=sc(b,pd,mc(b,yd,3))?.getAppState();c&&(a.appState=ld(c));(b=ud(b))&&b.length>0&&(a.scheduledNotificationConfigs=b.map(d=>{var e={type:Kf(fb(I(d,3))??0)};hb(I(d,1))!=null&&(e.intervalMinutes=hb(I(d,1))??0);ac(d)&&(e.createTime=qd(qc(d)));return e}));return a}
+function Lf(a){return(a=ud(xd(a)))&&a.length!==0?{scheduledNotificationConfigs:a.map(b=>{var c={type:Kf(fb(I(b,3))??0)};hb(I(b,1))!=null&&(c.intervalMinutes=hb(I(b,1))??0);ac(b)&&(c.createTime=qd(qc(b)));c.schedulingStatus=Mf(sc(b,sd,4)?.i());return c})}:{scheduledNotificationConfigs:[]}}function Hf(a,b){zd(window)||(a.la?.(),a.la=kf(c=>{a.sendMessage("TextSelection",c)},window,b?{ha:b}:void 0))}
+class Nf{constructor(){this.G=Of();this.API_VERSION="1.0";this.ba=new Bf;this.aa=new Ef;this.K=new Map;this.ja=(b,c,d,e,f)=>{this.notifyAppError(typeof b==="string"?b:f?.message||"Script execution error");return!0};this.ia=b=>{b=b.reason;this.notifyAppError(typeof b==="string"?b:b?.message||"Unhandled promise rejection")};this.clientType="notebooklm-web";Gf(this);var a=lf(this.G);a.includes(10)&&(window.onerror=this.ja,window.addEventListener("unhandledrejection",this.ia));a.includes(6)&&a.includes(2)&&
+(this.openArtifactCustomizationDialogWithInitialPrompt=b=>{b=JSON.stringify(b);this.sendMessage("OpenArtifactCustomizationDialogWithInitialPrompt",b)});a.includes(7)&&(this.updateAppData=async(b,c)=>{try{this.sendMessage("UpdateAppData",JSON.stringify({appData:b,etag:c}))}catch(d){throw Error(`Failed to update app data: ${d}`);}});if(a.includes(8)){let b=new Bf;this.addAppDataListener=c=>{b.subscribe(c)};this.da=b}a.includes(3)&&(this.askQuestion=b=>{this.sendMessage("AskQuestion",b)});a.includes(25)&&
+(this.dispatchStreamzEvent=b=>{this.sendMessage("DispatchStreamzEvent",JSON.stringify(b))});a.includes(9)&&(this.setScheduledNotificationConfigs=async b=>{try{let c=b.map(e=>{var f=new td;f=ic(f,3,eb(Pf(e.type)),0);e.intervalMinutes!=null&&$b(f,1,gb(e.intervalMinutes));if(e.schedulingStatus!=null){var g=new sd;g=ic(g,1,eb(Qf(e.schedulingStatus)),0);wc(f,4,g)}e.createTime!=null&&(g=new rc,rd(g,e.createTime.getTime()),wc(f,2,g));return f}),d=Sc(vd(c));this.sendMessage("SetScheduledNotificationConfigs",
+d)}catch(c){throw c instanceof Error?c:Error(`Error serializing configs: ${c}`);}},this.getArtifactUserState=async()=>{var b=await If(this,"GetArtifactUserState","GetArtifactUserStateResponse",5E3,"getArtifactUserState timed out after 5000ms");if(b)try{return Jf(b)}catch(c){throw c instanceof Error?c:Error(String(c));}return null});a.includes(11)&&(this.updateScheduledNotificationConfig=async b=>{try{var c=new td;var d=ic(c,3,eb(Pf(b.type)),0);b.intervalMinutes!=null&&$b(d,1,gb(b.intervalMinutes));
+if(b.schedulingStatus!=null){var e=new sd;var f=ic(e,1,eb(Qf(b.schedulingStatus)),0);wc(d,4,f)}if(b.createTime!=null){let h=new rc;rd(h,b.createTime.getTime());wc(d,2,h)}let g=Sc(d);this.sendMessage("UpdateScheduledNotificationConfig",g)}catch(g){throw g instanceof Error?g:Error(`Error serializing config: ${g}`);}},this.listScheduledNotificationConfigs=async b=>{if(b=await If(this,"ListScheduledNotificationConfigs","ListScheduledNotificationConfigsResponse",5E3,"listScheduledNotificationConfigs timed out after 5000ms",
+b))try{return Lf(b).scheduledNotificationConfigs??[]}catch(c){throw c instanceof Error?c:Error(String(c));}return[]});a.includes(12)&&(this.getSessionIntent=()=>If(this,"GetSessionIntent","GetSessionIntentResponse",5E3,"getSessionIntent timed out after 5000ms"));a.includes(13)&&(this.checkNotificationPreference=async b=>{if(b==="unspecified")throw Error("Cannot check notification preference for UNKNOWN notification type.");return await If(this,"CheckNotificationPreference","CheckNotificationPreferenceResponse",
+15E3,"checkNotificationPreference timed out after 15000ms",b)==="NOTIFICATION_ENABLED"},this.getNotificationPreferenceStatus=async b=>{if(b==="unspecified")throw Error("Cannot get notification preference status for UNKNOWN notification type.");return await If(this,"GetNotificationPreferenceStatus","GetNotificationPreferenceStatusResponse",15E3,"getNotificationPreferenceStatus timed out after 15000ms",b)==="NOTIFICATION_ENABLED"});a.includes(14)&&(this.callModel=async(b,c)=>new Promise((d,e)=>{var f=
+crypto?.randomUUID?.()||Math.random().toString(36).substring(2),g=0;Ff(this,f,(h,l)=>{if(c&&h){let k=h.slice(g);g=h.length;k&&c(k)}l&&d(h||"")},e);this.sendMessage("CallModel",JSON.stringify({prompt:b,requestId:f}))}))}sendMessage(a,b){window.parent.postMessage({version:this.API_VERSION,action:a,payload:b??""},"*")}hasCapability(a){return a!==0&&lf(this.G).includes(a)}addThemeChangeListener(a,b){this.ba.subscribe(a);b&&this.sendMessage("GetTheme","")}addRenderingModeChangeListener(a){this.aa.subscribe(a)}notifyAppReady(){lf(this.G).includes(4)&&
+this.sendMessage("AppReady")}notifyAppError(a){lf(this.G).includes(10)&&this.sendMessage("AppError",a)}setAppState(a){try{let b=id(a);if(!b)return Promise.reject(Error("Failed to convert state to Struct"));let c=Sc(b);this.sendMessage("SetAppState",c);return Promise.resolve()}catch(b){return Promise.reject(b instanceof Error?b:Error(`Error serializing app state: ${b}`))}}async getAppState(){var a=await If(this,"GetAppState","GetAppStateResponse",5E3,"getAppState timed out after 5000ms");if(a)try{return ld(nd(a))}catch(b){throw b instanceof
+Error?b:Error(String(b));}return null}triggerFileDownload(a){a=JSON.stringify(a);this.sendMessage("TriggerFileDownload",a)}dispatchLogEvent(a){lf(this.G).includes(1)&&this.sendMessage("DispatchLogEvent",a)}}function Pf(a){switch(a){case "study_reminder":return 1;case "fsrs_review_reminder":return 2;default:return 0}}function Kf(a){switch(a){case 1:return"study_reminder";case 2:return"fsrs_review_reminder";default:return"unspecified"}}
+function Mf(a){switch(a){case 1:return"pending";case 2:return"scheduled";case 3:return"failed";case 4:return"disabled";default:return"unspecified"}}function Qf(a){switch(a){case "pending":return 1;case "scheduled":return 2;case "failed":return 3;case "disabled":return 4;default:return 0}}
+function Of(){var a=document.querySelector("script[data-api-capabilities]")?.getAttribute("data-api-capabilities");if(!a)return new mf;try{let b=atob(a),c=new Uint8Array(b.length);for(a=0;a<b.length;a++)c[a]=b.charCodeAt(a);if(c)return nf(c)}catch(b){console.error("Failed to decode client capabilities:",b)}return new mf};window.notebookAppApi=new class extends Nf{};}).call(this);</script>
+  <script>
+    /* ==========================================================================
+       1. DATA: 12 CHUYÊN ĐỀ, 10 CÂU TRẮC NGHIỆM, 6 BÀI THỰC HÀNH C++17
+       ========================================================================== */
+
+    const TOPICS = [
+      {
+        id: `cd01`,
+        num: `CĐ 01`,
+        milestone: `basic`,
+        priority: `Nền tảng`,
+        title: `Mảng, Sorting & Counting`,
+        summary: `Nhập xuất nhanh, vector vs mảng tĩnh, hàm cmp tuân thủ strict weak ordering, sort + unique + erase, mảng đếm tần suất, nth_element và trung vị.`,
+        pitfall: `Dùng <= trong cmp, quên erase sau unique(), hoặc khởi tạo max = 0 trên dãy toàn số âm.`,
+        practiceTarget: { mode: `mcq`, filter: `basic` }
+      },
+      {
+        id: `cd02`,
+        num: `CĐ 02`,
+        milestone: `basic`,
+        priority: `Trọng tâm`,
+        title: `Số học (Number Theory)`,
+        summary: `Liệt kê ước O(√n) với i <= n / i, Euclid std::gcd và lcm = a / gcd * b, Sàng Eratosthenes & SPF, phân tích thừa số nguyên tố, lũy thừa nhị phân O(log n).`,
+        pitfall: `Coi 1 là số nguyên tố, tính a * b trước khi chia gcd gây tràn số, dùng i * i <= n bị tràn long long.`,
+        practiceTarget: { mode: `code`, filter: `basic`, problemId: `p2` }
+      },
+      {
+        id: `cd03`,
+        num: `CĐ 03`,
+        milestone: `basic`,
+        priority: `Trọng tâm`,
+        title: `Xử lý xâu (String)`,
+        summary: `Đọc cả dòng với getline() và xử lý trôi lệnh cin.ignore(), tách từ với stringstream, tìm kiếm bằng string::npos, cộng trừ số nguyên lớn trên xâu.`,
+        pitfall: `So sánh s.find(t) với -1 thay vì string::npos, hoặc ép số dài 1000 chữ số sang long long.`,
+        practiceTarget: { mode: `mcq`, filter: `basic` }
+      },
+      {
+        id: `cd04`,
+        num: `CĐ 04`,
+        milestone: `basic`,
+        priority: `Trọng tâm`,
+        title: `Prefix Sum & Mảng hiệu`,
+        summary: `Tiền xử lý O(n) trả lời tổng đoạn [l, r] trong O(1): p[r] - p[l-1]. Mở rộng ra Prefix Sum 2D cho ma trận và Difference Array cập nhật đoạn [l, r] trong O(1).`,
+        pitfall: `Nhầm lẫn chỉ số 0-based và 1-based khi truy cập p[l - 1], hoặc quên cộng dồn mảng hiệu ở bước cuối.`,
+        practiceTarget: { mode: `mcq`, filter: `basic` }
+      },
+      {
+        id: `cd05`,
+        num: `CĐ 05`,
+        milestone: `basic`,
+        priority: `Trọng tâm`,
+        title: `Two Pointers & Cửa sổ trượt`,
+        summary: `Duy trì cửa sổ cố định (tổng đoạn độ dài k, xâu con [XAU]) hoặc cửa sổ biến động l..r (Ăn khế trả vàng — đếm đoạn tổng <= M) đạt O(n) thay vì O(n·k).`,
+        pitfall: `Cập nhật sai phần tử rời cửa sổ (phải là a[i - k]), hoặc áp dụng hai con trỏ thu hẹp khi dãy có số âm.`,
+        practiceTarget: { mode: `code`, filter: `basic`, problemId: `p3` }
+      },
+      {
+        id: `cd06`,
+        num: `CĐ 06`,
+        milestone: `basic`,
+        priority: `Bổ trợ trọng yếu`,
+        title: `Binary Search & Tìm đáp án`,
+        summary: `lower_bound / upper_bound trên dãy tăng dần và Binary Search on Answer với hàm check(mid) có tính đơn điệu (Cắt dây, Đặt bò vào chuồng) trong O(n log V).`,
+        pitfall: `Quên chứng minh tính đơn điệu của check(x), tính (l + r) / 2 gây tràn, hoặc lặp vô hạn ở ranh giới.`,
+        practiceTarget: { mode: `code`, filter: `advanced`, problemId: `p4` }
+      },
+      {
+        id: `cd07`,
+        num: `CĐ 07`,
+        milestone: `advanced`,
+        priority: `Trọng tâm`,
+        title: `Greedy & Priority Queue`,
+        summary: `Lựa chọn tối ưu cục bộ có chứng minh đổi chỗ (xếp lịch không giao nhau, ghép tệp Huffman) kết hợp max-heap và min-heap (greater<int>) trong O(n log n).`,
+        pitfall: `Tham lam theo cảm tính không chứng minh phản ví dụ, gọi pop() trước khi đọc top(), quên kiểm tra empty().`,
+        practiceTarget: { mode: `mcq`, filter: `advanced` }
+      },
+      {
+        id: `cd08`,
+        num: `CĐ 08`,
+        milestone: `advanced`,
+        priority: `Trọng tâm`,
+        title: `Backtracking & Pruning`,
+        summary: `Khung đệ quy quay lui gồm Trạng thái — Lựa chọn — Hoàn tác (mảng used[]). Sinh dãy nhị phân, tổ hợp, hoán vị và cắt tỉa sớm (if (sum > S) return;).`,
+        pitfall: `Quên hoàn tác used[j] = 0 sau khi quay lui, hoặc cắt nhánh tổng khi dãy chứa phần tử âm.`,
+        practiceTarget: { mode: `mcq`, filter: `advanced` }
+      },
+      {
+        id: `cd09`,
+        num: `CĐ 09`,
+        milestone: `advanced`,
+        priority: `Trọng tâm cao`,
+        title: `Dynamic Programming (DP)`,
+        summary: `Phân rã bài toán thành trạng thái con gối nhau: xác định ý nghĩa dp[], bài toán cơ sở, công thức chuyển trạng thái, tối ưu không gian và truy vết nghiệm.`,
+        pitfall: `Chưa xác định rõ thứ tự tính trạng thái hoặc dùng mảng 2D quá bộ nhớ (ví dụ int dp[5005][5005] tốn ~100MB).`,
+        practiceTarget: { mode: `mcq`, filter: `advanced` }
+      },
+      {
+        id: `cd10`,
+        num: `CĐ 10`,
+        milestone: `advanced`,
+        priority: `Cần nắm vững`,
+        title: `BFS, DFS & Đồ thị (Dijkstra)`,
+        summary: `Biểu diễn danh sách kề, đếm thành phần liên thông bằng DFS/BFS trên đồ thị và ma trận lưới, tìm đường đi ngắn nhất có trọng số không âm bằng Dijkstra.`,
+        pitfall: `Dùng queue cho đồ thị có trọng số khác 1, hoặc quên bỏ qua đỉnh cũ đã lấy khoảng cách tốt hơn trong Dijkstra.`,
+        practiceTarget: { mode: `mcq`, filter: `advanced` }
+      },
+      {
+        id: `cd11`,
+        num: `CĐ 11`,
+        milestone: `advanced`,
+        priority: `Cấu trúc dữ liệu`,
+        title: `Deque đơn điệu, Set & Multiset`,
+        summary: `Tìm min/max mọi cửa sổ độ dài K trong O(n) bằng Deque đơn điệu lưu chỉ số; quản lý tập động có trùng với multiset và map/unordered_map.`,
+        pitfall: `Gọi multiset.erase(x) làm xóa sạch mọi bản sao thay vì dùng iterator; lưu giá trị thay vì chỉ số vào Deque.`,
+        practiceTarget: { mode: `code`, filter: `advanced`, problemId: `p5` }
+      },
+      {
+        id: `cd12`,
+        num: `CĐ 12`,
+        milestone: `advanced`,
+        priority: `Nâng cao`,
+        title: `Fenwick Tree (BIT) & Segment Tree`,
+        summary: `Cập nhật điểm và truy vấn đoạn O(log n) khi dữ liệu thay đổi xen kẽ; nén tọa độ với BIT (+1 chỉ số); Segment Tree với Lazy Propagation cập nhật đoạn.`,
+        pitfall: `Gọi add(0, val) trong BIT gây lặp vô hạn, cấp phát Segment Tree nhỏ hơn 4*N, quên push(id) khi Lazy.`,
+        practiceTarget: { mode: `code`, filter: `advanced`, problemId: `p6` }
+      }
+    ];
+
+    const MCQ_QUESTIONS = [
+      {
+        id: `q1`,
+        milestone: `basic`,
+        topic: `CĐ 01 · Mảng & Sorting`,
+        question: `Khi tự viết hàm so sánh cmp(x, y) cho std::sort trong C++17, lỗi nào sau đây vi phạm "strict weak ordering" và có thể khiến chương trình chạy sai hoặc lỗi thực thi (RE)?`,
+        code: ``,
+        options: [
+          `Trả về x > y để sắp xếp dãy theo thứ tự giảm dần`,
+          `Dùng return x <= y; thay vì return x < y;`,
+          `Truyền tham số dạng tham chiếu hằng const HS &x`,
+          `Sắp xếp vector<pair<int, int>> mặc định theo first`
+        ],
+        correct: 1,
+        explanation: `Hàm so sánh phải tuân thủ strict weak ordering: cmp(x, x) bắt buộc phải trả về false. Nếu dùng <= hoặc >=, hai phần tử bằng nhau sẽ cho true theo cả hai chiều, làm std::sort hoạt động sai hoặc truy cập ngoài vùng nhớ.`
+      },
+      {
+        id: `q2`,
+        milestone: `basic`,
+        topic: `CĐ 01 · Xóa trùng STL`,
+        question: `Sau khi chạy hai dòng lệnh dưới đây mà KHÔNG gọi v.erase(...), nội dung và kích thước của vector v sẽ như thế nào?`,
+        code: `vector<int> v = {5, 2, 8, 2, 5, 1};\nsort(v.begin(), v.end());\nunique(v.begin(), v.end());`,
+        options: [
+          `v tự động thu gọn kích thước còn 4 phần tử là {1, 2, 5, 8}`,
+          `v.size() vẫn bằng 6; các phần tử không trùng được dồn lên đầu, phần đuôi giữ giá trị cũ dư thừa`,
+          `Chương trình báo lỗi biên dịch vì unique() chỉ dùng cho mảng tĩnh`,
+          `v trở thành dãy rỗng`
+        ],
+        correct: 1,
+        explanation: `std::unique() không thể tự thay đổi kích thước container; nó chỉ dồn các phần tử duy nhất lên đầu và trả về iterator ngay sau phần tử cuối hợp lệ. Phải kết hợp v.erase(unique(v.begin(), v.end()), v.end()); để xóa phần đuôi.`
+      },
+      {
+        id: `q3`,
+        milestone: `basic`,
+        topic: `CĐ 02 · Số học & Tràn số`,
+        question: `Cho hai số nguyên dương a, b <= 10^12. Biểu thức C++17 nào tính Bội chung nhỏ nhất (LCM) an toàn nhất trước nguy cơ tràn số trung gian?`,
+        code: ``,
+        options: [
+          `a * b / gcd(a, b)`,
+          `(a * b) % gcd(a, b)`,
+          `(a / gcd(a, b)) * b`,
+          `gcd(a, b) * a * b`
+        ],
+        correct: 2,
+        explanation: `Nếu viết a * b / gcd(a, b), phép nhân 10^12 * 10^12 = 10^24 sẽ tràn kiểu long long (tối đa ~9×10^18) ngay trước khi chia. Viết (a / gcd(a, b)) * b (chia trước, nhân sau) giữ giá trị trung gian nhỏ nhất có thể.`
+      },
+      {
+        id: `q4`,
+        milestone: `basic`,
+        topic: `CĐ 02 · Số nguyên tố`,
+        question: `Trong hàm kiểm tra số nguyên tố, vì sao giáo trình chuẩn C++17 khuyến nghị viết điều kiện vòng lặp là i <= n / i thay vì i * i <= n?`,
+        code: `for (long long i = 3; i <= n / i; i += 2)`,
+        options: [
+          `Vì i <= n / i tránh tràn số khi i * i vượt quá giới hạn kiểu dữ liệu`,
+          `Vì C++17 không cho phép nhân hai biến long long trong điều kiện for`,
+          `Vì i <= n / i giảm độ phức tạp từ O(√n) xuống O(log n)`,
+          `Hai cách hoàn toàn giống nhau trong mọi trường hợp`
+        ],
+        correct: 0,
+        explanation: `Khi n tiến sát giới hạn kiểu int (2×10^9) hoặc long long, i * i có thể vượt giới hạn và bị tràn sang số âm, khiến vòng lặp chạy sai hoặc lặp vô hạn. Phép chia n / i an toàn tuyệt đối (với i >= 1).`
+      },
+      {
+        id: `q5`,
+        milestone: `basic`,
+        topic: `CĐ 05 · Cửa sổ trượt`,
+        question: `Khi trượt cửa sổ độ dài cố định k qua mảng a (0-indexed), tại bước thêm phần tử a[i] (với i >= k), câu lệnh cập nhật tổng cur đúng là gì để đạt độ phức tạp O(n)?`,
+        code: ``,
+        options: [
+          `cur += a[i] - a[i - k + 1];`,
+          `cur += a[i] - a[i - k];`,
+          `cur = cur + a[i] - a[i - 1];`,
+          `Duyệt vòng lặp cộng lại từ i - k + 1 đến i`
+        ],
+        correct: 1,
+        explanation: `Cửa sổ mới là đoạn [i - k + 1 .. i], cửa sổ cũ là [i - k .. i - 1]. Phần tử vừa rời khỏi cửa sổ là a[i - k], phần tử mới bước vào là a[i]. Do đó cur = cur + a[i] - a[i - k].`
+      },
+      {
+        id: `q6`,
+        milestone: `advanced`,
+        topic: `CĐ 06 · Binary Search trên đáp án`,
+        question: `Điều kiện tiên quyết nào bắt buộc phải kiểm chứng trước khi áp dụng Binary Search trên đáp án với hàm kiểm tra check(mid)?`,
+        code: ``,
+        options: [
+          `Mảng đầu vào phải được sắp xếp tăng dần từ trước`,
+          `Hàm check(x) phải có tính đơn điệu (chỉ chuyển trạng thái true ↔ false tối đa một lần trên miền tìm kiếm)`,
+          `Hàm check(x) bắt buộc phải có độ phức tạp O(1)`,
+          `Cận dưới l luôn phải khởi tạo bằng 0`
+        ],
+        correct: 1,
+        explanation: `Tìm kiếm nhị phân trên đáp án không nhất thiết cần mảng đầu vào có thứ tự, nhưng miền kết quả của hàm check(x) bắt buộc phải đơn điệu (dạng true..true..false..false hoặc ngược lại) để có thể loại bỏ nửa khoảng sai.`
+      },
+      {
+        id: `q7`,
+        milestone: `advanced`,
+        topic: `CĐ 07 · Priority Queue`,
+        question: `Khai báo nào trong C++17 tạo ra một min-heap (hàng đợi ưu tiên luôn trả về phần tử nhỏ nhất ở top())?`,
+        code: ``,
+        options: [
+          `priority_queue<int> pq;`,
+          `priority_queue<int, greater<int>> pq;`,
+          `priority_queue<int, vector<int>, greater<int>> pq;`,
+          `priority_queue<int, vector<int>, less<int>> pq;`
+        ],
+        correct: 2,
+        explanation: `Mặc định priority_queue<int> là max-heap. Để chuyển sang min-heap, bắt buộc phải truyền đầy đủ cả 3 tham số template: kiểu phần tử, container lưu trữ (vector<int>) và bộ so sánh greater<int>.`
+      },
+      {
+        id: `q8`,
+        milestone: `advanced`,
+        topic: `CĐ 11 · Multiset`,
+        question: `Cho multiset<int> s = {2, 2, 2, 5, 7};. Để xóa ĐÚNG MỘT phần tử có giá trị 2 mà vẫn giữ lại hai số 2 còn lại, cần viết lệnh nào?`,
+        code: ``,
+        options: [
+          `s.erase(2);`,
+          `auto it = s.find(2); if (it != s.end()) s.erase(it);`,
+          `s.pop_front();`,
+          `s.remove_one(2);`
+        ],
+        correct: 1,
+        explanation: `Hàm s.erase(2) truyền theo giá trị sẽ xóa TẤT CẢ các phần tử bằng 2 trong multiset (output thành {5, 7}). Muốn xóa đúng 1 bản sao, phải tìm iterator bằng s.find(2) rồi truyền iterator vào s.erase(it).`
+      },
+      {
+        id: `q9`,
+        milestone: `advanced`,
+        topic: `CĐ 12 · Fenwick Tree (BIT)`,
+        question: `Điều gì xảy ra nếu lập trình viên quên chuyển sang chỉ số 1..n và gọi hàm add(0, val) trên cây Fenwick Tree?`,
+        code: `for (int i = idx; i <= n; i += i & -i) bit[i] += val;`,
+        options: [
+          `Phần tử bit[0] được cộng thêm val và vòng lặp kết thúc sau 1 bước`,
+          `Vòng lặp chạy vô hạn (TLE) vì 0 & -0 bằng 0 khiến i không bao giờ tăng`,
+          `BIT tự động nhảy từ 0 lên i = 1`,
+          `Trình biên dịch C++17 báo lỗi cú pháp`
+        ],
+        correct: 1,
+        explanation: `Với idx = 0, phép toán bit (0 & -0) trả về 0, nên i += 0 giữ nguyên i = 0 <= n mãi mãi dẫn tới Time Limit Exceeded. Đây là lỗi phổ biến nhất khi quên +1 sau bước nén tọa độ.`
+      },
+      {
+        id: `q10`,
+        milestone: `advanced`,
+        topic: `Kỹ năng thi cử VOI`,
+        question: `Theo kinh nghiệm đánh giá tốc độ thuật toán trên VNOI Wiki, với giới hạn N <= 3×10^5 và Time Limit 1 giây, thuật toán nào đảm bảo an toàn để đạt trọn điểm?`,
+        code: ``,
+        options: [
+          `Thuật toán O(N²) tốn khoảng 9×10^10 phép tính`,
+          `Thuật toán O(N√N) tốn khoảng 1.6×10^8 phép chia căn nặng`,
+          `Thuật toán O(N log N) hoặc O(N) tốn khoảng 5×10^6 phép tính`,
+          `Thuật toán đệ quy có nhớ O(2^N)`
+        ],
+        correct: 2,
+        explanation: `Với ngưỡng ~10^8 phép tính/giây, O(N log N) cho N = 3×10^5 chỉ khoảng 5.5×10^6 phép tính — cực kỳ an toàn cho 100% test, trong khi O(N²) sẽ TLE nặng.`
+      }
+    ];
+
+    const CODE_PROBLEMS = [
+      {
+        id: `p1`,
+        milestone: `basic`,
+        topic: `CĐ 05 · Cửa sổ trượt cố định`,
+        title: `Bài 1: Tổng lớn nhất dãy con liên tiếp độ dài k`,
+        fnName: `maxWindowSum`,
+        statement: `Cho dãy số nguyên gồm n phần tử a[0..n-1] (có thể chứa số âm) và số nguyên k (1 <= k <= n). Hãy tìm tổng lớn nhất của một dãy con gồm đúng k phần tử liên tiếp.`,
+        sample: `Input: n = 10, k = 3\na = [1, 4, 6, 5, 1, 2, 3, 4, 6, 1]\nOutput: 15 (từ đoạn [4, 6, 5])`,
+        constraints: `1 <= k <= n <= 10^5; |a[i]| <= 10^6. Yêu cầu độ phức tạp O(n) bằng kỹ thuật Cửa sổ trượt.`,
+        hint: `Tính tổng k phần tử đầu tiên lưu vào cur và gán ans = cur (tránh gán ans = 0 vì dãy có thể toàn số âm). Sau đó duyệt i từ k đến n - 1, cập nhật cur += a[i] - a[i - k] và ans = max(ans, cur).`,
+        complexity: `Thời gian: O(n) · Không gian phụ: O(1)`,
+        starterCode: `long long maxWindowSum(int n, int k, vector<long long> a) {\n    // Viết thuật toán Cửa sổ trượt O(n) tại đây\n    long long cur = 0;\n    \n    return cur;\n}`,
+        solutionCode: `long long maxWindowSum(int n, int k, vector<long long> a) {\n    long long cur = 0;\n    for (int i = 0; i < k; i++) {\n        cur += a[i];\n    }\n    long long ans = cur;\n    for (int i = k; i < n; i++) {\n        cur += a[i] - a[i - k];\n        ans = max(ans, cur);\n    }\n    return ans;\n}`,
+        solutionExplain: `Khởi tạo ans = cur của cửa sổ đầu tiên bảo đảm thuật toán đúng kể cả khi mọi phần tử đều âm. Vòng lặp thứ hai chỉ thực hiện n - k bước với mỗi bước O(1).`,
+        tests: [
+          { label: `Test 01 (Mẫu giáo trình)`, args: [10, 3, [1, 4, 6, 5, 1, 2, 3, 4, 6, 1]], expected: 15, summary: `n=10, k=3, [1,4,6,5,...]` },
+          { label: `Test 02 (Toàn số âm)`, args: [5, 1, [-5, -2, -9, -1, -4]], expected: -1, summary: `n=5, k=1, [-5,-2,-9,-1,-4]` },
+          { label: `Test 03 (Biên k = n)`, args: [4, 4, [10, -2, 3, 7]], expected: 18, summary: `n=4, k=4, [10,-2,3,7]` },
+          { label: `Test 04 (Giá trị lớn)`, args: [8, 3, [1000000, 1000000, 1000000, -5, 1, 2, 3, 4]], expected: 3000000, summary: `n=8, k=3, max=10^6` }
+        ]
+      },
+      {
+        id: `p2`,
+        milestone: `basic`,
+        topic: `CĐ 02 · Số học`,
+        title: `Bài 2: Lũy thừa nhị phân modPow(a, n, mod)`,
+        fnName: `modPow`,
+        statement: `Cho 3 số nguyên không âm a, n và số nguyên dương mod. Hãy tính giá trị (a^n) % mod với độ phức tạp O(log n). Chú ý trường hợp đặc biệt khi n = 0 và mod = 1.`,
+        sample: `Input: a = 2, n = 10, mod = 1000\nOutput: 24 (vì 1024 % 1000 = 24)`,
+        constraints: `0 <= a <= 10^7; 0 <= n <= 10^9; 1 <= mod <= 10^7 (trong bộ test trình duyệt). Với n = 10^9, vòng lặp O(n) sẽ bị TLE.`,
+        hint: `Khởi tạo ans = 1 % mod và a %= mod. Trong khi n > 0: nếu bit cuối của n là 1 (n % 2 == 1 hoặc n & 1) thì ans = ans * a % mod; sau đó bình phương cơ số a = a * a % mod và chia đôi n (n /= 2 hoặc n >>= 1).`,
+        complexity: `Thời gian: O(log n) · Không gian phụ: O(1)`,
+        starterCode: `long long modPow(long long a, long long n, long long mod) {\n    // Cài đặt lũy thừa nhị phân O(log n)\n    long long ans = 1 % mod;\n    \n    return ans;\n}`,
+        solutionCode: `long long modPow(long long a, long long n, long long mod) {\n    long long ans = 1 % mod;\n    a %= mod;\n    while (n > 0) {\n        if (n & 1) ans = ans * a % mod;\n        a = a * a % mod;\n        n >>= 1;\n    }\n    return ans;\n}`,
+        solutionExplain: `Việc gán ans = 1 % mod xử lý chính xác trường hợp biên mod = 1, n = 0 (kết quả phải là 0 chứ không phải 1). Mỗi bước giảm n đi một nửa nên tối đa ~30 lần lặp với n <= 10^9.`,
+        tests: [
+          { label: `Test 01 (Mẫu cơ bản)`, args: [2, 10, 1000], expected: 24, summary: `a=2, n=10, mod=1000` },
+          { label: `Test 02 (Biên n=0, mod=1)`, args: [5, 0, 1], expected: 0, summary: `a=5, n=0, mod=1` },
+          { label: `Test 03 (Cơ số lớn hơn mod)`, args: [123456, 7, 10007], expected: 1384, summary: `a=123456, n=7, mod=10007` },
+          { label: `Test 04 (Số mũ lớn O(log n))`, args: [3, 1000000000, 10000007], expected: 5951404, summary: `a=3, n=10^9, mod=10000007` }
+        ]
+      },
+      {
+        id: `p3`,
+        milestone: `basic`,
+        topic: `CĐ 05 · Cửa sổ trượt biến động`,
+        title: `Bài 3: Ăn khế trả vàng (HSG Đồng Tháp 2025)`,
+        fnName: `countSubarrays`,
+        statement: `Trên đảo có n khối vàng xếp thành hàng dài, khối thứ i có khối lượng dương a[i] (0 <= i < n). Người em muốn chọn một số khối vàng liên tiếp nhau sao cho tổng khối lượng không vượt quá sức chở M của chim thần. Đếm số cách chọn hợp lệ.`,
+        sample: `Input: n = 6, M = 10\na = [8, 2, 4, 15, 10, 9]\nOutput: 7\nGiải thích: [8], [8,2], [2], [2,4], [4], [10], [9]`,
+        constraints: `1 <= n <= 10^5; 1 <= a[i], M <= 10^9. Vì a[i] > 0 nên tổng cửa sổ có tính đơn điệu khi mở rộng hoặc thu hẹp.`,
+        hint: `Dùng hai con trỏ l = 0, r chạy từ 0 đến n - 1. Cộng a[r] vào sum. Khi sum > M, liên tục trừ a[l] và tăng l. Sau khi cân bằng, mọi đoạn con kết thúc tại r có đầu trái từ l đến r đều hợp lệ, nên cộng thêm (r - l + 1) vào đáp án.`,
+        complexity: `Thời gian: O(n) · Không gian phụ: O(1)`,
+        starterCode: `long long countSubarrays(int n, long long M, vector<long long> a) {\n    // Đếm số đoạn con liên tiếp có tổng <= M\n    long long ans = 0;\n    \n    return ans;\n}`,
+        solutionCode: `long long countSubarrays(int n, long long M, vector<long long> a) {\n    long long ans = 0, sum = 0;\n    int l = 0;\n    for (int r = 0; r < n; r++) {\n        sum += a[r];\n        while (sum > M && l <= r) {\n            sum -= a[l];\n            l++;\n        }\n        ans += (r - l + 1);\n    }\n    return ans;\n}`,
+        solutionExplain: `Mỗi phần tử được thêm vào cửa sổ tối đa 1 lần và bỏ ra tối đa 1 lần, do đó tổng số bước của cả r và l không vượt quá 2n. Khi r kết thúc ở vị trí hợp lệ [l..r], có chính xác r - l + 1 đoạn con kết thúc tại r thỏa điều kiện <= M.`,
+        tests: [
+          { label: `Test 01 (Ví dụ 1 đề Đồng Tháp)`, args: [6, 10, [8, 2, 4, 15, 10, 9]], expected: 7, summary: `n=6, M=10, [8,2,4,15,10,9]` },
+          { label: `Test 02 (Ví dụ 2 đề thi)`, args: [6, 10, [8, 2, 4, 1, 5, 10]], expected: 12, summary: `n=6, M=10, [8,2,4,1,5,10]` },
+          { label: `Test 03 (Không có đoạn nào)`, args: [4, 3, [5, 6, 7, 8]], expected: 0, summary: `n=4, M=3, tất cả > M` },
+          { label: `Test 04 (Mọi đoạn đều đạt)`, args: [5, 100, [1, 2, 3, 4, 5]], expected: 15, summary: `n=5, M=100, [1..5]` }
+        ]
+      },
+      {
+        id: `p4`,
+        milestone: `advanced`,
+        topic: `CĐ 06 · Binary Search on Answer`,
+        title: `Bài 4: Cắt dây — Tối đa hóa độ dài đoạn`,
+        fnName: `maxRopeLength`,
+        statement: `Có n sợi dây với độ dài nguyên a[0..n-1]. Cần cắt từ các sợi dây này thành ít nhất k đoạn dây có cùng độ dài nguyên dương len (phần dư bỏ đi). Hãy tìm độ dài len lớn nhất có thể; nếu không thể cắt được k đoạn có độ dài >= 1 thì trả về 0.`,
+        sample: `Input: n = 4, k = 11\na = [802, 743, 457, 539]\nOutput: 200 (cắt được 4 + 3 + 2 + 2 = 11 đoạn)`,
+        constraints: `1 <= n <= 10^5; 1 <= k <= 10^9; 1 <= a[i] <= 10^9. Độ phức tạp yêu cầu O(n log(max a)).`,
+        hint: `Tìm kiếm nhị phân len trong đoạn [1, max(a)]. Với mỗi mid, tổng số đoạn cắt được là tổng a[i] / mid. Nếu tổng >= k thì mid khả thi: lưu ans = mid và thử độ dài lớn hơn (l = mid + 1); ngược lại r = mid - 1.`,
+        complexity: `Thời gian: O(n log(max a)) · Không gian phụ: O(1)`,
+        starterCode: `long long maxRopeLength(int n, long long k, vector<long long> a) {\n    // Binary Search trên đáp án trong [1, max(a)]\n    long long ans = 0;\n    \n    return ans;\n}`,
+        solutionCode: `long long maxRopeLength(int n, long long k, vector<long long> a) {\n    long long mx = 0;\n    for (int i = 0; i < n; i++) {\n        mx = max(mx, a[i]);\n    }\n    long long l = 1, r = mx, ans = 0;\n    while (l <= r) {\n        long long mid = l + (r - l) / 2;\n        long long cnt = 0;\n        for (int i = 0; i < n; i++) {\n            cnt += a[i] / mid;\n        }\n        if (cnt >= k) {\n            ans = mid;\n            l = mid + 1;\n        } else {\n            r = mid - 1;\n        }\n    }\n    return ans;\n}`,
+        solutionExplain: `Khi độ dài đoạn tăng lên thì số lượng đoạn cắt được giảm dần, tạo ra tính đơn điệu true -> false cho hàm kiểm tra. Khởi tạo l = 1 tránh phép chia cho 0 khi tính a[i] / mid, và ans = 0 xử lý tốt khi không có đáp án.`,
+        tests: [
+          { label: `Test 01 (Mẫu chuẩn)`, args: [4, 11, [802, 743, 457, 539]], expected: 200, summary: `n=4, k=11, [802,743,457,539]` },
+          { label: `Test 02 (Dữ liệu nhỏ)`, args: [4, 11, [8, 10, 15, 20]], expected: 4, summary: `n=4, k=11, [8,10,15,20]` },
+          { label: `Test 03 (Không đủ k đoạn)`, args: [3, 100, [10, 20, 30]], expected: 0, summary: `n=3, k=100, tổng=60` },
+          { label: `Test 04 (Biên k = 1)`, args: [5, 1, [12, 5, 99, 4, 18]], expected: 99, summary: `n=5, k=1` }
+        ]
+      },
+      {
+        id: `p5`,
+        milestone: `advanced`,
+        topic: `CĐ 11 · Deque đơn điệu`,
+        title: `Bài 5: Giá trị lớn nhất mọi cửa sổ độ dài k`,
+        fnName: `slidingWindowMax`,
+        statement: `Cho dãy n số nguyên a[0..n-1] và số nguyên k (1 <= k <= n). Với mỗi đoạn liên tiếp có độ dài đúng k, hãy tìm giá trị lớn nhất của đoạn đó và trả về danh sách gồm (n - k + 1) kết quả theo thứ tự từ trái sang phải.`,
+        sample: `Input: n = 8, k = 3\na = [1, 3, -1, -3, 5, 3, 6, 7]\nOutput: [3, 3, 5, 5, 6, 7]`,
+        constraints: `1 <= k <= n <= 10^5; |a[i]| <= 10^9. Yêu cầu độ phức tạp O(n) bằng deque đơn điệu.`,
+        hint: `Dùng deque<int> dq lưu CHỈ SỐ các phần tử theo thứ tự giá trị giảm dần. Tại bước i: (1) Loại bỏ phần tử ở front nếu dq.front() <= i - k (đã trượt khỏi cửa sổ); (2) Loại bỏ các phần tử ở back nếu a[dq.back()] <= a[i]; (3) push_back(i); (4) Nếu i >= k - 1 thì a[dq.front()] là max của cửa sổ hiện tại.`,
+        complexity: `Thời gian: O(n) · Không gian phụ: O(k)`,
+        starterCode: `vector<long long> slidingWindowMax(int n, int k, vector<long long> a) {\n    // Sử dụng deque<int> lưu chỉ số để đạt O(n)\n    deque<int> dq;\n    vector<long long> ans;\n    \n    return ans;\n}`,
+        solutionCode: `vector<long long> slidingWindowMax(int n, int k, vector<long long> a) {\n    deque<int> dq;\n    vector<long long> ans;\n    for (int i = 0; i < n; i++) {\n        while (!dq.empty() && dq.front() <= i - k) {\n            dq.pop_front();\n        }\n        while (!dq.empty() && a[dq.back()] <= a[i]) {\n            dq.pop_back();\n        }\n        dq.push_back(i);\n        if (i >= k - 1) {\n            ans.push_back(a[dq.front()]);\n        }\n    }\n    return ans;\n}`,
+        solutionExplain: `Lưu chỉ số trong deque giúp ta kiểm tra chính xác khi nào phần tử lớn nhất cũ bị trôi ra khỏi phạm vi [i - k + 1 .. i]. Mỗi chỉ số vào và ra khỏi deque tối đa 1 lần, bảo đảm độ phức tạp O(n).`,
+        tests: [
+          { label: `Test 01 (Mẫu kinh điển)`, args: [8, 3, [1, 3, -1, -3, 5, 3, 6, 7]], expected: [3, 3, 5, 5, 6, 7], summary: `n=8, k=3, [1,3,-1,-3,5,3,6,7]` },
+          { label: `Test 02 (Biên k = 1)`, args: [5, 1, [4, -2, 7, 0, 3]], expected: [4, -2, 7, 0, 3], summary: `n=5, k=1` },
+          { label: `Test 03 (Biên k = n)`, args: [4, 4, [2, 9, 5, 1]], expected: [9], summary: `n=4, k=4` },
+          { label: `Test 04 (Dãy giảm ngặt)`, args: [6, 3, [9, 7, 5, 3, 1, -2]], expected: [9, 7, 5, 3], summary: `n=6, k=3, dãy giảm dần` }
+        ]
+      },
+      {
+        id: `p6`,
+        milestone: `advanced`,
+        topic: `CĐ 12 · Fenwick Tree (BIT)`,
+        title: `Bài 6: Cập nhật điểm & Truy vấn tổng đoạn (BIT)`,
+        fnName: `processBIT`,
+        statement: `Cho mảng a gồm n phần tử ban đầu đều bằng 0 (đánh số 1..n) và danh sách các thao tác ops. Mỗi thao tác ops[i] gồm 3 số [type, x, y]: nếu type == 1 thì cộng thêm y vào a[x]; nếu type == 2 thì tính tổng các phần tử trong đoạn [x, y] và đưa vào mảng kết quả trả về.`,
+        sample: `Input: n = 5\nops = [[1, 1, 3], [1, 3, 5], [2, 1, 3], [1, 2, 4], [2, 2, 5]]\nOutput: [8, 9]`,
+        constraints: `1 <= n <= 10^5; số thao tác <= 10^5; giá trị cộng thêm có thể âm. Cần xử lý mỗi thao tác trong O(log n).`,
+        hint: `Tạo vector<long long> bit(n + 1, 0). Với thao tác 1 (cập nhật tại idx): lặp idx += idx & -idx đến <= n. Với thao tác 2 (tổng [l, r]): tính prefix(r) - prefix(l - 1), trong đó prefix(idx) lặp idx -= idx & -idx khi idx > 0.`,
+        complexity: `Thời gian: O(q log n) · Không gian: O(n)`,
+        starterCode: `vector<long long> processBIT(int n, vector<vector<long long>> ops) {\n    // Khởi tạo mảng bit(n + 1, 0) và xử lý các thao tác\n    vector<long long> bit(n + 1, 0);\n    vector<long long> res;\n    \n    return res;\n}`,
+        solutionCode: `vector<long long> processBIT(int n, vector<vector<long long>> ops) {\n    vector<long long> bit(n + 1, 0);\n    vector<long long> res;\n    for (int i = 0; i < (int)ops.size(); i++) {\n        long long type = ops[i][0];\n        if (type == 1) {\n            int idx = (int)ops[i][1];\n            long long val = ops[i][2];\n            for (; idx <= n; idx += idx & -idx) {\n                bit[idx] += val;\n            }\n        } else {\n            int l = (int)ops[i][1], r = (int)ops[i][2];\n            long long sr = 0, sl = 0;\n            for (int idx = r; idx > 0; idx -= idx & -idx) sr += bit[idx];\n            for (int idx = l - 1; idx > 0; idx -= idx & -idx) sl += bit[idx];\n            res.push_back(sr - sl);\n        }\n    }\n    return res;\n}`,
+        solutionExplain: `Chỉ số BIT luôn bắt đầu từ 1 để tránh vòng lặp vô hạn tại 0. Khi truy vấn đoạn [l, r], ta lấy prefix(r) - prefix(l - 1) vì l - 1 = 0 tự động cho kết quả sl = 0.`,
+        tests: [
+          { label: `Test 01 (Mẫu cơ bản)`, args: [5, [[1, 1, 3], [1, 3, 5], [2, 1, 3], [1, 2, 4], [2, 2, 5]]], expected: [8, 9], summary: `n=5, 5 thao tác` },
+          { label: `Test 02 (Truy vấn rỗng & biên n)`, args: [4, [[2, 1, 4], [1, 4, 10], [2, 4, 4], [2, 1, 4]]], expected: [0, 10, 10], summary: `n=4, truy vấn từ 0` },
+          { label: `Test 03 (Cộng số âm)`, args: [6, [[1, 1, -5], [1, 6, 12], [2, 1, 6], [1, 1, 5], [2, 1, 3]]], expected: [7, 0], summary: `n=6, cập nhật âm` },
+          { label: `Test 04 (Nhiều điểm rời rạc)`, args: [5, [[1, 5, 7], [1, 1, 2], [1, 3, 4], [2, 1, 5], [2, 2, 4]]], expected: [13, 4], summary: `n=5, kiểm tra tổng hợp` }
+        ]
+      }
+    ];
+
+    /* ==========================================================================
+       2. APPLICATION STATE (persisted via window.notebookAppApi)
+       ========================================================================== */
+
+    const DEFAULT_STATE = {
+      completedTopics: [],
+      mcqAnswers: {},       // { q1: 1 }
+      mcqGraded: {},        // { q1: true }
+      codeDrafts: {},       // { p1: "..." }
+      codeVerdicts: {},     // { p1: { status: 'AC'|'WA'|'CE'|'TLE', passed: 4, total: 4 } }
+      activeMilestoneFilter: `all`,
+      activePracticeMode: `mcq`,
+      activeProblemId: `p1`
+    };
+
+    let appState = JSON.parse(JSON.stringify(DEFAULT_STATE));
+
+    /* Sliding Window Visualizer State */
+    const SW_DATA = [1, 4, 6, 5, 1, 2, 3, 4, 6, 1];
+    let swK = 3;
+    let swStep = 0; // 0 .. SW_DATA.length - swK
+    let swTimer = null;
+
+    /* ==========================================================================
+       3. STATE PERSISTENCE HELPERS
+       ========================================================================== */
+
+    async function saveState() {
+      try {
+        if (window.notebookAppApi && typeof window.notebookAppApi.setAppState === `function`) {
+          await window.notebookAppApi.setAppState(appState);
+        }
+      } catch (e) {
+        // Ignore silent persistence issues in preview mode
+      }
+    }
+
+    function updateKpis() {
+      const topicDoneCount = appState.completedTopics.length;
+      const mcqCorrectCount = MCQ_QUESTIONS.filter(
+        (q) => appState.mcqGraded[q.id] && appState.mcqAnswers[q.id] === q.correct
+      ).length;
+      const codeAcCount = CODE_PROBLEMS.filter(
+        (p) => appState.codeVerdicts[p.id] && appState.codeVerdicts[p.id].status === `AC`
+      ).length;
+      const totalPts = mcqCorrectCount * 10 + codeAcCount * 10;
+
+      const elTopics = document.getElementById(`kpi-topics`);
+      const elMcq = document.getElementById(`kpi-mcq`);
+      const elCode = document.getElementById(`kpi-code`);
+      const elTotal = document.getElementById(`kpi-total`);
+      const elRank = document.getElementById(`kpi-rank-label`);
+
+      if (elTopics) elTopics.textContent = `${topicDoneCount}/12`;
+      if (elMcq) elMcq.textContent = `${mcqCorrectCount}/10`;
+      if (elCode) elCode.textContent = `${codeAcCount}/6`;
+      if (elTotal) elTotal.textContent = `${totalPts}/160`;
+
+      if (elRank) {
+        let rankText = `Mức độ: Khởi động`;
+        if (totalPts >= 140) rankText = `Mức độ: Sẵn sàng VOI`;
+        else if (totalPts >= 90) rankText = `Mức độ: Vững vàng cấp Tỉnh`;
+        else if (totalPts >= 40) rankText = `Mức độ: Đang tăng tốc`;
+        elRank.textContent = rankText;
+      }
+    }
+
+    /* ==========================================================================
+       4. RENDERING ROADMAP TOPICS (CƠ BẢN & NÂNG CAO)
+       ========================================================================== */
+
+    function renderTopicCards() {
+      const basicGrid = document.getElementById(`grid-basic-topics`);
+      const advGrid = document.getElementById(`grid-advanced-topics`);
+      if (!basicGrid || !advGrid) return;
+
+      function buildCard(topic) {
+        const isDone = appState.completedTopics.includes(topic.id);
+        const tagClass = topic.milestone === `basic` ? `tag` : `tag tag-neutral`;
+        return `
+          <div class="card-wrapper">
+            <article class="topic-card ${isDone ? `is-done` : ``}" id="card-${topic.id}">
+              <div class="topic-meta">
+                <div class="topic-top">
+                  <span class="label">${topic.num} · ${topic.milestone === `basic` ? `CƠ BẢN` : `NÂNG CAO`}</span>
+                  <span class="${tagClass}">${topic.priority}</span>
+                </div>
+                <h3 class="subhead">${topic.title}</h3>
+                <p style="margin:0; font-size:0.9375rem;">${topic.summary}</p>
+                <div class="strip" style="background:var(--background); padding:var(--space-sm) var(--space-md); border-left-color:var(--error);">
+                  <span class="label" style="color:var(--error);">BẪY CẦN TRÁNH</span>
+                  <p style="margin:var(--space-xs) 0 0 0; font-size:0.875rem; color:var(--on-surface-variant);">${topic.pitfall}</p>
+                </div>
+              </div>
+              <div class="topic-actions">
+                <label class="check-label">
+                  <input type="checkbox" ${isDone ? `checked` : ``} onchange="toggleTopicDone('${topic.id}', this.checked)">
+                  <span>Đã nắm vững</span>
+                </label>
+                <button type="button" class="btn btn-compact btn-ghost" onclick="jumpToTopicPractice('${topic.id}')">
+                  Luyện chuyên đề →
+                </button>
+              </div>
+            </article>
+          </div>
+        `;
+      }
+
+      basicGrid.innerHTML = TOPICS.filter((t) => t.milestone === `basic`).map(buildCard).join(``);
+      advGrid.innerHTML = TOPICS.filter((t) => t.milestone === `advanced`).map(buildCard).join(``);
+    }
+
+    function toggleTopicDone(topicId, checked) {
+      const idx = appState.completedTopics.indexOf(topicId);
+      if (checked && idx === -1) {
+        appState.completedTopics.push(topicId);
+      } else if (!checked && idx !== -1) {
+        appState.completedTopics.splice(idx, 1);
+      }
+      const card = document.getElementById(`card-${topicId}`);
+      if (card) card.classList.toggle(`is-done`, checked);
+      updateKpis();
+      saveState();
+    }
+
+    function jumpToTopicPractice(topicId) {
+      const topic = TOPICS.find((t) => t.id === topicId);
+      if (!topic) return;
+      const target = topic.practiceTarget;
+      startPractice(target.filter, target.mode, target.problemId || null);
+    }
+
+    /* ==========================================================================
+       5. SLIDING WINDOW INTERACTIVE LAB
+       ========================================================================== */
+
+    function renderSlidingWindow() {
+      const container = document.getElementById(`sw-array-container`);
+      const curSumEl = document.getElementById(`sw-cur-sum`);
+      const maxSumEl = document.getElementById(`sw-max-sum`);
+      const rangeEl = document.getElementById(`sw-range-label`);
+      const opsEl = document.getElementById(`sw-ops-label`);
+      const formulaEl = document.getElementById(`sw-formula-text`);
+      if (!container) return;
+
+      const l = swStep;
+      const r = swStep + swK - 1;
+      let curSum = 0;
+      for (let i = l; i <= r; i++) curSum += SW_DATA[i];
+
+      let bestSum = -Infinity;
+      let prevSum = 0;
+      for (let s = 0; s <= swStep; s++) {
+        let sumS = 0;
+        for (let j = s; j < s + swK; j++) sumS += SW_DATA[j];
+        if (sumS > bestSum) bestSum = sumS;
+        if (s === swStep - 1) prevSum = sumS;
+      }
+
+      const leavingIdx = swStep > 0 ? swStep - 1 : -1;
+      const enteringIdx = swStep > 0 ? r : -1;
+
+      container.innerHTML = SW_DATA.map((val, idx) => {
+        const inWin = idx >= l && idx <= r;
+        const isLeaving = idx === leavingIdx;
+        const isEntering = idx === enteringIdx;
+        let cls = `sw-cell`;
+        let badge = ``;
+        if (inWin) cls += ` in-window`;
+        if (isLeaving) {
+          cls += ` is-leaving`;
+          badge = `- a[${idx}]`;
+        } else if (isEntering) {
+          cls += ` is-entering`;
+          badge = `+ a[${idx}]`;
+        } else if (inWin) {
+          badge = `Trong cửa sổ`;
+        }
+        return `
+          <div class="${cls}">
+            <span class="sw-idx">a[${idx}]</span>
+            <span class="sw-val">${val}</span>
+            <span class="sw-badge">${badge}</span>
+          </div>
+        `;
+      }).join(``);
+
+      if (curSumEl) curSumEl.textContent = String(curSum);
+      if (maxSumEl) maxSumEl.textContent = String(bestSum);
+      if (rangeEl) rangeEl.textContent = `Đoạn chỉ số [${l}..${r}] (k = ${swK})`;
+
+      const swOps = swK + swStep * 2;
+      const bruteOps = (swStep + 1) * swK;
+      if (opsEl) opsEl.textContent = `Phép tính O(n): ${swOps} | Vét cạn: ${bruteOps}`;
+
+      if (formulaEl) {
+        if (swStep === 0) {
+          const parts = SW_DATA.slice(0, swK).join(` + `);
+          formulaEl.textContent = `Bước 0 (Khởi tạo): S = ${parts} = ${curSum}`;
+        } else {
+          formulaEl.textContent = `Bước ${swStep} (Trượt sang phải): S_mới = ${prevSum} - a[${leavingIdx}](${SW_DATA[leavingIdx]}) + a[${enteringIdx}](${SW_DATA[enteringIdx]}) = ${curSum}`;
+        }
+      }
+    }
+
+    function setWindowSize(val) {
+      const k = parseInt(val, 10);
+      if (isNaN(k)) return;
+      swK = k;
+      swStep = 0;
+      swStopAuto();
+      renderSlidingWindow();
+    }
+
+    function swNextStep() {
+      const maxStep = SW_DATA.length - swK;
+      if (swStep < maxStep) {
+        swStep++;
+      } else {
+        swStep = 0;
+      }
+      renderSlidingWindow();
+    }
+
+    function swPrevStep() {
+      swStopAuto();
+      if (swStep > 0) swStep--;
+      renderSlidingWindow();
+    }
+
+    function swStopAuto() {
+      if (swTimer !== null) {
+        clearInterval(swTimer);
+        swTimer = null;
+      }
+      const btn = document.getElementById(`sw-autoplay-btn`);
+      if (btn) btn.textContent = `Chạy tự động`;
+    }
+
+    function swToggleAuto() {
+      const btn = document.getElementById(`sw-autoplay-btn`);
+      if (swTimer !== null) {
+        swStopAuto();
+        return;
+      }
+      if (btn) btn.textContent = `Tạm dừng`;
+      swTimer = setInterval(() => {
+        const maxStep = SW_DATA.length - swK;
+        if (swStep < maxStep) {
+          swStep++;
+          renderSlidingWindow();
+        } else {
+          swStopAuto();
+        }
+      }, 1100);
+    }
+
+    function swReset() {
+      swStopAuto();
+      swStep = 0;
+      renderSlidingWindow();
+    }
+
+    /* ==========================================================================
+       6. NAVIGATION & PRACTICE LAB ORCHESTRATION
+       ========================================================================== */
+
+    function scrollToSection(id) {
+      const el = document.getElementById(id);
+      if (el) {
+        el.scrollIntoView({ behavior: `smooth`, block: `start` });
+      }
+    }
+
+    function startPractice(milestoneFilter, mode, optionalProblemId) {
+      setMilestoneFilter(milestoneFilter);
+      if (mode === `code` || mode === `mcq` || mode === `both`) {
+        setPracticeMode(mode);
+      } else {
+        setPracticeMode(`both`);
+      }
+      if (optionalProblemId) {
+        selectProblem(optionalProblemId);
+      }
+      const lab = document.getElementById(`practice-lab`);
+      if (lab) {
+        lab.scrollIntoView({ behavior: `smooth`, block: `start` });
+        lab.classList.remove(`pulse-target`);
+        void lab.offsetWidth;
+        lab.classList.add(`pulse-target`);
+      }
+    }
+
+    function setMilestoneFilter(filter) {
+      appState.activeMilestoneFilter = filter;
+      [`all`, `basic`, `advanced`].forEach((key) => {
+        const btn = document.getElementById(`filter-${key}`);
+        if (btn) btn.classList.toggle(`is-active`, key === filter);
+      });
+
+      const visibleMcq = getFilteredMcqs();
+      const visibleProbs = getFilteredProblems();
+
+      const summaryEl = document.getElementById(`practice-status-summary`);
+      if (summaryEl) {
+        const label = filter === `basic` ? `Mốc Cơ bản (CĐ 01–06)` : filter === `advanced` ? `Mốc Nâng cao (CĐ 07–12)` : `Tất cả`;
+        summaryEl.textContent = `Đang lọc [${label}]: ${visibleMcq.length} trắc nghiệm & ${visibleProbs.length} bài C++17`;
+      }
+
+      if (!visibleProbs.some((p) => p.id === appState.activeProblemId) && visibleProbs.length > 0) {
+        appState.activeProblemId = visibleProbs[0].id;
+      }
+
+      renderMcqList();
+      renderProblemList();
+      renderActiveProblem();
+      saveState();
+    }
+
+    function setPracticeMode(mode) {
+      appState.activePracticeMode = mode;
+      const pMcq = document.getElementById(`panel-mcq`);
+      const pCode = document.getElementById(`panel-code`);
+      const btnMcq = document.getElementById(`tab-btn-mcq`);
+      const btnCode = document.getElementById(`tab-btn-code`);
+      const btnBoth = document.getElementById(`tab-btn-both`);
+
+      if (btnMcq) {
+        btnMcq.classList.toggle(`is-active`, mode === `mcq`);
+        btnMcq.setAttribute(`aria-selected`, String(mode === `mcq`));
+      }
+      if (btnCode) {
+        btnCode.classList.toggle(`is-active`, mode === `code`);
+        btnCode.setAttribute(`aria-selected`, String(mode === `code`));
+      }
+      if (btnBoth) {
+        btnBoth.classList.toggle(`is-active`, mode === `both`);
+        btnBoth.setAttribute(`aria-selected`, String(mode === `both`));
+      }
+
+      if (pMcq) pMcq.classList.toggle(`hidden`, mode === `code`);
+      if (pCode) pCode.classList.toggle(`hidden`, mode === `mcq`);
+      saveState();
+    }
+
+    function getFilteredMcqs() {
+      if (appState.activeMilestoneFilter === `all`) return MCQ_QUESTIONS;
+      return MCQ_QUESTIONS.filter((q) => q.milestone === appState.activeMilestoneFilter);
+    }
+
+    function getFilteredProblems() {
+      if (appState.activeMilestoneFilter === `all`) return CODE_PROBLEMS;
+      return CODE_PROBLEMS.filter((p) => p.milestone === appState.activeMilestoneFilter);
+    }
+
+    /* ==========================================================================
+       7. MCQ RENDERING & INSTANT AUTO-GRADING
+       ========================================================================== */
+
+    function renderMcqList() {
+      const container = document.getElementById(`mcq-container`);
+      if (!container) return;
+
+      const list = getFilteredMcqs();
+      const letters = [`A`, `B`, `C`, `D`];
+
+      container.innerHTML = list.map((q, idx) => {
+        const selected = appState.mcqAnswers[q.id];
+        const isGraded = Boolean(appState.mcqGraded[q.id]);
+        const isCorrect = isGraded && selected === q.correct;
+
+        let statusTag = `<span class="tag tag-neutral">Chưa chấm</span>`;
+        if (isGraded) {
+          statusTag = isCorrect
+            ? `<span class="tag tag-success">Đúng (+10đ)</span>`
+            : `<span class="tag tag-error">Sai (0đ)</span>`;
+        }
+
+        const codeHtml = q.code
+          ? `<pre class="code-block" style="background:var(--background);">${escapeHtml(q.code)}</pre>`
+          : ``;
+
+        const optionsHtml = q.options.map((optText, oIdx) => {
+          let optCls = `mcq-option`;
+          if (selected === oIdx) optCls += ` is-selected`;
+          if (isGraded) {
+            if (oIdx === q.correct) optCls += ` is-correct`;
+            else if (selected === oIdx && oIdx !== q.correct) optCls += ` is-wrong`;
+          }
+          return `
+            <button type="button" class="${optCls}" onclick="selectMcqOption('${q.id}', ${oIdx})" ${isGraded ? `disabled` : ``}>
+              <span class="opt-key">${letters[oIdx]}.</span>
+              <span>${escapeHtml(optText)}</span>
+            </button>
+          `;
+        }).join(``);
+
+        let feedbackHtml = ``;
+        if (isGraded) {
+          const stripCls = isCorrect ? `strip strip-success` : `strip strip-error`;
+          const verdictTitle = isCorrect
+            ? `Chính xác! Đáp án đúng là ${letters[q.correct]}.`
+            : (selected === undefined
+                ? `Chưa chọn phương án. Đáp án đúng là ${letters[q.correct]}.`
+                : `Chưa chính xác (bạn chọn ${letters[selected]}). Đáp án đúng là ${letters[q.correct]}.`);
+          feedbackHtml = `
+            <div class="${stripCls}" style="background:var(--background);">
+              <p class="label">${isCorrect ? `PHẢN HỒI · ĐÚNG` : `PHẢN HỒI · CẦN LƯU Ý`}</p>
+              <p style="margin:var(--space-xs) 0 0 0;"><strong>${verdictTitle}</strong></p>
+              <p style="margin:var(--space-xs) 0 0 0; color:var(--on-surface-variant); font-size:0.9375rem;">${escapeHtml(q.explanation)}</p>
+            </div>
+          `;
+        }
+
+        return `
+          <article class="mcq-card" id="mcq-${q.id}">
+            <div class="mcq-header">
+              <span class="label">CÂU ${String(idx + 1).padStart(2, `0`)} · ${q.milestone === `basic` ? `MỐC CƠ BẢN` : `MỐC NÂNG CAO`} · ${q.topic}</span>
+              ${statusTag}
+            </div>
+            <p style="margin:0; font-weight:500;">${escapeHtml(q.question)}</p>
+            ${codeHtml}
+            <div class="mcq-options">${optionsHtml}</div>
+            <div class="btn-row">
+              <button type="button" class="btn btn-compact btn-primary" onclick="gradeSingleMcq('${q.id}')" ${isGraded ? `disabled` : ``}>
+                Chấm câu này
+              </button>
+              <button type="button" class="btn btn-compact btn-ghost" onclick="retryMcq('${q.id}')">
+                Làm lại câu này
+              </button>
+            </div>
+            ${feedbackHtml}
+          </article>
+        `;
+      }).join(``);
+    }
+
+    function selectMcqOption(qId, optIdx) {
+      if (appState.mcqGraded[qId]) return;
+      appState.mcqAnswers[qId] = optIdx;
+      renderMcqList();
+      saveState();
+    }
+
+    function gradeSingleMcq(qId) {
+      if (appState.mcqAnswers[qId] === undefined) {
+        const card = document.getElementById(`mcq-${qId}`);
+        if (card) {
+          let warn = card.querySelector(`.mcq-inline-warn`);
+          if (!warn) {
+            warn = document.createElement(`p`);
+            warn.className = `mcq-inline-warn`;
+            warn.style.margin = `0`;
+            warn.style.color = `var(--error)`;
+            warn.style.fontSize = `0.875rem`;
+            warn.textContent = `Vui lòng chọn một đáp án A, B, C hoặc D trước khi chấm.`;
+            card.appendChild(warn);
+          }
+        }
+        return;
+      }
+      appState.mcqGraded[qId] = true;
+      renderMcqList();
+      updateKpis();
+      saveState();
+    }
+
+    function retryMcq(qId) {
+      delete appState.mcqGraded[qId];
+      delete appState.mcqAnswers[qId];
+      renderMcqList();
+      updateKpis();
+      saveState();
+    }
+
+    function gradeAllVisibleMcq() {
+      const list = getFilteredMcqs();
+      list.forEach((q) => {
+        appState.mcqGraded[q.id] = true;
+      });
+      renderMcqList();
+      updateKpis();
+      saveState();
+    }
+
+    /* ==========================================================================
+       8. C++17 SAFE IN-BROWSER TRANSPILER & AUTO-GRADER
+       ========================================================================== */
+
+    function escapeHtml(str) {
+      return String(str)
+        .replace(/&/g, `&amp;`)
+        .replace(/</g, `&lt;`)
+        .replace(/>/g, `&gt;`)
+        .replace(/"/g, `&quot;`);
+    }
+
+    function stripCommentsAndStrings(src) {
+      let out = ``;
+      let i = 0;
+      const n = src.length;
+      while (i < n) {
+        const c = src[i];
+        const next = src[i + 1];
+        if (c === `/` && next === `/`) {
+          while (i < n && src[i] !== `\n`) i++;
+          continue;
+        }
+        if (c === `/` && next === `*`) {
+          i += 2;
+          while (i < n - 1 && !(src[i] === `*` && src[i + 1] === `/`)) i++;
+          i += 2;
+          continue;
+        }
+        out += c;
+        i++;
+      }
+      return out;
+    }
+
+    function extractFunctionBodyAndParams(cppSource, expectedFnName) {
+      const cleaned = stripCommentsAndStrings(cppSource).trim();
+      const fnRegex = new RegExp(`([\\w<>:\\s*&]+)\\b${expectedFnName}\\s*\\(([^)]*)\\)\\s*\\{`);
+      const match = fnRegex.exec(cleaned);
+      if (!match) {
+        return { error: `Không tìm thấy chữ ký hàm ${expectedFnName}(...). Vui lòng giữ nguyên tên hàm chuẩn của đề bài.` };
+      }
+      const paramsRaw = match[2].trim();
+      const paramNames = paramsRaw
+        ? paramsRaw.split(`,`).map((p) => {
+            const parts = p.trim().replace(/[&*]/g, ` `).split(/\s+/);
+            return parts[parts.length - 1];
+          })
+        : [];
+
+      const openBraceIdx = match.index + match[0].length - 1;
+      let depth = 0;
+      let endIdx = -1;
+      for (let i = openBraceIdx; i < cleaned.length; i++) {
+        if (cleaned[i] === `{`) depth++;
+        else if (cleaned[i] === `}`) {
+          depth--;
+          if (depth === 0) {
+            endIdx = i;
+            break;
+          }
+        }
+      }
+      if (endIdx === -1) {
+        return { error: `Thiếu dấu ngoặc nhọn đóng '}' của hàm ${expectedFnName}.` };
+      }
+      const body = cleaned.slice(openBraceIdx + 1, endIdx);
+      return { paramNames, body };
+    }
+
+    function tokenizeCpp(code) {
+      const tokens = [];
+      let i = 0;
+      const n = code.length;
+      const twoChar = new Set([`<<`, `>>`, `<=`, `>=`, `==`, `!=`, `&&`, `||`, `++`, `--`, `+=`, `-=`, `*=`, `/=`, `%=`, `::`, `->`]);
+      const threeChar = new Set([`<<=`, `>>=`]);
+
+      while (i < n) {
+        const ch = code[i];
+        if (/\s/.test(ch)) {
+          let ws = ``;
+          while (i < n && /\s/.test(code[i])) ws += code[i++];
+          tokens.push({ type: `ws`, val: ws });
+          continue;
+        }
+        if (ch === `"` || ch === `'`) {
+          const quote = ch;
+          let lit = ch;
+          i++;
+          while (i < n && code[i] !== quote) {
+            if (code[i] === `\\` && i + 1 < n) {
+              lit += code[i] + code[i + 1];
+              i += 2;
+            } else {
+              lit += code[i++];
+            }
+          }
+          if (i < n) lit += code[i++];
+          tokens.push({ type: `str`, val: lit });
+          continue;
+        }
+        if (/[0-9]/.test(ch)) {
+          let num = ``;
+          while (i < n && /[0-9a-zA-Z._]/.test(code[i])) num += code[i++];
+          // Strip C++ integer suffixes like LL, ULL, L, U
+          const normalized = num.replace(/(ull|ll|ul|u|l)$/i, ``);
+          tokens.push({ type: `num`, val: normalized });
+          continue;
+        }
+        if (/[a-zA-Z_]/.test(ch)) {
+          let id = ``;
+          while (i < n && /[a-zA-Z0-9_]/.test(code[i])) id += code[i++];
+          tokens.push({ type: `id`, val: id });
+          continue;
+        }
+        const s3 = code.slice(i, i + 3);
+        if (threeChar.has(s3)) {
+          tokens.push({ type: `op`, val: s3 });
+          i += 3;
+          continue;
+        }
+        const s2 = code.slice(i, i + 2);
+        if (twoChar.has(s2)) {
+          tokens.push({ type: `op`, val: s2 });
+          i += 2;
+          continue;
+        }
+        tokens.push({ type: `op`, val: ch });
+        i++;
+      }
+      return tokens;
+    }
+
+    function transpileCppBodyToJs(body) {
+      let s = body;
+
+      // 1. Strip comments already done; strip numeric suffixes like 1LL -> 1
+      s = s.replace(/\b(\d+)(ull|ll|ul|u|l)\b/gi, `$1`);
+
+      // 2. Replace common C++ casts: (int), (long long), (double), static_cast<...>(x)
+      s = s.replace(/\(\s*(?:unsigned\s+)?(?:long\s+long|long|int|short|double|float)\s*\)/g, ``);
+      s = s.replace(/static_cast\s*<[^>]+>\s*\(/g, `(`);
+
+      // 3. Replace std:: prefixes
+      s = s.replace(/\bstd::/g, ``);
+
+      // 4. Replace STL vector / deque declarations
+      // vector<vector<long long>> name(sz, init);
+      s = s.replace(/\b(?:vector|deque)\s*<\s*(?:vector|deque)\s*<[^>]+>\s*>\s+(\w+)\s*\(([^,;]+),\s*([^;)]+)\)\s*;/g, `let $1 = Array.from({length: $2}, () => $3);`);
+      // vector<T> name(sz, init);
+      s = s.replace(/\b(?:vector|deque)\s*<[^>]+>\s+(\w+)\s*\(([^,;]+),\s*([^;)]+)\)\s*;/g, `let $1 = new Array($2).fill($3);`);
+      // vector<T> name(sz);
+      s = s.replace(/\b(?:vector|deque)\s*<[^>]+>\s+(\w+)\s*\(([^;)]+)\)\s*;/g, `let $1 = new Array($2).fill(0);`);
+      // vector<T> name = { ... }; or vector<T> name;
+      s = s.replace(/\b(?:vector|deque)\s*<[^>]+>\s+(\w+)\s*=\s*\{([^}]*)\}\s*;/g, `let $1 = [$2];`);
+      s = s.replace(/\b(?:vector|deque)\s*<[^>]+>\s+(\w+)\s*;/g, `let $1 = [];`);
+      // vector<T> inside parameters or expressions fallback
+      s = s.replace(/\b(?:vector|deque)\s*<[^>]+>\s*/g, `let `);
+
+      // 5. Range-based for loop: for (long long x : a) -> for (let x of a)
+      s = s.replace(/for\s*\(\s*(?:const\s+)?(?:auto|long\s+long|int|double|bool)\s*&?\s*(\w+)\s*:\s*([^)]+)\)/g, `for (let $1 of $2)`);
+
+      // 6. Standard variable types -> let
+      s = s.replace(/\b(?:const\s+)?(?:unsigned\s+)?(?:long\s+long|long|int|short|bool|double|float|auto|size_t)\b/g, `let`);
+      // Clean up accidental "let let"
+      s = s.replace(/\blet\s+let\b/g, `let`);
+
+      // 7. STL methods
+      s = s.replace(/(\w+)\.size\(\)/g, `$1.length`);
+      s = s.replace(/(\w+)\.empty\(\)/g, `($1.length === 0)`);
+      s = s.replace(/(\w+)\.push_back\(/g, `$1.push(`);
+      s = s.replace(/(\w+)\.pop_back\(\)/g, `$1.pop()`);
+      s = s.replace(/(\w+)\.push_front\(/g, `$1.unshift(`);
+      s = s.replace(/(\w+)\.pop_front\(\)/g, `$1.shift()`);
+      s = s.replace(/(\w+)\.front\(\)/g, `$1[0]`);
+      s = s.replace(/(\w+)\.back\(\)/g, `$1[$1.length - 1]`);
+      s = s.replace(/\bsort\s*\(\s*(\w+)\.begin\(\)\s*,\s*(\w+)\.end\(\)\s*,\s*greater\s*<[^>]+>\s*\(\s*\)\s*\)/g, `$1.sort((_a, _b) => _b - _a)`);
+      s = s.replace(/\bsort\s*\(\s*(\w+)\.begin\(\)\s*,\s*(\w+)\.end\(\)\s*\)/g, `$1.sort((_a, _b) => _a - _b)`);
+      s = s.replace(/\breverse\s*\(\s*(\w+)\.begin\(\)\s*,\s*(\w+)\.end\(\)\s*\)/g, `$1.reverse()`);
+
+      // 8. Safe 64-bit integer bitwise shifts >> 1 and >>= 1 (avoid 32-bit JS truncation for n up to 10^12)
+      s = s.replace(/(\w+)\s*>>=\s*1\b/g, `$1 = Math.trunc($1 / 2)`);
+      s = s.replace(/(\w+)\s*>>\s*1\b/g, `Math.trunc($1 / 2)`);
+      s = s.replace(/(\w+)\s*&\s*1\b/g, `($1 % 2 !== 0 ? 1 : 0)`);
+
+      // 9. Rewrite integer division `/` and `/=` safely on token stream
+      s = rewriteIntegerDivision(s);
+
+      // 10. Inject TLE loop guard into every for (...) { ... } and while (...) { ... }
+      s = injectLoopGuards(s);
+
+      return s;
+    }
+
+    function rewriteIntegerDivision(code) {
+      // Handle /= first: x /= expr; -> x = Math.trunc(x / (expr));
+      code = code.replace(/(\w+(?:\[[^\]]+\])?)\s*\/=\s*([^;]+);/g, `$1 = Math.trunc($1 / ($2));`);
+
+      // Tokenize so we handle (a - b) / 2, a[i] / mid, etc. cleanly without breaking strings
+      const tokens = tokenizeCpp(code).filter((t) => t.type !== `ws`);
+
+      function findLeftBounds(idx) {
+        let j = idx - 1;
+        if (j < 0) return -1;
+        if (tokens[j].val === `)` || tokens[j].val === `]`) {
+          const close = tokens[j].val;
+          const open = close === `)` ? `(` : `[`;
+          let depth = 1;
+          j--;
+          while (j >= 0 && depth > 0) {
+            if (tokens[j].val === close) depth++;
+            else if (tokens[j].val === open) depth--;
+            j--;
+          }
+          // If preceded by identifier (e.g. a[i] or fn(x)), include the identifier chain
+          while (j >= 0 && (tokens[j].type === `id` || tokens[j].val === `.` || tokens[j].val === `]`)) {
+            if (tokens[j].val === `]`) {
+              let d = 1;
+              j--;
+              while (j >= 0 && d > 0) {
+                if (tokens[j].val === `]`) d++;
+                else if (tokens[j].val === `[`) d--;
+                j--;
+              }
+            } else {
+              j--;
+            }
+          }
+          return j + 1;
+        }
+        // Simple identifier/number with possible member access
+        if (tokens[j].type === `id` || tokens[j].type === `num`) {
+          j--;
+          while (j >= 0 && (tokens[j].val === `.` || tokens[j].type === `id`)) {
+            if (tokens[j].type === `id` && tokens[j + 1] && tokens[j + 1].val !== `.`) break;
+            j--;
+          }
+          return j + 1;
+        }
+        return -1;
+      }
+
+      function findRightBounds(idx) {
+        let j = idx + 1;
+        if (j >= tokens.length) return -1;
+        if (tokens[j].val === `-` || tokens[j].val === `+`) j++;
+        if (j >= tokens.length) return -1;
+        if (tokens[j].val === `(`) {
+          let depth = 1;
+          j++;
+          while (j < tokens.length && depth > 0) {
+            if (tokens[j].val === `(`) depth++;
+            else if (tokens[j].val === `)`) depth--;
+            j++;
+          }
+          return j - 1;
+        }
+        if (tokens[j].type === `id` || tokens[j].type === `num`) {
+          j++;
+          while (j < tokens.length) {
+            if (tokens[j].val === `[` || tokens[j].val === `(`) {
+              const open = tokens[j].val;
+              const close = open === `[` ? `]` : `)`;
+              let depth = 1;
+              j++;
+              while (j < tokens.length && depth > 0) {
+                if (tokens[j].val === open) depth++;
+                else if (tokens[j].val === close) depth--;
+                j++;
+              }
+            } else if (tokens[j].val === `.`) {
+              j += 2;
+            } else {
+              break;
+            }
+          }
+          return j - 1;
+        }
+        return -1;
+      }
+
+      // Process `/` left-to-right safely
+      for (let i = 0; i < tokens.length; i++) {
+        if (tokens[i].type === `op` && tokens[i].val === `/`) {
+          const leftStart = findLeftBounds(i);
+          const rightEnd = findRightBounds(i);
+          if (leftStart !== -1 && rightEnd !== -1) {
+            tokens.splice(rightEnd + 1, 0, { type: `op`, val: `)` });
+            tokens.splice(leftStart, 0, { type: `id`, val: `Math.trunc` }, { type: `op`, val: `(` });
+            i += 2; // advance past inserted tokens and `/`
+          }
+        }
+      }
+
+      // Rejoin tokens with minimal required spaces between adjacent alphanumeric tokens
+      let out = ``;
+      for (let i = 0; i < tokens.length; i++) {
+        const cur = tokens[i];
+        const prev = i > 0 ? tokens[i - 1] : null;
+        if (prev) {
+          const prevWord = prev.type === `id` || prev.type === `num`;
+          const curWord = cur.type === `id` || cur.type === `num`;
+          if (prevWord && curWord) out += ` `;
+          else if (prev.val === `return` || prev.val === `let` || prev.val === `of` || prev.val === `else`) out += ` `;
+        }
+        out += cur.val;
+      }
+      return out;
+    }
+
+    function injectLoopGuards(jsCode) {
+      let out = ``;
+      let i = 0;
+      const n = jsCode.length;
+      while (i < n) {
+        const slice = jsCode.slice(i);
+        const m = /^(for|while)\s*\(/.exec(slice);
+        if (m && (i === 0 || !/[a-zA-Z0-9_]/.test(jsCode[i - 1]))) {
+          out += m[0];
+          i += m[0].length;
+          let depth = 1;
+          while (i < n && depth > 0) {
+            if (jsCode[i] === `(`) depth++;
+            else if (jsCode[i] === `)`) depth--;
+            out += jsCode[i++];
+          }
+          // Check next non-ws char
+          let j = i;
+          while (j < n && /\s/.test(jsCode[j])) j++;
+          if (jsCode[j] === `{`) {
+            out += jsCode.slice(i, j + 1) + ` if (++_ops > 2000000) throw new Error('TLE'); `;
+            i = j + 1;
+          } else {
+            // Single-statement loop body -> wrap in block
+            let stmtEnd = j;
+            while (stmtEnd < n && jsCode[stmtEnd] !== `;`) stmtEnd++;
+            if (stmtEnd < n) stmtEnd++;
+            const singleStmt = jsCode.slice(j, stmtEnd);
+            out += `{ if (++_ops > 2000000) throw new Error('TLE'); ${singleStmt} }`;
+            i = stmtEnd;
+          }
+        } else {
+          out += jsCode[i++];
+        }
+      }
+      return out;
+    }
+
+    function evaluateCppSolution(problem, userCode) {
+      const parsed = extractFunctionBodyAndParams(userCode, problem.fnName);
+      if (parsed.error) {
+        return { status: `CE`, error: parsed.error, results: [] };
+      }
+
+      let jsBody = ``;
+      try {
+        jsBody = transpileCppBodyToJs(parsed.body);
+      } catch (e) {
+        return { status: `CE`, error: `Lỗi phân tích cú pháp C++17: ${e.message}`, results: [] };
+      }
+
+      let compiledFn = null;
+      try {
+        const fullFnSource = `
+          let _ops = 0;
+          const min = Math.min, max = Math.max, abs = Math.abs;
+          const gcd = (a, b) => { a = Math.abs(a); b = Math.abs(b); while (b) { let r = a % b; a = b; b = r; } return a; };
+          const lcm = (a, b) => (a === 0 || b === 0) ? 0 : Math.trunc(a / gcd(a, b)) * b;
+          ${jsBody}
+        `;
+        compiledFn = new Function(...parsed.paramNames, fullFnSource);
+      } catch (e) {
+        return { status: `CE`, error: `Lỗi cú pháp khi biên dịch thử: ${e.message}. Hãy kiểm tra dấu chấm phẩy ';', ngoặc đơn hoặc tên biến.`, results: [] };
+      }
+
+      const results = [];
+      let passedCount = 0;
+      let hitTle = false;
+
+      for (let t = 0; t < problem.tests.length; t++) {
+        const test = problem.tests[t];
+        // Deep clone array args so user mutations (e.g. sort) don't pollute test definitions
+        const clonedArgs = test.args.map((arg) => (Array.isArray(arg) ? JSON.parse(JSON.stringify(arg)) : arg));
+        try {
+          const actual = compiledFn(...clonedArgs);
+          const expectedStr = JSON.stringify(test.expected);
+          const actualStr = JSON.stringify(actual);
+          const isPass = expectedStr === actualStr;
+          if (isPass) passedCount++;
+          results.push({
+            label: test.label,
+            summary: test.summary,
+            expected: formatOutput(test.expected),
+            actual: actual === undefined ? `undefined` : formatOutput(actual),
+            passed: isPass
+          });
+        } catch (err) {
+          if (err && err.message === `TLE`) hitTle = true;
+          results.push({
+            label: test.label,
+            summary: test.summary,
+            expected: formatOutput(test.expected),
+            actual: err && err.message === `TLE` ? `Time Limit Exceeded (>2M bước)` : `Runtime Error: ${err.message}`,
+            passed: false
+          });
+        }
+      }
+
+      let status = `WA`;
+      if (passedCount === problem.tests.length) status = `AC`;
+      else if (hitTle) status = `TLE`;
+      else if (passedCount > 0) status = `PA`;
+
+      return { status, passed: passedCount, total: problem.tests.length, results };
+    }
+
+    function formatOutput(val) {
+      if (Array.isArray(val)) return `[${val.join(`, `)}]`;
+      return String(val);
+    }
+
+    /* ==========================================================================
+       9. CODING WORKBENCH RENDERING & HANDLERS
+       ========================================================================== */
+
+    function renderProblemList() {
+      const listEl = document.getElementById(`problem-list-container`);
+      if (!listEl) return;
+
+      const visibleProbs = getFilteredProblems();
+      listEl.innerHTML = visibleProbs.map((p) => {
+        const isActive = p.id === appState.activeProblemId;
+        const v = appState.codeVerdicts[p.id];
+        let badge = `<span class="tag tag-neutral">Chưa nộp</span>`;
+        if (v) {
+          if (v.status === `AC`) badge = `<span class="tag tag-success">AC (${v.passed}/${v.total})</span>`;
+          else if (v.status === `PA`) badge = `<span class="tag tag-warning">PA (${v.passed}/${v.total})</span>`;
+          else if (v.status === `TLE`) badge = `<span class="tag tag-error">TLE</span>`;
+          else if (v.status === `CE`) badge = `<span class="tag tag-error">CE</span>`;
+          else badge = `<span class="tag tag-error">WA (${v.passed}/${v.total})</span>`;
+        }
+        return `
+          <button type="button" class="problem-item ${isActive ? `is-active` : ``}" onclick="selectProblem('${p.id}')">
+            <div style="display:flex; justify-content:space-between; align-items:center; gap:var(--space-sm);">
+              <span class="label">${p.milestone === `basic` ? `CƠ BẢN` : `NÂNG CAO`} · ${p.topic}</span>
+              ${badge}
+            </div>
+            <strong style="font-size:0.9375rem;">${p.title}</strong>
+          </button>
+        `;
+      }).join(``);
+    }
+
+    function renderActiveProblem() {
+      const p = CODE_PROBLEMS.find((item) => item.id === appState.activeProblemId) || CODE_PROBLEMS[0];
+      if (!p) return;
+
+      const metaEl = document.getElementById(`prob-meta-label`);
+      const titleEl = document.getElementById(`prob-title`);
+      const statusEl = document.getElementById(`prob-status-badge`);
+      const stmtEl = document.getElementById(`prob-statement`);
+      const sampleEl = document.getElementById(`prob-sample`);
+      const consEl = document.getElementById(`prob-constraints`);
+      const editorEl = document.getElementById(`cpp-editor`);
+      const hintBox = document.getElementById(`prob-hint-box`);
+      const hintText = document.getElementById(`prob-hint-text`);
+      const solBox = document.getElementById(`prob-solution-box`);
+      const solCode = document.getElementById(`prob-solution-code`);
+      const solComp = document.getElementById(`prob-complexity-note`);
+      const solExp = document.getElementById(`prob-solution-explain`);
+      const verdictBox = document.getElementById(`prob-verdict-box`);
+
+      if (metaEl) metaEl.textContent = `${p.milestone === `basic` ? `MỐC CƠ BẢN` : `MỐC NÂNG CAO`} · ${p.topic}`;
+      if (titleEl) titleEl.textContent = p.title;
+      if (stmtEl) stmtEl.innerHTML = `<p style="margin:0;">${escapeHtml(p.statement)}</p>`;
+      if (sampleEl) sampleEl.textContent = p.sample;
+      if (consEl) consEl.textContent = p.constraints;
+
+      if (editorEl) {
+        editorEl.value = appState.codeDrafts[p.id] !== undefined ? appState.codeDrafts[p.id] : p.starterCode;
+      }
+
+      if (hintBox) hintBox.classList.add(`hidden`);
+      if (hintText) hintText.textContent = p.hint;
+
+      if (solBox) solBox.classList.add(`hidden`);
+      if (solComp) solComp.textContent = p.complexity;
+      if (solCode) solCode.textContent = p.solutionCode;
+      if (solExp) solExp.textContent = p.solutionExplain;
+
+      const savedVerdict = appState.codeVerdicts[p.id];
+      if (statusEl) {
+        statusEl.className = `tag tag-neutral`;
+        statusEl.textContent = `Chưa nộp`;
+        if (savedVerdict) {
+          if (savedVerdict.status === `AC`) {
+            statusEl.className = `tag tag-success`;
+            statusEl.textContent = `AC · Đạt ${savedVerdict.passed}/${savedVerdict.total}`;
+          } else if (savedVerdict.status === `PA`) {
+            statusEl.className = `tag tag-warning`;
+            statusEl.textContent = `PA · Đạt ${savedVerdict.passed}/${savedVerdict.total}`;
+          } else {
+            statusEl.className = `tag tag-error`;
+            statusEl.textContent = `${savedVerdict.status}`;
+          }
+        }
+      }
+
+      if (verdictBox) {
+        verdictBox.classList.add(`hidden`);
+      }
+    }
+
+    function selectProblem(problemId) {
+      appState.activeProblemId = problemId;
+      renderProblemList();
+      renderActiveProblem();
+      saveState();
+    }
+
+    function onEditorInput() {
+      const editorEl = document.getElementById(`cpp-editor`);
+      if (!editorEl) return;
+      appState.codeDrafts[appState.activeProblemId] = editorEl.value;
+      saveState();
+    }
+
+    function runAndGradeCode() {
+      const p = CODE_PROBLEMS.find((item) => item.id === appState.activeProblemId);
+      const editorEl = document.getElementById(`cpp-editor`);
+      const verdictBox = document.getElementById(`prob-verdict-box`);
+      const verdictHead = document.getElementById(`verdict-headline`);
+      const verdictTag = document.getElementById(`verdict-score-tag`);
+      const verdictFeedback = document.getElementById(`verdict-feedback`);
+      const verdictTbody = document.getElementById(`verdict-table-body`);
+      const tableWrap = document.getElementById(`verdict-table-wrap`);
+
+      if (!p || !editorEl || !verdictBox) return;
+      appState.codeDrafts[p.id] = editorEl.value;
+
+      const evalRes = evaluateCppSolution(p, editorEl.value);
+
+      appState.codeVerdicts[p.id] = {
+        status: evalRes.status,
+        passed: evalRes.passed || 0,
+        total: p.tests.length
+      };
+
+      verdictBox.classList.remove(`hidden`, `is-ac`, `is-wa`, `is-ce`);
+
+      if (evalRes.status === `CE`) {
+        verdictBox.classList.add(`is-ce`);
+        if (verdictHead) verdictHead.textContent = `Compile Error — Không thể thông dịch mã nguồn`;
+        if (verdictTag) {
+          verdictTag.className = `tag tag-error`;
+          verdictTag.textContent = `Lỗi cú pháp`;
+        }
+        if (verdictFeedback) verdictFeedback.textContent = evalRes.error;
+        if (tableWrap) tableWrap.classList.add(`hidden`);
+      } else {
+        if (tableWrap) tableWrap.classList.remove(`hidden`);
+        if (evalRes.status === `AC`) {
+          verdictBox.classList.add(`is-ac`);
+          if (verdictHead) verdictHead.textContent = `Accepted (AC) — Chính xác toàn bộ ${evalRes.total}/${evalRes.total} test case! (+10đ)`;
+          if (verdictTag) {
+            verdictTag.className = `tag tag-success`;
+            verdictTag.textContent = `${evalRes.passed} / ${evalRes.total} Test`;
+          }
+          if (verdictFeedback) verdictFeedback.textContent = `Thuật toán của bạn vượt qua cả test mẫu, test biên và test áp lực hiệu năng. ${p.complexity}.`;
+        } else if (evalRes.status === `TLE`) {
+          verdictBox.classList.add(`is-ce`);
+          if (verdictHead) verdictHead.textContent = `Time Limit Exceeded (TLE) — Vượt quá giới hạn bước lặp`;
+          if (verdictTag) {
+            verdictTag.className = `tag tag-error`;
+            verdictTag.textContent = `${evalRes.passed} / ${evalRes.total} Test`;
+          }
+          if (verdictFeedback) verdictFeedback.textContent = `Chương trình bị lặp vô hạn (quên cập nhật biến điều khiển) hoặc thuật toán chưa đạt độ phức tạp mục tiêu (${p.complexity}).`;
+        } else {
+          verdictBox.classList.add(`is-wa`);
+          if (verdictHead) verdictHead.textContent = `${evalRes.status === `PA` ? `Partial Accepted` : `Wrong Answer`} — Đạt ${evalRes.passed}/${evalRes.total} test`;
+          if (verdictTag) {
+            verdictTag.className = `tag tag-warning`;
+            verdictTag.textContent = `${evalRes.passed} / ${evalRes.total} Test`;
+          }
+          if (verdictFeedback) verdictFeedback.textContent = `Hãy kiểm tra lại điều kiện biên (n=0, số âm, mod=1 hoặc vị trí khởi tạo) dựa trên bảng kết quả từng test bên dưới.`;
+        }
+
+        if (verdictTbody) {
+          verdictTbody.innerHTML = evalRes.results.map((r) => `
+            <tr>
+              <td><strong>${r.label}</strong></td>
+              <td><code class="inline-code">${escapeHtml(r.summary)}</code></td>
+              <td class="num-cell" style="text-align:left;">${escapeHtml(r.expected)}</td>
+              <td class="num-cell" style="text-align:left;">${escapeHtml(r.actual)}</td>
+              <td><span class="tag ${r.passed ? `tag-success` : `tag-error`}">${r.passed ? `Đạt` : `Sai`}</span></td>
+            </tr>
+          `).join(``);
+        }
+      }
+
+      renderProblemList();
+      updateKpis();
+      const statusEl = document.getElementById(`prob-status-badge`);
+      if (statusEl) {
+        statusEl.className = `tag ${evalRes.status === `AC` ? `tag-success` : evalRes.status === `PA` ? `tag-warning` : `tag-error`}`;
+        statusEl.textContent = evalRes.status === `AC` ? `AC · ${evalRes.passed}/${evalRes.total}` : `${evalRes.status}`;
+      }
+      saveState();
+    }
+
+    function toggleHint() {
+      const box = document.getElementById(`prob-hint-box`);
+      if (box) box.classList.toggle(`hidden`);
+    }
+
+    function toggleReferenceSolution() {
+      const box = document.getElementById(`prob-solution-box`);
+      if (box) box.classList.toggle(`hidden`);
+    }
+
+    function loadSolutionIntoEditor() {
+      const p = CODE_PROBLEMS.find((item) => item.id === appState.activeProblemId);
+      const editorEl = document.getElementById(`cpp-editor`);
+      if (!p || !editorEl) return;
+      editorEl.value = p.solutionCode;
+      appState.codeDrafts[p.id] = p.solutionCode;
+      saveState();
+      runAndGradeCode();
+    }
+
+    function restoreStarterCode() {
+      const p = CODE_PROBLEMS.find((item) => item.id === appState.activeProblemId);
+      const editorEl = document.getElementById(`cpp-editor`);
+      if (!p || !editorEl) return;
+      editorEl.value = p.starterCode;
+      delete appState.codeDrafts[p.id];
+      saveState();
+    }
+
+    /* ==========================================================================
+       10. EXPORT & RESET PROGRESS (inline two-step confirmation, no confirm())
+       ========================================================================== */
+
+    function exportProgress() {
+      const mcqCorrect = MCQ_QUESTIONS.filter(
+        (q) => appState.mcqGraded[q.id] && appState.mcqAnswers[q.id] === q.correct
+      ).length;
+      const codeAc = CODE_PROBLEMS.filter(
+        (p) => appState.codeVerdicts[p.id] && appState.codeVerdicts[p.id].status === `AC`
+      ).length;
+      const totalPts = mcqCorrect * 10 + codeAc * 10;
+
+      const lines = [
+        `BAO CAO TIEN DO ON LUYEN HSG TIN HOC THPT (C++17)`,
+        `===================================================`,
+        `Chuyen de da on: ${appState.completedTopics.length}/12`,
+        `Trac nghiem dung: ${mcqCorrect}/10`,
+        `Bai tap thuc hanh C++17 AC: ${codeAc}/6`,
+        `Tong diem tich luy: ${totalPts}/160`,
+        ``,
+        `Chi tiet chuyen de da danh dau:`,
+        ...(appState.completedTopics.length
+          ? appState.completedTopics.map((id) => {
+              const t = TOPICS.find((x) => x.id === id);
+              return `- ${t ? `${t.num}: ${t.title}` : id}`;
+            })
+          : [`- Chua danh dau chuyen de nao`]),
+        ``,
+        `Trang thai bai tap thuc hanh C++17:`,
+        ...CODE_PROBLEMS.map((p) => {
+          const v = appState.codeVerdicts[p.id];
+          return `- ${p.title}: ${v ? `${v.status} (${v.passed}/${v.total})` : `Chua nop`}`;
+        })
+      ];
+
+      const content = lines.join(`\n`);
+      if (window.notebookAppApi && typeof window.notebookAppApi.triggerFileDownload === `function`) {
+        window.notebookAppApi.triggerFileDownload({
+          content: content,
+          contentType: `text/plain`,
+          encoding: `UTF-8`,
+          filename: `tien-do-hsg-tin-cpp17.txt`
+        });
+      }
+    }
+
+    function resetAllProgress(btn) {
+      if (btn.dataset.armed !== `true`) {
+        btn.dataset.armed = `true`;
+        btn.textContent = `Nhấn lần nữa để xác nhận xóa`;
+        setTimeout(() => {
+          if (btn.dataset.armed === `true`) {
+            btn.dataset.armed = `false`;
+            btn.textContent = `Đặt lại kết quả`;
+          }
+        }, 4000);
+        return;
+      }
+      btn.dataset.armed = `false`;
+      btn.textContent = `Đặt lại kết quả`;
+      appState = JSON.parse(JSON.stringify(DEFAULT_STATE));
+      renderTopicCards();
+      setMilestoneFilter(`all`);
+      setPracticeMode(`mcq`);
+      updateKpis();
+      saveState();
+    }
+
+    /* ==========================================================================
+       11. BOOTSTRAP & SHIM INITIALIZATION
+       ========================================================================== */
+
+    async function initApp() {
+      try {
+        if (window.notebookAppApi && typeof window.notebookAppApi.getAppState === `function`) {
+          const saved = await window.notebookAppApi.getAppState();
+          if (saved && typeof saved === `object`) {
+            appState = Object.assign(JSON.parse(JSON.stringify(DEFAULT_STATE)), saved);
+          }
+        }
+      } catch (e) {
+        // Fallback cleanly to default state
+      }
+
+      renderTopicCards();
+      renderSlidingWindow();
+      setMilestoneFilter(appState.activeMilestoneFilter || `all`);
+      setPracticeMode(appState.activePracticeMode || `mcq`);
+      updateKpis();
+
+      if (window.lucide && typeof window.lucide.createIcons === `function`) {
+        window.lucide.createIcons();
+      }
+      if (window.notebookAppApi && typeof window.notebookAppApi.notifyAppReady === `function`) {
+        window.notebookAppApi.notifyAppReady();
+      }
+    }
+
+    document.addEventListener(`DOMContentLoaded`, initApp);
+  </script>
+ </body>
+</html>
